@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-11-28T11:49:39",
-  "route_count": 629,
+  "generated_at": "2026-11-29T09:30:02",
+  "route_count": 562,
   "routes": [
     {
       "id": 698,
@@ -1009,35 +1009,6 @@
       "thumbnail": "thumbnails/0000-00-00_געתון_עין יעקב.jpg"
     },
     {
-      "id": 591,
-      "file_name": "0000-00-00_געתון_עין יעקב_1.gpx",
-      "gpx_path": "GPX_files/0000-00-00_געתון_עין יעקב_1.gpx",
-      "date": "2023-08-22",
-      "date_source": "timestamps בקובץ",
-      "activity": "הליכה רגלית",
-      "source": "הקלטה",
-      "distance_km": 7.49,
-      "elevation_gain_m": 201,
-      "elevation_loss_m": 201,
-      "point_count": 11196,
-      "start_lat": 33.00424,
-      "start_lon": 35.21613,
-      "end_lat": 33.00505,
-      "end_lon": 35.21547,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "עין יעקב",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/0000-00-00_געתון_עין יעקב_1.jpg"
-    },
-    {
       "id": 562,
       "file_name": "0000-00-00_געתון_שמרת.gpx",
       "gpx_path": "GPX_files/0000-00-00_געתון_שמרת.gpx",
@@ -1451,36 +1422,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/0000-00-00_חיפה_1.jpg"
-    },
-    {
-      "id": 616,
-      "file_name": "0000-00-00_חיפה_2.gpx",
-      "gpx_path": "GPX_files/0000-00-00_חיפה_2.gpx",
-      "date": "2023-09-08",
-      "date_source": "תאריך שינוי הקובץ (גיבוי)",
-      "activity": "לא ברור",
-      "source": "תכנון מסלול",
-      "distance_km": 2.57,
-      "elevation_gain_m": 254,
-      "elevation_loss_m": 6,
-      "point_count": 110,
-      "start_lat": 32.8189,
-      "start_lon": 34.99379,
-      "end_lat": 32.80538,
-      "end_lon": 34.98907,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "חיפה",
-        "טירת כרמל",
-        "כפר גלים"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/0000-00-00_חיפה_2.jpg"
     },
     {
       "id": 635,
@@ -4053,35 +3994,6 @@
       "thumbnail": "thumbnails/2013-05-17_געתון_נהרייה.jpg"
     },
     {
-      "id": 13,
-      "file_name": "2013-06-06_געתון_נווה זיו_יחיעם.gpx",
-      "gpx_path": "GPX_files/2013-06-06_געתון_נווה זיו_יחיעם.gpx",
-      "date": "2013-06-06",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 9.23,
-      "elevation_gain_m": 222,
-      "elevation_loss_m": 208,
-      "point_count": 796,
-      "start_lat": 33.00533,
-      "start_lon": 35.2144,
-      "end_lat": 33.00507,
-      "end_lon": 35.21554,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "עין יעקב"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2013-06-06_געתון_נווה זיו_יחיעם.jpg"
-    },
-    {
       "id": 14,
       "file_name": "2013-06-08_געתון_בוסתן הגליל_שמרת.gpx",
       "gpx_path": "GPX_files/2013-06-08_געתון_בוסתן הגליל_שמרת.gpx",
@@ -4378,36 +4290,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2013-07-08_געתון_מעונה_געתון.jpg"
-    },
-    {
-      "id": 25,
-      "file_name": "2013-07-10_געתון_מעונה_געתון.gpx",
-      "gpx_path": "GPX_files/2013-07-10_געתון_מעונה_געתון.gpx",
-      "date": "2013-07-10",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 21.1,
-      "elevation_gain_m": 461,
-      "elevation_loss_m": 459,
-      "point_count": 1702,
-      "start_lat": 33.00509,
-      "start_lon": 35.21537,
-      "end_lat": 33.00504,
-      "end_lon": 35.21548,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "עין יעקב",
-        "מעונה",
-        "געתון"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 1,
-      "driving": [],
-      "thumbnail": "thumbnails/2013-07-10_געתון_מעונה_געתון.jpg"
     },
     {
       "id": 26,
@@ -6114,122 +5996,6 @@
       "thumbnail": "thumbnails/2021-07-26_געתון_געתון.jpg"
     },
     {
-      "id": 86,
-      "file_name": "2021-07-29_געתון_געתון.gpx",
-      "gpx_path": "GPX_files/2021-07-29_געתון_געתון.gpx",
-      "date": "2021-07-29",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 5.19,
-      "elevation_gain_m": 143,
-      "elevation_loss_m": 136,
-      "point_count": 497,
-      "start_lat": 33.00506,
-      "start_lon": 35.21551,
-      "end_lat": 33.00501,
-      "end_lon": 35.21546,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-07-29_געתון_געתון.jpg"
-    },
-    {
-      "id": 87,
-      "file_name": "2021-08-01_געתון_געתון.gpx",
-      "gpx_path": "GPX_files/2021-08-01_געתון_געתון.gpx",
-      "date": "2021-08-01",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 5.16,
-      "elevation_gain_m": 145,
-      "elevation_loss_m": 133,
-      "point_count": 497,
-      "start_lat": 33.00506,
-      "start_lon": 35.21555,
-      "end_lat": 33.00506,
-      "end_lon": 35.21545,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-08-01_געתון_געתון.jpg"
-    },
-    {
-      "id": 88,
-      "file_name": "2021-08-03_געתון_געתון.gpx",
-      "gpx_path": "GPX_files/2021-08-03_געתון_געתון.gpx",
-      "date": "2021-08-03",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 5.16,
-      "elevation_gain_m": 140,
-      "elevation_loss_m": 140,
-      "point_count": 489,
-      "start_lat": 33.00507,
-      "start_lon": 35.21549,
-      "end_lat": 33.00506,
-      "end_lon": 35.21555,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-08-03_געתון_געתון.jpg"
-    },
-    {
-      "id": 89,
-      "file_name": "2021-08-04_געתון_געתון.gpx",
-      "gpx_path": "GPX_files/2021-08-04_געתון_געתון.gpx",
-      "date": "2021-08-04",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 5.51,
-      "elevation_gain_m": 144,
-      "elevation_loss_m": 141,
-      "point_count": 530,
-      "start_lat": 33.00505,
-      "start_lon": 35.21548,
-      "end_lat": 33.00503,
-      "end_lon": 35.21548,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-08-04_געתון_געתון.jpg"
-    },
-    {
       "id": 90,
       "file_name": "2021-08-06_געתון_געתון.gpx",
       "gpx_path": "GPX_files/2021-08-06_געתון_געתון.gpx",
@@ -6259,35 +6025,6 @@
       "thumbnail": "thumbnails/2021-08-06_געתון_געתון.jpg"
     },
     {
-      "id": 94,
-      "file_name": "2021-09-05_געתון_כליל_געתון.gpx",
-      "gpx_path": "GPX_files/2021-09-05_געתון_כליל_געתון.gpx",
-      "date": "2021-09-05",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 10.59,
-      "elevation_gain_m": 219,
-      "elevation_loss_m": 219,
-      "point_count": 4050,
-      "start_lat": 33.00505,
-      "start_lon": 35.21551,
-      "end_lat": 33.00502,
-      "end_lon": 35.21546,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-09-05_געתון_כליל_געתון.jpg"
-    },
-    {
       "id": 95,
       "file_name": "2021-09-07_געתון_געתון.gpx",
       "gpx_path": "GPX_files/2021-09-07_געתון_געתון.gpx",
@@ -6315,35 +6052,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2021-09-07_געתון_געתון.jpg"
-    },
-    {
-      "id": 96,
-      "file_name": "2021-09-08_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2021-09-08_געתון_נווה זיו_געתון.gpx",
-      "date": "2021-09-08",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 9.01,
-      "elevation_gain_m": 226,
-      "elevation_loss_m": 226,
-      "point_count": 2514,
-      "start_lat": 33.00499,
-      "start_lon": 35.21555,
-      "end_lat": 33.00501,
-      "end_lon": 35.21549,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-09-08_געתון_נווה זיו_געתון.jpg"
     },
     {
       "id": 97,
@@ -6404,64 +6112,6 @@
       "thumbnail": "thumbnails/2021-09-10_געתון_כליל_געתון.jpg"
     },
     {
-      "id": 100,
-      "file_name": "2021-09-12_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2021-09-12_געתון_נווה זיו_געתון.gpx",
-      "date": "2021-09-12",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 9.1,
-      "elevation_gain_m": 219,
-      "elevation_loss_m": 221,
-      "point_count": 2466,
-      "start_lat": 33.00506,
-      "start_lon": 35.21545,
-      "end_lat": 33.00502,
-      "end_lon": 35.21547,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-09-12_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 101,
-      "file_name": "2021-09-14_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2021-09-14_געתון_נווה זיו_געתון.gpx",
-      "date": "2021-09-14",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 8.97,
-      "elevation_gain_m": 228,
-      "elevation_loss_m": 228,
-      "point_count": 2389,
-      "start_lat": 33.00505,
-      "start_lon": 35.21544,
-      "end_lat": 33.00503,
-      "end_lon": 35.21545,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-09-14_געתון_נווה זיו_געתון.jpg"
-    },
-    {
       "id": 102,
       "file_name": "2021-09-16_געתון_נווה זיו_געתון.gpx",
       "gpx_path": "GPX_files/2021-09-16_געתון_נווה זיו_געתון.gpx",
@@ -6489,35 +6139,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2021-09-16_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 103,
-      "file_name": "2021-09-17_געתון_כליל_געתון.gpx",
-      "gpx_path": "GPX_files/2021-09-17_געתון_כליל_געתון.gpx",
-      "date": "2021-09-17",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 10.38,
-      "elevation_gain_m": 213,
-      "elevation_loss_m": 211,
-      "point_count": 3049,
-      "start_lat": 33.00507,
-      "start_lon": 35.21546,
-      "end_lat": 33.00506,
-      "end_lon": 35.21547,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-09-17_געתון_כליל_געתון.jpg"
     },
     {
       "id": 106,
@@ -6607,122 +6228,6 @@
       "thumbnail": "thumbnails/2021-10-03_געתון_געתון.jpg"
     },
     {
-      "id": 110,
-      "file_name": "2021-10-06_געתון_געתון.gpx",
-      "gpx_path": "GPX_files/2021-10-06_געתון_געתון.gpx",
-      "date": "2021-10-06",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 8.24,
-      "elevation_gain_m": 322,
-      "elevation_loss_m": 320,
-      "point_count": 2577,
-      "start_lat": 33.00504,
-      "start_lon": 35.21543,
-      "end_lat": 33.00505,
-      "end_lon": 35.21548,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-10-06_געתון_געתון.jpg"
-    },
-    {
-      "id": 113,
-      "file_name": "2021-10-30_געתון_כליל_געתון.gpx",
-      "gpx_path": "GPX_files/2021-10-30_געתון_כליל_געתון.gpx",
-      "date": "2021-10-30",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 11.72,
-      "elevation_gain_m": 218,
-      "elevation_loss_m": 219,
-      "point_count": 4043,
-      "start_lat": 33.00507,
-      "start_lon": 35.21547,
-      "end_lat": 33.00505,
-      "end_lon": 35.2155,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-10-30_געתון_כליל_געתון.jpg"
-    },
-    {
-      "id": 114,
-      "file_name": "2021-11-01_געתון_כליל_געתון.gpx",
-      "gpx_path": "GPX_files/2021-11-01_געתון_כליל_געתון.gpx",
-      "date": "2021-11-01",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 11.31,
-      "elevation_gain_m": 197,
-      "elevation_loss_m": 194,
-      "point_count": 3787,
-      "start_lat": 33.00505,
-      "start_lon": 35.21549,
-      "end_lat": 33.005,
-      "end_lon": 35.21553,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-11-01_געתון_כליל_געתון.jpg"
-    },
-    {
-      "id": 115,
-      "file_name": "2021-11-03_געתון_כליל_געתון.gpx",
-      "gpx_path": "GPX_files/2021-11-03_געתון_כליל_געתון.gpx",
-      "date": "2021-11-03",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 11.7,
-      "elevation_gain_m": 226,
-      "elevation_loss_m": 223,
-      "point_count": 3832,
-      "start_lat": 33.00504,
-      "start_lon": 35.21543,
-      "end_lat": 33.00504,
-      "end_lon": 35.21546,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-11-03_געתון_כליל_געתון.jpg"
-    },
-    {
       "id": 116,
       "file_name": "2021-11-05_געתון_כליל_געתון.gpx",
       "gpx_path": "GPX_files/2021-11-05_געתון_כליל_געתון.gpx",
@@ -6810,35 +6315,6 @@
       "thumbnail": "thumbnails/2021-11-09_נווה זוהר.jpg"
     },
     {
-      "id": 120,
-      "file_name": "2021-11-10_נווה זוהר.gpx",
-      "gpx_path": "GPX_files/2021-11-10_נווה זוהר.gpx",
-      "date": "2021-11-10",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 15.44,
-      "elevation_gain_m": 157,
-      "elevation_loss_m": 156,
-      "point_count": 3211,
-      "start_lat": 31.19711,
-      "start_lon": 35.36089,
-      "end_lat": 31.1971,
-      "end_lon": 35.36076,
-      "regions": [
-        "נגב וערבה"
-      ],
-      "settlements": [
-        "נווה זוהר",
-        "ערד"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-11-10_נווה זוהר.jpg"
-    },
-    {
       "id": 121,
       "file_name": "2021-11-11_נווה זוהר.gpx",
       "gpx_path": "GPX_files/2021-11-11_נווה זוהר.gpx",
@@ -6866,93 +6342,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2021-11-11_נווה זוהר.jpg"
-    },
-    {
-      "id": 122,
-      "file_name": "2021-11-19_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2021-11-19_געתון_נווה זיו_געתון.gpx",
-      "date": "2021-11-19",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.04,
-      "elevation_gain_m": 303,
-      "elevation_loss_m": 298,
-      "point_count": 3500,
-      "start_lat": 33.00507,
-      "start_lon": 35.21549,
-      "end_lat": 33.00508,
-      "end_lon": 35.2155,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-11-19_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 123,
-      "file_name": "2021-11-22_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2021-11-22_געתון_נווה זיו_געתון.gpx",
-      "date": "2021-11-22",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 11.93,
-      "elevation_gain_m": 298,
-      "elevation_loss_m": 297,
-      "point_count": 3043,
-      "start_lat": 33.00505,
-      "start_lon": 35.21548,
-      "end_lat": 33.00501,
-      "end_lon": 35.21555,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-11-22_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 124,
-      "file_name": "2021-11-23_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2021-11-23_געתון_נווה זיו_געתון.gpx",
-      "date": "2021-11-23",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 11.96,
-      "elevation_gain_m": 291,
-      "elevation_loss_m": 289,
-      "point_count": 3289,
-      "start_lat": 33.00502,
-      "start_lon": 35.21543,
-      "end_lat": 33.00508,
-      "end_lon": 35.2155,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-11-23_געתון_נווה זיו_געתון.jpg"
     },
     {
       "id": 125,
@@ -7101,35 +6490,6 @@
       "thumbnail": "thumbnails/2021-12-08_געתון_כליל_געתון.jpg"
     },
     {
-      "id": 131,
-      "file_name": "2021-12-09_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2021-12-09_געתון_נווה זיו_געתון.gpx",
-      "date": "2021-12-09",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 11.96,
-      "elevation_gain_m": 303,
-      "elevation_loss_m": 300,
-      "point_count": 3153,
-      "start_lat": 33.00504,
-      "start_lon": 35.21548,
-      "end_lat": 33.00497,
-      "end_lon": 35.21553,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-12-09_געתון_נווה זיו_געתון.jpg"
-    },
-    {
       "id": 132,
       "file_name": "2021-12-10_געתון_כליל_געתון.gpx",
       "gpx_path": "GPX_files/2021-12-10_געתון_כליל_געתון.gpx",
@@ -7275,64 +6635,6 @@
       "thumbnail": "thumbnails/2021-12-16_נווה זוהר.jpg"
     },
     {
-      "id": 137,
-      "file_name": "2021-12-21_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2021-12-21_געתון_נווה זיו_געתון.gpx",
-      "date": "2021-12-21",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.11,
-      "elevation_gain_m": 300,
-      "elevation_loss_m": 300,
-      "point_count": 3471,
-      "start_lat": 33.00511,
-      "start_lon": 35.21542,
-      "end_lat": 33.00501,
-      "end_lon": 35.21551,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-12-21_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 139,
-      "file_name": "2021-12-29_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2021-12-29_געתון_נווה זיו_געתון.gpx",
-      "date": "2021-12-29",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.05,
-      "elevation_gain_m": 311,
-      "elevation_loss_m": 310,
-      "point_count": 4254,
-      "start_lat": 33.00506,
-      "start_lon": 35.21548,
-      "end_lat": 33.00503,
-      "end_lon": 35.21551,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2021-12-29_געתון_נווה זיו_געתון.jpg"
-    },
-    {
       "id": 141,
       "file_name": "2022-01-02_געתון_געתון.gpx",
       "gpx_path": "GPX_files/2022-01-02_געתון_געתון.gpx",
@@ -7360,64 +6662,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2022-01-02_געתון_געתון.jpg"
-    },
-    {
-      "id": 142,
-      "file_name": "2022-01-04_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-01-04_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-01-04",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 11.85,
-      "elevation_gain_m": 300,
-      "elevation_loss_m": 297,
-      "point_count": 520,
-      "start_lat": 33.00507,
-      "start_lon": 35.21547,
-      "end_lat": 33.00516,
-      "end_lon": 35.21557,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-01-04_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 145,
-      "file_name": "2022-01-14_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-01-14_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-01-14",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 11.95,
-      "elevation_gain_m": 303,
-      "elevation_loss_m": 300,
-      "point_count": 3198,
-      "start_lat": 33.00504,
-      "start_lon": 35.2155,
-      "end_lat": 33.00506,
-      "end_lon": 35.2155,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-01-14_געתון_נווה זיו_געתון.jpg"
     },
     {
       "id": 146,
@@ -7536,151 +6780,6 @@
       "thumbnail": "thumbnails/2022-01-19_נווה זוהר.jpg"
     },
     {
-      "id": 150,
-      "file_name": "2022-01-21_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-01-21_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-01-21",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.02,
-      "elevation_gain_m": 304,
-      "elevation_loss_m": 302,
-      "point_count": 3108,
-      "start_lat": 33.00504,
-      "start_lon": 35.2155,
-      "end_lat": 33.00501,
-      "end_lon": 35.21556,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-01-21_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 151,
-      "file_name": "2022-01-29_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-01-29_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-01-29",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.05,
-      "elevation_gain_m": 300,
-      "elevation_loss_m": 300,
-      "point_count": 3165,
-      "start_lat": 33.00508,
-      "start_lon": 35.2155,
-      "end_lat": 33.00506,
-      "end_lon": 35.21549,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-01-29_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 152,
-      "file_name": "2022-01-30_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-01-30_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-01-30",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.0,
-      "elevation_gain_m": 301,
-      "elevation_loss_m": 302,
-      "point_count": 3078,
-      "start_lat": 33.00505,
-      "start_lon": 35.2155,
-      "end_lat": 33.00503,
-      "end_lon": 35.21548,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-01-30_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 153,
-      "file_name": "2022-02-01_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-02-01_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-02-01",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 9.0,
-      "elevation_gain_m": 224,
-      "elevation_loss_m": 221,
-      "point_count": 2296,
-      "start_lat": 33.00504,
-      "start_lon": 35.21548,
-      "end_lat": 33.00503,
-      "end_lon": 35.21546,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-02-01_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 154,
-      "file_name": "2022-02-02_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-02-02_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-02-02",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.06,
-      "elevation_gain_m": 308,
-      "elevation_loss_m": 306,
-      "point_count": 3196,
-      "start_lat": 33.00507,
-      "start_lon": 35.21548,
-      "end_lat": 33.0051,
-      "end_lon": 35.21551,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-02-02_געתון_נווה זיו_געתון.jpg"
-    },
-    {
       "id": 156,
       "file_name": "2022-02-11_געתון_נהרייה_כפר ראש הנקרה_כברי_יחיעם.gpx",
       "gpx_path": "GPX_files/2022-02-11_געתון_נהרייה_כפר ראש הנקרה_כברי_יחיעם.gpx",
@@ -7709,35 +6808,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2022-02-11_געתון_נהרייה_כפר ראש הנקרה_כברי_יחיעם.jpg"
-    },
-    {
-      "id": 157,
-      "file_name": "2022-02-16_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-02-16_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-02-16",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.02,
-      "elevation_gain_m": 296,
-      "elevation_loss_m": 295,
-      "point_count": 3026,
-      "start_lat": 33.00506,
-      "start_lon": 35.21553,
-      "end_lat": 33.00503,
-      "end_lon": 35.2155,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-02-16_געתון_נווה זיו_געתון.jpg"
     },
     {
       "id": 158,
@@ -7915,35 +6985,6 @@
       "thumbnail": "thumbnails/2022-02-24_כפר מסריק_עין המפרץ.jpg"
     },
     {
-      "id": 164,
-      "file_name": "2022-02-27_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-02-27_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-02-27",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.01,
-      "elevation_gain_m": 316,
-      "elevation_loss_m": 314,
-      "point_count": 2999,
-      "start_lat": 33.00507,
-      "start_lon": 35.21552,
-      "end_lat": 33.00508,
-      "end_lon": 35.21548,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-02-27_געתון_נווה זיו_געתון.jpg"
-    },
-    {
       "id": 165,
       "file_name": "2022-02-28_געתון_כברי_כפר ראש הנקרה_כברי_געתון.gpx",
       "gpx_path": "GPX_files/2022-02-28_געתון_כברי_כפר ראש הנקרה_כברי_געתון.gpx",
@@ -7972,35 +7013,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2022-02-28_געתון_כברי_כפר ראש הנקרה_כברי_געתון.jpg"
-    },
-    {
-      "id": 166,
-      "file_name": "2022-03-01_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-03-01_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-03-01",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 9.01,
-      "elevation_gain_m": 220,
-      "elevation_loss_m": 220,
-      "point_count": 2107,
-      "start_lat": 33.00507,
-      "start_lon": 35.21546,
-      "end_lat": 33.00505,
-      "end_lon": 35.21552,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-03-01_געתון_נווה זיו_געתון.jpg"
     },
     {
       "id": 167,
@@ -8150,123 +7162,6 @@
       "thumbnail": "thumbnails/2022-03-10_נווה זוהר.jpg"
     },
     {
-      "id": 172,
-      "file_name": "2022-03-25_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-03-25_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-03-25",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 8.92,
-      "elevation_gain_m": 220,
-      "elevation_loss_m": 220,
-      "point_count": 2198,
-      "start_lat": 33.00512,
-      "start_lon": 35.21554,
-      "end_lat": 33.00507,
-      "end_lon": 35.21552,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-03-25_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 173,
-      "file_name": "2022-04-01_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-04-01_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-04-01",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.02,
-      "elevation_gain_m": 304,
-      "elevation_loss_m": 303,
-      "point_count": 3047,
-      "start_lat": 33.00508,
-      "start_lon": 35.21547,
-      "end_lat": 33.00507,
-      "end_lon": 35.21549,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-04-01_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 174,
-      "file_name": "2022-04-02_געתון_מעונה.gpx",
-      "gpx_path": "GPX_files/2022-04-02_געתון_מעונה.gpx",
-      "date": "2022-04-02",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 13.6,
-      "elevation_gain_m": 360,
-      "elevation_loss_m": 248,
-      "point_count": 3730,
-      "start_lat": 33.00507,
-      "start_lon": 35.21546,
-      "end_lat": 33.02167,
-      "end_lon": 35.26191,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "מעיליא",
-        "נווה זיו"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-04-02_געתון_מעונה.jpg"
-    },
-    {
-      "id": 175,
-      "file_name": "2022-04-03_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-04-03_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-04-03",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.01,
-      "elevation_gain_m": 305,
-      "elevation_loss_m": 308,
-      "point_count": 3123,
-      "start_lat": 33.00506,
-      "start_lon": 35.21551,
-      "end_lat": 33.0051,
-      "end_lon": 35.2155,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-04-03_געתון_נווה זיו_געתון.jpg"
-    },
-    {
       "id": 176,
       "file_name": "2022-04-06_תל אביב-יפו_בני ברק.gpx",
       "gpx_path": "GPX_files/2022-04-06_תל אביב-יפו_בני ברק.gpx",
@@ -8294,93 +7189,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2022-04-06_תל אביב-יפו_בני ברק.jpg"
-    },
-    {
-      "id": 177,
-      "file_name": "2022-04-07_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-04-07_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-04-07",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 11.96,
-      "elevation_gain_m": 296,
-      "elevation_loss_m": 287,
-      "point_count": 2993,
-      "start_lat": 33.00495,
-      "start_lon": 35.21529,
-      "end_lat": 33.00507,
-      "end_lon": 35.21551,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-04-07_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 179,
-      "file_name": "2022-04-12_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-04-12_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-04-12",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.01,
-      "elevation_gain_m": 308,
-      "elevation_loss_m": 305,
-      "point_count": 3059,
-      "start_lat": 33.00508,
-      "start_lon": 35.21547,
-      "end_lat": 33.00506,
-      "end_lon": 35.21556,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-04-12_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 180,
-      "file_name": "2022-04-13_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-04-13_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-04-13",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 11.91,
-      "elevation_gain_m": 301,
-      "elevation_loss_m": 308,
-      "point_count": 2752,
-      "start_lat": 33.00564,
-      "start_lon": 35.21532,
-      "end_lat": 33.00509,
-      "end_lon": 35.2155,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-04-13_געתון_נווה זיו_געתון.jpg"
     },
     {
       "id": 181,
@@ -8530,93 +7338,6 @@
       "thumbnail": "thumbnails/2022-04-22_געתון_כברי_געתון.jpg"
     },
     {
-      "id": 187,
-      "file_name": "2022-04-24_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-04-24_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-04-24",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 8.93,
-      "elevation_gain_m": 224,
-      "elevation_loss_m": 220,
-      "point_count": 2171,
-      "start_lat": 33.00502,
-      "start_lon": 35.2155,
-      "end_lat": 33.00509,
-      "end_lon": 35.21549,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-04-24_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 188,
-      "file_name": "2022-05-04_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-05-04_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-05-04",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.0,
-      "elevation_gain_m": 304,
-      "elevation_loss_m": 301,
-      "point_count": 3138,
-      "start_lat": 33.00508,
-      "start_lon": 35.21548,
-      "end_lat": 33.00509,
-      "end_lon": 35.21548,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-05-04_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 189,
-      "file_name": "2022-05-06_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-05-06_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-05-06",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.02,
-      "elevation_gain_m": 300,
-      "elevation_loss_m": 298,
-      "point_count": 3027,
-      "start_lat": 33.00505,
-      "start_lon": 35.21554,
-      "end_lat": 33.00505,
-      "end_lon": 35.21548,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-05-06_געתון_נווה זיו_געתון.jpg"
-    },
-    {
       "id": 191,
       "file_name": "2022-05-11_געתון_נווה זיו_געתון.gpx",
       "gpx_path": "GPX_files/2022-05-11_געתון_נווה זיו_געתון.gpx",
@@ -8675,64 +7396,6 @@
       "thumbnail": "thumbnails/2022-05-12_געתון_נווה זיו_געתון.jpg"
     },
     {
-      "id": 194,
-      "file_name": "2022-05-15_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-05-15_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-05-15",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.0,
-      "elevation_gain_m": 300,
-      "elevation_loss_m": 298,
-      "point_count": 3168,
-      "start_lat": 33.00503,
-      "start_lon": 35.21542,
-      "end_lat": 33.00502,
-      "end_lon": 35.21552,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-05-15_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 195,
-      "file_name": "2022-05-18_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-05-18_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-05-18",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 13.67,
-      "elevation_gain_m": 252,
-      "elevation_loss_m": 248,
-      "point_count": 3806,
-      "start_lat": 33.00502,
-      "start_lon": 35.21547,
-      "end_lat": 33.00505,
-      "end_lon": 35.2155,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-05-18_געתון_נווה זיו_געתון.jpg"
-    },
-    {
       "id": 196,
       "file_name": "2022-05-19_געתון_כברי_געתון.gpx",
       "gpx_path": "GPX_files/2022-05-19_געתון_כברי_געתון.gpx",
@@ -8763,35 +7426,6 @@
       "thumbnail": "thumbnails/2022-05-19_געתון_כברי_געתון.jpg"
     },
     {
-      "id": 198,
-      "file_name": "2022-05-25_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-05-25_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-05-25",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 8.94,
-      "elevation_gain_m": 224,
-      "elevation_loss_m": 222,
-      "point_count": 2195,
-      "start_lat": 33.00512,
-      "start_lon": 35.21547,
-      "end_lat": 33.00507,
-      "end_lon": 35.21547,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-05-25_געתון_נווה זיו_געתון.jpg"
-    },
-    {
       "id": 199,
       "file_name": "2022-05-26_געתון_נווה זיו_געתון.gpx",
       "gpx_path": "GPX_files/2022-05-26_געתון_נווה זיו_געתון.gpx",
@@ -8819,35 +7453,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2022-05-26_געתון_נווה זיו_געתון.jpg"
-    },
-    {
-      "id": 202,
-      "file_name": "2022-05-31_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-05-31_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-05-31",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 8.96,
-      "elevation_gain_m": 228,
-      "elevation_loss_m": 220,
-      "point_count": 2255,
-      "start_lat": 33.00509,
-      "start_lon": 35.21545,
-      "end_lat": 33.00505,
-      "end_lon": 35.21554,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-05-31_געתון_נווה זיו_געתון.jpg"
     },
     {
       "id": 203,
@@ -9355,35 +7960,6 @@
       "thumbnail": "thumbnails/2022-07-03_כפר מסריק_עין המפרץ.jpg"
     },
     {
-      "id": 223,
-      "file_name": "2022-07-07_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-07-07_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-07-07",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 8.97,
-      "elevation_gain_m": 220,
-      "elevation_loss_m": 219,
-      "point_count": 3008,
-      "start_lat": 33.00513,
-      "start_lon": 35.21551,
-      "end_lat": 33.00499,
-      "end_lon": 35.21555,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-07-07_געתון_נווה זיו_געתון.jpg"
-    },
-    {
       "id": 224,
       "file_name": "2022-07-08_געתון_גשר הזיו_מעונה.gpx",
       "gpx_path": "GPX_files/2022-07-08_געתון_גשר הזיו_מעונה.gpx",
@@ -9590,35 +8166,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2022-07-23_געתון_כברי_געתון.jpg"
-    },
-    {
-      "id": 233,
-      "file_name": "2022-07-31_געתון_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2022-07-31_געתון_נווה זיו_געתון.gpx",
-      "date": "2022-07-31",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 11.54,
-      "elevation_gain_m": 259,
-      "elevation_loss_m": 261,
-      "point_count": 3523,
-      "start_lat": 33.00509,
-      "start_lon": 35.21552,
-      "end_lat": 33.00506,
-      "end_lon": 35.21546,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-07-31_געתון_נווה זיו_געתון.jpg"
     },
     {
       "id": 234,
@@ -9885,35 +8432,6 @@
       "thumbnail": "thumbnails/2022-10-24_געתון_כברי_געתון.jpg"
     },
     {
-      "id": 257,
-      "file_name": "2022-10-26_געתון_כברי_געתון.gpx",
-      "gpx_path": "GPX_files/2022-10-26_געתון_כברי_געתון.gpx",
-      "date": "2022-10-26",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 20.65,
-      "elevation_gain_m": 443,
-      "elevation_loss_m": 442,
-      "point_count": 6192,
-      "start_lat": 33.00513,
-      "start_lon": 35.2155,
-      "end_lat": 33.00506,
-      "end_lon": 35.21553,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-10-26_געתון_כברי_געתון.jpg"
-    },
-    {
       "id": 258,
       "file_name": "2022-10-27_כפר מסריק_יסעור_עין המפרץ.gpx",
       "gpx_path": "GPX_files/2022-10-27_כפר מסריק_יסעור_עין המפרץ.gpx",
@@ -9942,35 +8460,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2022-10-27_כפר מסריק_יסעור_עין המפרץ.jpg"
-    },
-    {
-      "id": 262,
-      "file_name": "2022-11-09_געתון_כברי_געתון.gpx",
-      "gpx_path": "GPX_files/2022-11-09_געתון_כברי_געתון.gpx",
-      "date": "2022-11-09",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 17.52,
-      "elevation_gain_m": 363,
-      "elevation_loss_m": 363,
-      "point_count": 5045,
-      "start_lat": 33.00508,
-      "start_lon": 35.21547,
-      "end_lat": 33.00504,
-      "end_lon": 35.21554,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-11-09_געתון_כברי_געתון.jpg"
     },
     {
       "id": 263,
@@ -10177,35 +8666,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2022-12-05_נווה זוהר.jpg"
-    },
-    {
-      "id": 272,
-      "file_name": "2022-12-06_נווה זוהר.gpx",
-      "gpx_path": "GPX_files/2022-12-06_נווה זוהר.gpx",
-      "date": "2022-12-06",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 18.57,
-      "elevation_gain_m": 68,
-      "elevation_loss_m": 66,
-      "point_count": 4659,
-      "start_lat": 31.19954,
-      "start_lon": 35.36453,
-      "end_lat": 31.19953,
-      "end_lon": 35.36465,
-      "regions": [
-        "נגב וערבה"
-      ],
-      "settlements": [
-        "נווה זוהר",
-        "ערד"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2022-12-06_נווה זוהר.jpg"
     },
     {
       "id": 273,
@@ -11121,66 +9581,6 @@
       "thumbnail": "thumbnails/2023-09-04_מצובה_יערה.jpg"
     },
     {
-      "id": 327,
-      "file_name": "2023-09-04_מצובה_יערה_1.gpx",
-      "gpx_path": "GPX_files/2023-09-04_מצובה_יערה_1.gpx",
-      "date": "2023-09-04",
-      "date_source": "שם קובץ",
-      "activity": "הליכה רגלית",
-      "source": "הקלטה",
-      "distance_km": 8.36,
-      "elevation_gain_m": 146,
-      "elevation_loss_m": 149,
-      "point_count": 406,
-      "start_lat": 33.06504,
-      "start_lon": 35.16072,
-      "end_lat": 33.06497,
-      "end_lon": 35.16085,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "מצובה",
-        "יערה",
-        "שלומי"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2023-09-04_מצובה_יערה_1.jpg"
-    },
-    {
-      "id": 613,
-      "file_name": "2023-09-10_חיפה.gpx",
-      "gpx_path": "GPX_files/2023-09-10_חיפה.gpx",
-      "date": "2023-09-10",
-      "date_source": "שם קובץ",
-      "activity": "הליכה רגלית",
-      "source": "הקלטה",
-      "distance_km": 3.13,
-      "elevation_gain_m": 266,
-      "elevation_loss_m": 12,
-      "point_count": 4655,
-      "start_lat": 32.8196,
-      "start_lon": 34.99458,
-      "end_lat": 32.80546,
-      "end_lon": 34.98921,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "חיפה",
-        "טירת כרמל",
-        "כפר גלים"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2023-09-10_חיפה.jpg"
-    },
-    {
       "id": 329,
       "file_name": "2023-09-13_געתון_מעונה_עין יעקב.gpx",
       "gpx_path": "GPX_files/2023-09-13_געתון_מעונה_עין יעקב.gpx",
@@ -11300,36 +9700,6 @@
       "thumbnail": "thumbnails/2023-09-25_געתון_געתון_עין יעקב.jpg"
     },
     {
-      "id": 334,
-      "file_name": "2023-09-26_חיפה.gpx",
-      "gpx_path": "GPX_files/2023-09-26_חיפה.gpx",
-      "date": "2023-09-26",
-      "date_source": "שם קובץ",
-      "activity": "הליכה רגלית",
-      "source": "הקלטה",
-      "distance_km": 3.44,
-      "elevation_gain_m": 267,
-      "elevation_loss_m": 4,
-      "point_count": 5281,
-      "start_lat": 32.82193,
-      "start_lon": 34.99595,
-      "end_lat": 32.80552,
-      "end_lon": 34.98917,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "חיפה",
-        "טירת כרמל",
-        "כפר גלים"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2023-09-26_חיפה.jpg"
-    },
-    {
       "id": 335,
       "file_name": "2023-10-06_פוקהרה.gpx",
       "gpx_path": "GPX_files/2023-10-06_פוקהרה.gpx",
@@ -11440,64 +9810,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2023-10-14_געתון_עין יעקב_יחיעם.jpg"
-    },
-    {
-      "id": 339,
-      "file_name": "2023-10-21_געתון_נווה זיו_עין יעקב.gpx",
-      "gpx_path": "GPX_files/2023-10-21_געתון_נווה זיו_עין יעקב.gpx",
-      "date": "2023-10-21",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 9.81,
-      "elevation_gain_m": 229,
-      "elevation_loss_m": 226,
-      "point_count": 399,
-      "start_lat": 33.00502,
-      "start_lon": 35.21561,
-      "end_lat": 33.00502,
-      "end_lon": 35.21557,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "עין יעקב"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2023-10-21_געתון_נווה זיו_עין יעקב.jpg"
-    },
-    {
-      "id": 340,
-      "file_name": "2023-10-21_געתון_נווה זיו_עין יעקב_1.gpx",
-      "gpx_path": "GPX_files/2023-10-21_געתון_נווה זיו_עין יעקב_1.gpx",
-      "date": "2023-10-21",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 9.43,
-      "elevation_gain_m": 229,
-      "elevation_loss_m": 228,
-      "point_count": 3068,
-      "start_lat": 33.00505,
-      "start_lon": 35.21555,
-      "end_lat": 33.00509,
-      "end_lon": 35.21542,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "עין יעקב"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2023-10-21_געתון_נווה זיו_עין יעקב_1.jpg"
     },
     {
       "id": 341,
@@ -11890,35 +10202,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2024-03-21_אודים_יקום.jpg"
-    },
-    {
-      "id": 363,
-      "file_name": "2024-03-29_געתון_כברי_עין יעקב.gpx",
-      "gpx_path": "GPX_files/2024-03-29_געתון_כברי_עין יעקב.gpx",
-      "date": "2024-03-29",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 15.03,
-      "elevation_gain_m": 334,
-      "elevation_loss_m": 335,
-      "point_count": 4407,
-      "start_lat": 33.00548,
-      "start_lon": 35.21534,
-      "end_lat": 33.00508,
-      "end_lon": 35.21546,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "עין יעקב"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2024-03-29_געתון_כברי_עין יעקב.jpg"
     },
     {
       "id": 365,
@@ -12475,36 +10758,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2024-12-25_כברי_כפר ראש הנקרה_בן עמי.jpg"
-    },
-    {
-      "id": 413,
-      "file_name": "2025-01-05_געתון_עין יעקב.gpx",
-      "gpx_path": "GPX_files/2025-01-05_געתון_עין יעקב.gpx",
-      "date": "2025-01-05",
-      "date_source": "שם קובץ",
-      "activity": "הליכה רגלית",
-      "source": "הקלטה",
-      "distance_km": 5.35,
-      "elevation_gain_m": 113,
-      "elevation_loss_m": 109,
-      "point_count": 4338,
-      "start_lat": 33.00498,
-      "start_lon": 35.21542,
-      "end_lat": 33.00506,
-      "end_lon": 35.2155,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "עין יעקב",
-        "יחיעם"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2025-01-05_געתון_עין יעקב.jpg"
     },
     {
       "id": 414,
@@ -13333,66 +11586,6 @@
       "thumbnail": "thumbnails/2025-09-02_ליידן.jpg"
     },
     {
-      "id": 442,
-      "file_name": "2025-09-08_געתון_כברי_געתון.gpx",
-      "gpx_path": "GPX_files/2025-09-08_געתון_כברי_געתון.gpx",
-      "date": "2025-09-08",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 13.11,
-      "elevation_gain_m": 322,
-      "elevation_loss_m": 320,
-      "point_count": 4610,
-      "start_lat": 33.00504,
-      "start_lon": 35.21547,
-      "end_lat": 33.00502,
-      "end_lon": 35.21549,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם",
-        "כברי"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2025-09-08_געתון_כברי_געתון.jpg"
-    },
-    {
-      "id": 443,
-      "file_name": "2025-09-10_געתון_כברי_געתון.gpx",
-      "gpx_path": "GPX_files/2025-09-10_געתון_כברי_געתון.gpx",
-      "date": "2025-09-10",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 12.94,
-      "elevation_gain_m": 310,
-      "elevation_loss_m": 306,
-      "point_count": 4026,
-      "start_lat": 33.00505,
-      "start_lon": 35.21551,
-      "end_lat": 33.00504,
-      "end_lon": 35.21548,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם",
-        "כברי"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2025-09-10_געתון_כברי_געתון.jpg"
-    },
-    {
       "id": 444,
       "file_name": "2025-09-14_געתון_עין יעקב.gpx",
       "gpx_path": "GPX_files/2025-09-14_געתון_עין יעקב.gpx",
@@ -13628,36 +11821,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2025-10-07_אבירים.jpg"
-    },
-    {
-      "id": 455,
-      "file_name": "2025-10-11_געתון_כברי_געתון.gpx",
-      "gpx_path": "GPX_files/2025-10-11_געתון_כברי_געתון.gpx",
-      "date": "2025-10-11",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 13.05,
-      "elevation_gain_m": 310,
-      "elevation_loss_m": 306,
-      "point_count": 4125,
-      "start_lat": 33.00509,
-      "start_lon": 35.21549,
-      "end_lat": 33.00503,
-      "end_lon": 35.2155,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "געתון",
-        "יחיעם",
-        "כברי"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2025-10-11_געתון_כברי_געתון.jpg"
     },
     {
       "id": 456,
@@ -14042,35 +12205,6 @@
       "thumbnail": "thumbnails/2026-01-16_שבי ציון_נהרייה_מזרעה.jpg"
     },
     {
-      "id": 469,
-      "file_name": "2026-01-23_געתון_געתון.gpx",
-      "gpx_path": "GPX_files/2026-01-23_געתון_געתון.gpx",
-      "date": "2026-01-23",
-      "date_source": "שם קובץ",
-      "activity": "הליכה רגלית",
-      "source": "הקלטה",
-      "distance_km": 9.24,
-      "elevation_gain_m": 181,
-      "elevation_loss_m": 192,
-      "point_count": 4773,
-      "start_lat": 33.00509,
-      "start_lon": 35.21549,
-      "end_lat": 33.00504,
-      "end_lon": 35.2155,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "עין יעקב",
-        "געתון"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2026-01-23_געתון_געתון.jpg"
-    },
-    {
       "id": 470,
       "file_name": "2026-01-28_מרום גולן_עין זיוון.gpx",
       "gpx_path": "GPX_files/2026-01-28_מרום גולן_עין זיוון.gpx",
@@ -14217,35 +12351,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2026-02-07_געתון_כברי_גשר הזיו_הילה_געתון.jpg"
-    },
-    {
-      "id": 476,
-      "file_name": "2026-02-13_געתון_געתון.gpx",
-      "gpx_path": "GPX_files/2026-02-13_געתון_געתון.gpx",
-      "date": "2026-02-13",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 9.31,
-      "elevation_gain_m": 174,
-      "elevation_loss_m": 185,
-      "point_count": 3820,
-      "start_lat": 33.00512,
-      "start_lon": 35.21551,
-      "end_lat": 33.00505,
-      "end_lon": 35.2155,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "עין יעקב",
-        "געתון"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/2026-02-13_געתון_געתון.jpg"
     },
     {
       "id": 477,
@@ -15619,36 +13724,6 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2026-07-04_געתון_הילה_כברי_געתון.jpg"
-    },
-    {
-      "id": 534,
-      "file_name": "2026-07-04_געתון_הילה_כברי_נווה זיו_געתון.gpx",
-      "gpx_path": "GPX_files/2026-07-04_געתון_הילה_כברי_נווה זיו_געתון.gpx",
-      "date": "2026-07-04",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 49.86,
-      "elevation_gain_m": 1227,
-      "elevation_loss_m": 1221,
-      "point_count": 2191,
-      "start_lat": 33.00508,
-      "start_lon": 35.21549,
-      "end_lat": 33.00507,
-      "end_lon": 35.21552,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "מעיליא",
-        "געתון",
-        "מנות"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 2,
-      "driving": [],
-      "thumbnail": "thumbnails/2026-07-04_געתון_הילה_כברי_נווה זיו_געתון.jpg"
     },
     {
       "id": 536,
@@ -18457,36 +16532,6 @@
       "removed_points": 1,
       "driving": [],
       "thumbnail": "thumbnails/סינגלים דימונה.jpg"
-    },
-    {
-      "id": 724,
-      "file_name": "שבי ציון אפק 2026-09-17 תכנון.gpx",
-      "gpx_path": "GPX_files/שבי ציון אפק 2026-09-17 תכנון.gpx",
-      "date": "2026-09-17",
-      "date_source": "שם קובץ",
-      "activity": "רכיבת אופניים",
-      "source": "הקלטה",
-      "distance_km": 47.82,
-      "elevation_gain_m": 64,
-      "elevation_loss_m": 64,
-      "point_count": 9581,
-      "start_lat": 32.98216,
-      "start_lon": 35.08214,
-      "end_lat": 32.98231,
-      "end_lon": 35.08199,
-      "regions": [
-        "צפון"
-      ],
-      "settlements": [
-        "שבי ציון",
-        "עין המפרץ",
-        "כפר מסריק"
-      ],
-      "settlements_found": true,
-      "invalid": false,
-      "removed_points": 0,
-      "driving": [],
-      "thumbnail": "thumbnails/שבי ציון אפק 2026-09-17 תכנון.jpg"
     },
     {
       "id": 740,
