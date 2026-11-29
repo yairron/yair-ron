@@ -466,6 +466,14 @@ function getFiltered() {
         ' ' + getPlaces(r.id).join(' ').toLowerCase();
       var terms = q.split(',').map(function (t) { return t.trim(); }).filter(function (t) { return t.length > 0; });
       if (!terms.length) return false;
+      // "#13" - חיפוש לפי מספר המסלול בלבד (התאמה מדויקת, עד 3 ספרות). כמה מספרים
+      // בפסיקים ("#13, #21") - מסלול שתואם לאחד מהם; שאר המונחים עדיין חייבים להתאים כולם.
+      var idTerms = terms.filter(function (t) { return /^#\d{1,3}$/.test(t); });
+      if (idTerms.length) {
+        var idMatch = idTerms.some(function (t) { return String(r.id) === String(parseInt(t.slice(1), 10)); });
+        if (!idMatch) return false;
+        terms = terms.filter(function (t) { return idTerms.indexOf(t) === -1; });
+      }
       var allTermsMatch = terms.every(function (term) { return haystack.indexOf(term) !== -1; });
       if (!allTermsMatch) return false;
     }

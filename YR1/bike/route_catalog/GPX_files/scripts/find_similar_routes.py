@@ -3,144 +3,112 @@
 """
 find_similar_routes.py
 =======================
-מזהה מסלולים חופפים/כפולים בקטלוג לפי גאומטריה בפועל (לא לפי שם קובץ) - סקריפט
-ניתוח עצמאי להרצה ידנית, לא חלק מ-pipeline הבנייה הרגיל (build_routes_catalog.py)
-ולא נוגע בקובץ הקטלוג. משתמש חוזר ב-extract_track_points/clean_track_points
-מתוך build_routes_catalog.py (כולל תיקון "עוגן מורעל") ובקבועי renamer -
-לא ממציא לוגיקת קריאת/ניקוי GPX חדשה.
+מזהה מסלולים זהים בקטלוג לפי גאומטריית הרכיבה בפועל (לא לפי שם קובץ) - סקריפט
+ניתוח עצמאי להרצה ידנית, לא חלק מ-pipeline הבנייה (build_routes_catalog.py) ולא
+נוגע בקובץ הקטלוג. קריאת/ניקוי GPX דרך extract_track_points/clean_track_points
+של build_routes_catalog.py - לא לוגיקה חדשה.
 
-רקע/החלטות (סוכם עם המשתמש, 18.08.2026):
+הגדרת "זהה" - עודכנה 28.11.2026 (מחקר על כל קבצי הקטלוג, סוכם עם יאיר):
 
-  קריטריון "זהה" (שני מסלולים הם אותו מסלול פיזי):
-    - התחלה וסיום קרובים בין שני המסלולים (עד סף, ראו SAME_ENDPOINT_*)
-    - הפרש אורך כולל עד 3%
-    - לפחות SAME_SAMPLE_PASS_RATIO (90%) מדגימות כל 200 מ' לאורך המסלול הקצר
-      נמצאות בטווח סביר מהנקודה **הקרובה ביותר** על פני כל המסלול השני - לא
-      לפי אינדקס מקביל/זמן, כי סטייה מקומית קטנה (עיקוף, עצירה) הייתה מזיזה
-      את כל ההתאמות אחריה ומייצרת פערים מדומים לאורך שאר המסלול.
+  שתי רמות בלבד: "זהה" או "לא זהה" (אין "חשוד", אין "הכלה").
 
-  קריטריון "שונה":
-    - התחלה או סיום רחוקים מדי, או הפרש אורך מעל 5%, או ממוצע הדגימות חורג.
+  שיטה: כל מסלול נדגם מחדש לנקודה כל 20 מ'. לכל נקודה של A - המרחק לנקודה
+  הקרובה ביותר ב-B (בכל מקום לאורכו, לא לפי סדר/זמן), ולהפך. "סטייה" = רצף
+  רציף של נקודות שרחוקות יותר מ-50 מ' מהמסלול השני.
 
-  כל מה שביניהם -> "חשוד - לבדיקה ידנית" (לא בינארי, כדי לא לפספס/להטעות).
+  למה 50 מ': בין רכיבות חוזרות אמיתיות על אותו נתיב, רעש ה-GPS הוא חציון 5 מ',
+  99% מהנקודות עד 12 מ'. קפיצות GPS בודדות מגיעות עד ~80 מ' אבל תמיד קצרות
+  (פחות מ-100 מ' ברצף) - לכן ההכרעה היא לפי אורך הרצף, לא לפי נקודה בודדת.
 
-  ספים יחסיים לאורך: לא רק מטרים קבועים - סף = max(מטרים קבועים, אחוז מהאורך),
-  כדי שמסלול קצר (הליכה של 2 ק"מ) לא "ייענש" יותר ממסלול ארוך (רכיבה של
-  100 ק"מ) על אותה סטייה במטרים.
+  זוג "זהה" אם בשני הכיוונים (A מול B וגם B מול A):
+    1. כל סטייה באמצע המסלול קצרה מ-300 מ' (MAX_MID_DEVIATION_M).
+    2. סטייה בהתחלה או בסיום (רצף שנוגע בקצה המסלול) - עד 300 מ'
+       (MAX_END_DEVIATION_M). למשל יציאה מהבית מול יציאה מהחניה.
+    3. אורך החלק החופף דומה בשני המסלולים (MATCHED_LEN_DIFF_*): מונע מצב של
+       אותו שביל בכיוון אחד מול הלוך-חזור עליו (למשל #184 מול #442 - כיסוי
+       גאומטרי ~100%, אבל 6.8 מול 13.3 ק"מ).
+  כיוון הרכיבה לא משנה (מסלול הפוך על אותו נתיב = זהה).
 
-  נבדק גם כיוון הפוך (התחלה של A מול סיום של B ולהפך) - מסלול הלוך-חזור/הפוך
-  על אותו נתיב הוא עדיין "אותו מסלול".
+  ההגדרה הקודמת (18.08.2026: 90% מדגימות כל 200 מ' עד 100 מ', קצוות ואורך
+  קרובים) סימנה כ"זהים" גם זוגות עם עיקוף רציף של 400-600 מ' ואף ~2 ק"מ
+  (10% "פספוס" במסלול של 12 ק"מ = 1.2 ק"מ נתיב שונה) - הוחלפה.
 
-  "הכלה" - קטגוריה נוספת: מסלול קצר משמעותית שכל דגימותיו נמצאות קרוב לנתיב
-  של מסלול ארוך ממנו (בכל מיקום לאורכו, לא רק מההתחלה) - למשל מסלול שהוא
-  קטע-פתיחה מדויק של מסלול ארוך יותר. לא נבדק לפי התחלה/סיום בכלל.
-
-  סינון מקדים: רק בין מסלולים מאותה פעילות (activity), לא כולל מסלולים
-  שמסומנים invalid=true, ורק בין מסלולים שחולקים לפחות אזור גאוגרפי אחד
-  (regions) - כדי לצמצם באופן זול את מרחב הזוגות לפני החישוב היקר.
+  לא נבדקים: מסלולים invalid=true, וקובצי "רשת_מסלולים_" (רשת, לא רכיבה).
+  סינון מקדים זול: זוגות שחולקים לפחות 40% מתאי 250 מ' של המסלול הקטן ויחס
+  אורכים לפחות 0.4.
 
 הרצה: python find_similar_routes.py
-פלט: מודפס למסך + נשמר כ-CSV תחת support_data/similar_routes_report.csv
+פלט: מודפס למסך (זוגות + קבוצות) + CSV תחת support_data/similar_routes_report.csv
 """
 
 import csv
+import json
+import math
 import sys
 import time
+from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import gpx_analyzer as analyzer          # noqa: E402
 import build_routes_catalog as builder   # noqa: E402
-import gpx_meaningful_rename as renamer  # noqa: E402
 
-import json
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8")
 
 CATALOG_PATH = Path(r"G:\My Drive\התנדבות\אתרים\yair-main\YR1\bike\route_catalog\data\routes-catalog.json")
 REPORT_PATH = Path(__file__).resolve().parent / "support_data" / "similar_routes_report.csv"
 
-# ---------- ספי "זהה" ----------
-SAME_LENGTH_DIFF_PCT = 3.0
-SAME_ENDPOINT_ABS_M = 50.0
-SAME_ENDPOINT_REL = 0.005      # 0.5% מהאורך
-SAME_SAMPLE_ABS_M = 100.0
-SAME_SAMPLE_REL = 0.01         # 1% מהאורך
-SAME_SAMPLE_PASS_RATIO = 0.9   # לפחות 90% מהדגימות בטווח
+STEP_M = 20.0                 # מרווח דגימה
+OFF_ROUTE_M = 50.0            # נקודה רחוקה מזה מהמסלול השני = חלק מסטייה
+MAX_MID_DEVIATION_M = 300.0   # סטייה באמצע: זהה רק אם קצרה מזה
+MAX_END_DEVIATION_M = 300.0   # סטייה בהתחלה/בסיום: זהה אם עד זה
+MATCHED_LEN_DIFF_ABS_M = 300.0
+MATCHED_LEN_DIFF_REL = 0.05   # הפרש מותר באורך החלק החופף: max(300 מ', 5%)
 
-# ---------- ספי "שונה" ----------
-DIFF_LENGTH_DIFF_PCT = 5.0
-DIFF_ENDPOINT_ABS_M = 1000.0
-DIFF_ENDPOINT_REL = 0.05       # 5% מהאורך
-DIFF_SAMPLE_ABS_M = 300.0
-DIFF_SAMPLE_REL = 0.03         # 3% מהאורך
+# סינון מקדים
+COARSE_CELL_M = 250.0
+MIN_SHARED_CELLS = 0.4
+MIN_LEN_RATIO = 0.4
+NETWORK_PREFIX = "רשת_מסלולים_"
 
-# ---------- הכלה ----------
-CONTAINMENT_MAX_LEN_RATIO = 0.9    # הקצר חייב להיות מתחת ל-90% מאורך הארוך
-CONTAINMENT_SAMPLE_PASS_RATIO = 0.9
-CONTAINMENT_QUICK_CHECK_M = 500.0  # סינון מקדים זול: נקודת התחלה של הקצר חייבת
-                                    # להיות קרובה למסלול הארוך במידה סבירה
+# רשת חיפוש שכנים במעלות. תא ~100 מ' לפחות (עד קו רוחב ~60), כך שחיפוש 3x3
+# תאים מחזיר מרחק מדויק לכל נקודה עד 100 מ' - מספיק לסף 50 מ'.
+FINE_LAT = 0.0009
+FINE_LON = 0.0012
+COARSE_LAT = FINE_LAT * COARSE_CELL_M / 100.0
+COARSE_LON = FINE_LON * COARSE_CELL_M / 100.0
+CAP_M = 200.0
 
-SAMPLE_INTERVAL_M = 200.0
-DENSE_INTERVAL_M = 50.0
-
-
-def haversine_m(lat1, lon1, lat2, lon2):
-    return renamer.haversine_km(lat1, lon1, lat2, lon2) * 1000.0
+M_PER_DEG_LAT = 110574.0
+M_PER_DEG_LON = 111320.0
 
 
-def cumulative_distances_m(coords):
-    cum = [0.0]
+def dist_m(lat1, lon1, lat2, lon2):
+    """מרחק מקורב (equirectangular) - מדויק בהחלט למרחקים של עשרות-מאות מטרים."""
+    k = math.cos(math.radians((lat1 + lat2) / 2))
+    return math.hypot((lon2 - lon1) * M_PER_DEG_LON * k, (lat2 - lat1) * M_PER_DEG_LAT)
+
+
+def resample(coords, step):
+    """נקודה כל step מטרים לאורך המסלול (לפי מרחק מצטבר, לא לפי זמן)."""
+    out = [coords[0]]
+    carry = 0.0
     for i in range(1, len(coords)):
-        cum.append(cum[-1] + haversine_m(coords[i - 1][0], coords[i - 1][1], coords[i][0], coords[i][1]))
-    return cum
-
-
-def resample_by_distance(coords, cum, interval_m):
-    """מדגם את המסלול לפי מרחק מצטבר (לא לפי אינדקס/זמן גולמי) - נקודה כל
-    interval_m מטרים בדיוק, באינטרפולציה לינארית בין שתי הנקודות הגולמיות
-    שמקיפות אותה."""
-    total = cum[-1]
-    if total <= 0:
-        return [coords[0]]
-    targets = []
-    d = 0.0
-    while d < total:
-        targets.append(d)
-        d += interval_m
-    targets.append(total)
-
-    result = []
-    j = 0
-    n = len(coords)
-    for t in targets:
-        while j < n - 2 and cum[j + 1] < t:
-            j += 1
-        d0, d1 = cum[j], cum[j + 1]
-        if d1 <= d0:
-            result.append(coords[j])
-        else:
-            frac = max(0.0, min(1.0, (t - d0) / (d1 - d0)))
-            lat = coords[j][0] + frac * (coords[j + 1][0] - coords[j][0])
-            lon = coords[j][1] + frac * (coords[j + 1][1] - coords[j][1])
-            result.append((lat, lon))
-    return result
-
-
-def nearest_point_distance_m(pt, dense_points):
-    """המרחק (מ') מ-pt לנקודה הקרובה ביותר מתוך dense_points - חיפוש גס, לא
-    היטל על קטע (segment projection) - קירוב סביר בהתחשב ברזולוציית הדגימה
-    הצפופה (DENSE_INTERVAL_M)."""
-    best = None
-    lat0, lon0 = pt
-    for lat1, lon1 in dense_points:
-        d = haversine_m(lat0, lon0, lat1, lon1)
-        if best is None or d < best:
-            best = d
-    return best
-
-
-def threshold(abs_m, rel_frac, length_m):
-    return max(abs_m, rel_frac * length_m)
+        (a0, o0), (a1, o1) = coords[i - 1], coords[i]
+        seg = dist_m(a0, o0, a1, o1)
+        if seg == 0:
+            continue
+        d = step - carry
+        while d <= seg:
+            t = d / seg
+            out.append((a0 + (a1 - a0) * t, o0 + (o1 - o0) * t))
+            d += step
+        carry = seg - (d - step)
+    if out[-1] != coords[-1]:
+        out.append(coords[-1])
+    return out
 
 
 def load_catalog():
@@ -150,205 +118,164 @@ def load_catalog():
 
 
 def precompute(routes_meta, gpx_dir):
-    """מחשב פעם אחת לכל מסלול: נקודות נקיות, אורך מצטבר, דגימות כל 200מ',
-    ודגימות צפופות כל 50מ' (למניעת פענוח/ניקוי GPX חוזר בכל זוג)."""
     data = {}
     skipped = 0
-    for i, r in enumerate(routes_meta, 1):
-        if r.get("invalid"):
+    for r in routes_meta:
+        if r.get("invalid") or r["file_name"].startswith(NETWORK_PREFIX):
             continue
         path = gpx_dir / r["file_name"]
         if not path.exists():
             skipped += 1
             continue
-        raw_points = builder.extract_track_points(path)
-        cleaned, _ = builder.clean_track_points(raw_points)
+        cleaned, _ = builder.clean_track_points(builder.extract_track_points(path))
         coords = [(p["lat"], p["lon"]) for p in cleaned]
         if len(coords) < 5:
             skipped += 1
             continue
-        cum = cumulative_distances_m(coords)
-        total_len_m = cum[-1]
-        if total_len_m < 100:
+        s = resample(coords, STEP_M)
+        if len(s) < 5:
             skipped += 1
             continue
-        data[r["file_name"]] = {
-            "meta": r,
-            "total_len_m": total_len_m,
-            "start": coords[0],
-            "end": coords[-1],
-            "samples_200": resample_by_distance(coords, cum, SAMPLE_INTERVAL_M),
-            "dense_50": resample_by_distance(coords, cum, DENSE_INTERVAL_M),
-        }
-        if i % 100 == 0:
-            print(f"  [{i}/{len(routes_meta)}] עובדו...")
-    print(f"מוכנים {len(data)} מסלולים לניתוח ({skipped} דולגו - invalid/קובץ חסר/קצר מדי)")
+        fine = defaultdict(list)
+        for i, (la, lo) in enumerate(s):
+            fine[(int(la // FINE_LAT), int(lo // FINE_LON))].append(i)
+        coarse = {(int(la // COARSE_LAT), int(lo // COARSE_LON)) for la, lo in s}
+        data[r["file_name"]] = {"meta": r, "s": s, "fine": fine, "coarse": coarse,
+                                "len_m": (len(s) - 1) * STEP_M}
+    print(f"מוכנים {len(data)} מסלולים לניתוח ({skipped} דולגו - קובץ חסר/קצר מדי)")
     return data
 
 
-def sample_deviation_stats(samples, dense_target):
-    devs = [nearest_point_distance_m(p, dense_target) for p in samples]
-    mean_dev = sum(devs) / len(devs)
-    max_dev = max(devs)
-    return mean_dev, max_dev, devs
+def nearest_m(pt, B):
+    la, lo = pt
+    ci, cj = int(la // FINE_LAT), int(lo // FINE_LON)
+    best = CAP_M
+    s = B["s"]
+    for di in (-1, 0, 1):
+        for dj in (-1, 0, 1):
+            for j in B["fine"].get((ci + di, cj + dj), ()):
+                d = dist_m(la, lo, s[j][0], s[j][1])
+                if d < best:
+                    best = d
+    return best
 
 
-def check_containment(short_key, long_key, data):
-    s, l = data[short_key], data[long_key]
-    if s["total_len_m"] / l["total_len_m"] > CONTAINMENT_MAX_LEN_RATIO:
-        return None
-    # סינון מקדים זול: נק' ההתחלה של הקצר צריכה להיות קרובה-יחסית לנתיב הארוך
-    # (לפי דגימה גסה של הארוך), לפני שמריצים את הבדיקה המלאה היקרה.
-    quick = nearest_point_distance_m(s["start"], l["dense_50"][::max(1, len(l["dense_50"]) // 40)])
-    if quick > CONTAINMENT_QUICK_CHECK_M * 3:
-        return None
-    pass_thr = threshold(SAME_SAMPLE_ABS_M, SAME_SAMPLE_REL, s["total_len_m"])
-    mean_dev, max_dev, devs = sample_deviation_stats(s["samples_200"], l["dense_50"])
-    pass_ratio = sum(1 for d in devs if d <= pass_thr) / len(devs)
-    if pass_ratio >= CONTAINMENT_SAMPLE_PASS_RATIO:
-        return {"pass_ratio": round(pass_ratio, 3), "mean_dev_m": round(mean_dev, 1), "max_dev_m": round(max_dev, 1)}
-    return None
+def deviations(A, B):
+    """כל רצפי הנקודות של A שרחוקות מ-B יותר מ-OFF_ROUTE_M: [(אורך מ', מקס' מ', 'start'|'middle'|'end')]."""
+    ds = [nearest_m(p, B) for p in A["s"]]
+    out, i, n = [], 0, len(ds)
+    while i < n:
+        if ds[i] > OFF_ROUTE_M:
+            j = i
+            while j < n and ds[j] > OFF_ROUTE_M:
+                j += 1
+            pos = "start" if i == 0 else ("end" if j == n else "middle")
+            out.append(((j - i) * STEP_M, max(ds[i:j]), pos))
+            i = j
+        else:
+            i += 1
+    return out
 
 
-def check_same_or_different(key_a, key_b, data):
-    a, b = data[key_a], data[key_b]
-    len_a, len_b = a["total_len_m"], b["total_len_m"]
-    length_diff_pct = abs(len_a - len_b) / max(len_a, len_b) * 100
-    avg_len = (len_a + len_b) / 2
+def compare(A, B):
+    """מחזיר (זהה?, סיבה, פרטים)."""
+    dev_a, dev_b = deviations(A, B), deviations(B, A)
+    worst_mid = max([d[0] for d in dev_a + dev_b if d[2] == "middle"], default=0.0)
+    worst_end = max([d[0] for d in dev_a + dev_b if d[2] != "middle"], default=0.0)
+    matched_a = A["len_m"] - sum(d[0] for d in dev_a)
+    matched_b = B["len_m"] - sum(d[0] for d in dev_b)
+    matched_diff = abs(matched_a - matched_b)
+    matched_thr = max(MATCHED_LEN_DIFF_ABS_M, MATCHED_LEN_DIFF_REL * max(matched_a, matched_b))
+    info = {"worst_mid_m": worst_mid, "worst_end_m": worst_end, "n_dev": len(dev_a) + len(dev_b),
+            "matched_diff_m": round(matched_diff)}
+    if worst_mid >= MAX_MID_DEVIATION_M:
+        return False, f"סטייה באמצע {worst_mid:.0f} מ'", info
+    if worst_end > MAX_END_DEVIATION_M:
+        return False, f"סטייה בקצה {worst_end:.0f} מ'", info
+    if matched_diff > matched_thr:
+        return False, f"אורך חופף שונה ב-{matched_diff:.0f} מ' (מעבר חוזר על אותו קטע)", info
+    return True, "", info
 
-    d_start_start = haversine_m(*a["start"], *b["start"])
-    d_end_end = haversine_m(*a["end"], *b["end"])
-    d_start_end = haversine_m(*a["start"], *b["end"])
-    d_end_start = haversine_m(*a["end"], *b["start"])
 
-    forward_max = max(d_start_start, d_end_end)
-    reversed_max = max(d_start_end, d_end_start)
-    if reversed_max < forward_max:
-        reversed_dir = True
-        ep1, ep2 = d_start_end, d_end_start
-    else:
-        reversed_dir = False
-        ep1, ep2 = d_start_start, d_end_end
+def candidate_pairs(data):
+    inv = defaultdict(list)
+    for k, d in data.items():
+        for c in d["coarse"]:
+            inv[c].append(k)
+    shared = defaultdict(int)
+    for ids in inv.values():
+        for i in range(len(ids)):
+            for j in range(i + 1, len(ids)):
+                a, b = ids[i], ids[j]
+                shared[(a, b) if a < b else (b, a)] += 1
+    out = []
+    for (a, b), n in shared.items():
+        A, B = data[a], data[b]
+        if n / min(len(A["coarse"]), len(B["coarse"])) < MIN_SHARED_CELLS:
+            continue
+        if min(A["len_m"], B["len_m"]) / max(A["len_m"], B["len_m"]) < MIN_LEN_RATIO:
+            continue
+        out.append((a, b))
+    return out
 
-    same_ep_thr = threshold(SAME_ENDPOINT_ABS_M, SAME_ENDPOINT_REL, avg_len)
-    diff_ep_thr = threshold(DIFF_ENDPOINT_ABS_M, DIFF_ENDPOINT_REL, avg_len)
-    endpoint_same_ok = ep1 <= same_ep_thr and ep2 <= same_ep_thr
-    endpoint_diff = ep1 > diff_ep_thr or ep2 > diff_ep_thr
 
-    # רק אם יש סיכוי סביר (לא ברור-שונה) ממשיכים לבדיקת הדגימות היקרה
-    if endpoint_diff and length_diff_pct > DIFF_LENGTH_DIFF_PCT:
-        return {
-            "verdict": "שונה", "reversed": reversed_dir, "length_diff_pct": round(length_diff_pct, 1),
-            "endpoint1_m": round(ep1, 1), "endpoint2_m": round(ep2, 1),
-            "mean_dev_m": None, "max_dev_m": None, "pass_ratio": None,
-        }
+def groups_of(pairs):
+    parent = {}
 
-    shorter_samples = a["samples_200"] if len_a <= len_b else b["samples_200"]
-    longer_dense = b["dense_50"] if len_a <= len_b else a["dense_50"]
-    same_sample_thr = threshold(SAME_SAMPLE_ABS_M, SAME_SAMPLE_REL, avg_len)
-    diff_sample_thr = threshold(DIFF_SAMPLE_ABS_M, DIFF_SAMPLE_REL, avg_len)
-    mean_dev, max_dev, devs = sample_deviation_stats(shorter_samples, longer_dense)
-    pass_ratio = sum(1 for d in devs if d <= same_sample_thr) / len(devs)
+    def find(x):
+        parent.setdefault(x, x)
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
 
-    is_same = (length_diff_pct <= SAME_LENGTH_DIFF_PCT and endpoint_same_ok
-               and pass_ratio >= SAME_SAMPLE_PASS_RATIO)
-    is_diff = (length_diff_pct > DIFF_LENGTH_DIFF_PCT or endpoint_diff
-               or mean_dev > diff_sample_thr)
-
-    verdict = "זהה" if is_same else ("שונה" if is_diff else "חשוד - לבדיקה ידנית")
-
-    return {
-        "verdict": verdict, "reversed": reversed_dir, "length_diff_pct": round(length_diff_pct, 1),
-        "endpoint1_m": round(ep1, 1), "endpoint2_m": round(ep2, 1),
-        "mean_dev_m": round(mean_dev, 1), "max_dev_m": round(max_dev, 1), "pass_ratio": round(pass_ratio, 3),
-    }
+    for a, b in pairs:
+        parent[find(a)] = find(b)
+    g = defaultdict(list)
+    for x in parent:
+        g[find(x)].append(x)
+    return sorted(g.values(), key=len, reverse=True)
 
 
 def main():
     t0 = time.time()
-    gpx_dir = analyzer.get_gpx_dir()
-    routes_meta = load_catalog()
-    print(f"נטענו {len(routes_meta)} מסלולים מהקטלוג")
+    data = precompute(load_catalog(), analyzer.get_gpx_dir())
+    pairs = candidate_pairs(data)
+    print(f"בודק {len(pairs)} זוגות מועמדים...")
 
-    print("\nשלב 1: קריאה+ניקוי GPX וחישוב דגימות לכל מסלול (פעם אחת)")
-    data = precompute(routes_meta, gpx_dir)
+    same = []
+    for k, (a, b) in enumerate(pairs, 1):
+        ok, _, info = compare(data[a], data[b])
+        if ok:
+            same.append((a, b, info))
+        if k % 2000 == 0:
+            print(f"  ...{k}/{len(pairs)}")
 
-    keys = list(data.keys())
-    # אינדקס הפוך לפי (activity, region בודד) - כל מסלול נכנס לכמה קבוצות (אחת
-    # לכל אזור שהוא חוצה), וזוג מסלולים שחולק **כל** אזור משותף אחד ייבדק -
-    # לא "קיבוץ" בלעדי שעלול לפספס זוג שמתחבר רק דרך אזור שלישי (transitively).
-    from collections import defaultdict
-    region_index = defaultdict(list)
-    for k in keys:
-        m = data[k]["meta"]
-        act = m.get("activity")
-        for reg in (m.get("regions") or [None]):
-            region_index[(act, reg)].append(k)
-
-    candidate_pairs = set()
-    for members in region_index.values():
-        n = len(members)
-        for i in range(n):
-            for j in range(i + 1, n):
-                candidate_pairs.add(tuple(sorted((members[i], members[j]))))
-
-    total_pairs_considered = 0
-    same_results = []
-    contain_results = []
-    suspect_results = []
-
-    print(f"\nשלב 2: השוואת {len(candidate_pairs)} זוגות מועמדים (פעילות+אזור משותף)")
-    for ka, kb in candidate_pairs:
-        total_pairs_considered += 1
-        res = check_same_or_different(ka, kb, data)
-        if res["verdict"] == "זהה":
-            same_results.append((ka, kb, res))
-        elif res["verdict"] == "חשוד - לבדיקה ידנית":
-            suspect_results.append((ka, kb, res))
-        elif res["length_diff_pct"] > SAME_LENGTH_DIFF_PCT:
-            # לא "זהה"/"חשוד" - בודקים גם הכלה (לא תלוי בהתחלה/סיום)
-            len_a, len_b = data[ka]["total_len_m"], data[kb]["total_len_m"]
-            short_key, long_key = (ka, kb) if len_a <= len_b else (kb, ka)
-            c = check_containment(short_key, long_key, data)
-            if c:
-                contain_results.append((short_key, long_key, c))
-        if total_pairs_considered % 2000 == 0:
-            print(f"  ...{total_pairs_considered}/{len(candidate_pairs)} זוגות נבדקו")
-
-    elapsed = time.time() - t0
-    print(f"\nהושלם ב-{elapsed:.1f} שניות. נבדקו {total_pairs_considered} זוגות מועמדים.")
-    print(f"  זהה: {len(same_results)}")
-    print(f"  חשוד - לבדיקה ידנית: {len(suspect_results)}")
-    print(f"  הכלה (מסלול קצר בתוך ארוך): {len(contain_results)}")
-
-    def route_id(key):
-        return data[key]["meta"].get("id", "")
+    rid = lambda key: data[key]["meta"].get("id", "")
+    km = lambda key: round(data[key]["len_m"] / 1000, 2)
+    src = lambda key: data[key]["meta"].get("source", "")
+    same.sort(key=lambda t: (int(rid(t[0]) or 0), int(rid(t[1]) or 0)))
+    groups = groups_of([(a, b) for a, b, _ in same])
 
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
     with open(REPORT_PATH, "w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.writer(f)
-        writer.writerow(["קטגוריה", "מזהה א'", "קובץ א'", "מזהה ב'", "קובץ ב'", "verdict/יחס", "הפוך?",
-                          "הפרש אורך %", "מרחק-קצה 1 (מ')", "מרחק-קצה 2 (מ')",
-                          "סטיית-דגימה ממוצעת (מ')", "סטיית-דגימה מקס' (מ')", "אחוז-מעבר"])
-        for ka, kb, res in same_results:
-            writer.writerow(["זהה", route_id(ka), ka, route_id(kb), kb, res["verdict"], res["reversed"], res["length_diff_pct"],
-                              res["endpoint1_m"], res["endpoint2_m"], res["mean_dev_m"], res["max_dev_m"], res["pass_ratio"]])
-        for ka, kb, res in suspect_results:
-            writer.writerow(["חשוד", route_id(ka), ka, route_id(kb), kb, res["verdict"], res["reversed"], res["length_diff_pct"],
-                              res["endpoint1_m"], res["endpoint2_m"], res["mean_dev_m"], res["max_dev_m"], res["pass_ratio"]])
-        for short_k, long_k, c in contain_results:
-            writer.writerow(["הכלה", route_id(short_k), short_k, route_id(long_k), long_k, "מוכל-ב", "", "", "", "",
-                              c["mean_dev_m"], c["max_dev_m"], c["pass_ratio"]])
-    print(f"\nדוח מלא נשמר ב: {REPORT_PATH}")
+        w = csv.writer(f)
+        w.writerow(["קבוצה", "מזהה א'", "קובץ א'", "מקור א'", "ק\"מ א'",
+                    "מזהה ב'", "קובץ ב'", "מקור ב'", "ק\"מ ב'",
+                    "סטייה מקס' באמצע (מ')", "סטייה מקס' בקצה (מ')", "מספר סטיות"])
+        gid = {key: n for n, g in enumerate(groups, 1) for key in g}
+        for a, b, info in same:
+            w.writerow([gid[a], rid(a), a, src(a), km(a), rid(b), b, src(b), km(b),
+                        round(info["worst_mid_m"]), round(info["worst_end_m"]), info["n_dev"]])
 
-    def show(title, rows, limit=15):
-        print(f"\n{'=' * 60}\n{title} (מציג עד {limit} מתוך {len(rows)})\n{'=' * 60}")
-        for row in rows[:limit]:
-            print(" | ".join(str(x) for x in row))
-
-    show("זהה", [(ka, kb, res["reversed"], res["length_diff_pct"], res["pass_ratio"]) for ka, kb, res in same_results])
-    show("חשוד - לבדיקה ידנית", [(ka, kb, res["length_diff_pct"], res["pass_ratio"]) for ka, kb, res in suspect_results])
-    show("הכלה", [(short_k, long_k, c["pass_ratio"]) for short_k, long_k, c in contain_results])
+    print(f"\nהושלם ב-{time.time() - t0:.0f} שניות.")
+    print(f"זוגות זהים: {len(same)}, ב-{len(groups)} קבוצות")
+    for n, g in enumerate(groups, 1):
+        ids = sorted(g, key=lambda key: int(rid(key) or 0))
+        print(f"\nקבוצה {n} ({len(g)} מסלולים):")
+        for key in ids:
+            print(f"  #{rid(key)}  {key}  [{src(key)}, {km(key)} ק\"מ]")
+    print(f"\nדוח מלא: {REPORT_PATH}")
 
 
 if __name__ == "__main__":
