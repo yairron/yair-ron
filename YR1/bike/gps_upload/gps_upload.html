@@ -111,6 +111,12 @@ input[type="file"]{display:none}
 .area-route-item:hover{background:var(--light)}
 .area-route-item.selected{background:#FFE7D1;font-weight:700;box-shadow:inset -4px 0 0 #FF6D00}
 .area-route-km{color:var(--primary);white-space:nowrap}
+.actions-row select.area-net-select{background:rgba(255,255,255,.9);color:var(--primary);border:none;border-radius:12px;padding:7px 12px;font-size:.95rem;font-weight:700;cursor:pointer;font-family:'Assistant',sans-serif;box-shadow:0 4px 12px rgba(0,0,0,.15)}
+.area-dedup select{font-family:'Assistant',sans-serif;font-size:.9rem;font-weight:600;border:1px solid #ccc;border-radius:8px;padding:3px 6px;color:var(--dark);background:white}
+.area-route-act{display:inline-block;font-size:.78rem;font-weight:700;border-radius:10px;padding:1px 8px;margin-inline-start:8px;white-space:nowrap}
+.area-route-act.act-bike{background:#E3F2E9;color:#1F6B4C}
+.area-route-act.act-walk{background:#FFF0D9;color:#A15C00}
+.area-route-act.act-unknown{background:#ECEFF1;color:#546E7A}
 
 footer{text-align:center;margin-top:20px;padding:20px;color:rgba(255,255,255,.85);font-size:.9rem}
 footer a{color:white;text-decoration:underline;font-weight:600}
@@ -156,7 +162,14 @@ footer a{color:white;text-decoration:underline;font-weight:600}
       <button onclick="selectEditMode('freehand')">✏️ הוספת נקודות חופשי (בלי הצמדה)<span class="mode-check" id="checkFreehand">✓</span></button>
       <button class="finish-option" onclick="stopEditMode()">⏹️ סיום עריכה</button>
     </div>
-    <button onclick="selectAreaMode()">🔲 רשת מסלולים קיימים באזור</button>
+    <!-- רשת מסלולים באזור - רשימה נגללת במקום כפתור (06.12.2026): בחירה באפשרות
+         מגדירה את הסינון ומתחילה בחירת אזור; הרשימה חוזרת מיד לכותרת, כדי שאפשר
+         יהיה לבחור שוב אותה אפשרות לאזור חדש. החלפת הסינון לאזור קיים - בסרגל האזור. -->
+    <select id="areaNetSelect" class="area-net-select" onchange="startAreaFromSelect(this)" aria-label="רשת מסלולים קיימים באזור">
+      <option value="" selected disabled hidden>🔲 רשת מסלולים קיימים באזור</option>
+      <option value="bike">🚲 מסלולי רכיבת אופניים</option>
+      <option value="all">🗺️ כלל המסלולים</option>
+    </select>
     <button onclick="downloadNewRoute()">⬇️ הורדת מסלול חדש</button>
     <button onclick="deleteNewSegmentAsk()">🗑️ מחיקת מסלול חדש</button>
     <a href="../route_catalog/catalog.html" class="btn-nav" style="background:rgba(255,255,255,.9);color:var(--primary)">🏠 חזרה לראשי</a>
@@ -178,9 +191,15 @@ footer a{color:white;text-decoration:underline;font-weight:600}
     <span id="areaStatus"></span>
     <div class="cutter-stats" id="areaStats" style="display:none">
       <span>🧩 <b id="areaSegCount">0</b> מקטעים</span>
-      <span>🚲 <b id="areaRouteCount">0</b> מסלולים</span>
+      <span>🗺️ <b id="areaRouteCount">0</b> מסלולים</span>
       <span>📏 <b id="areaDist">0.0</b> ק"מ</span>
     </div>
+    <label class="area-dedup">סינון:
+      <select id="areaFilterSelect" onchange="changeAreaFilter(this.value)">
+        <option value="bike">🚲 מסלולי רכיבת אופניים</option>
+        <option value="all">🗺️ כלל המסלולים</option>
+      </select>
+    </label>
     <label class="area-dedup"><input type="checkbox" id="areaDedup" checked onchange="refreshAreaNet(false)"> הסרת חפיפות</label>
     <button onclick="downloadAreaNet()">⬇️ הורדת הרשת כ-GPX</button>
     <button onclick="clearArea()">🗑️ ניקוי אזור</button>
@@ -297,6 +316,15 @@ var AREA_ROUTE_COLORS = ['#FF6D00', '#1565C0', '#2E7D32', '#C62828', '#00838F', 
 // (אזור קורן-כברי, 430 ק"מ / 209 מקטעים) מול 10 ו-5 מ' - בספים הנמוכים אותו
 // כביש נשאר כצרור של כמה קווים מקבילים (ב-15 מ': 27.7 ק"מ, ב-5 מ': 47.7 ק"מ).
 var AREA_DEDUP_TOL_M = 15;
+// סינון הרשת לפי סוג פעילות (נוסף 06.12.2026): 'bike' = מסלולי רכיבה וגם מסלולים
+// שהפעילות בהם "לא ברור" (בעיקר תכנוני מסלול בלי זמנים, כמו קטעי שביל ישראל
+// לאופניים) - רק מסלולי הליכה מוסרים, כי לא בכל שביל הליכה אפשר לרכב; 'all' = כולם.
+// קטעי נסיעה ברכב לא מופיעים בשום סינון - הם נחתכים כבר ב-routes-tracks.json
+// (track_segments_without_driving ב-build_routes_catalog.py).
+var areaFilter = 'bike';
+var areaBox = null;          // גבולות האזור הנוכחי - לחישוב מחדש בהחלפת הסינון
+var areaRouteNames = {};     // {"<id>": שם} - לבניית הרשימה מחדש בהחלפת הסינון
+var routeActivity = {};      // {"<id>": activity מהקטלוג}
 var AREA_DEDUP_MIN_PIECE_M = 30; // שאריות קצרות מזה (בעיקר "זנבות" ליד צמתים) מושמטות
 
 function haversineM(lat1, lon1, lat2, lon2) {
@@ -1100,6 +1128,42 @@ function fetchPickedRoutes() {
 
 // --- רשת מסלולים קיימים באזור (ראו הסבר ליד המשתנים בראש הסקריפט) ---
 
+// בחירה ברשימה הנגללת "רשת מסלולים קיימים באזור": קובעת את הסינון ומתחילה
+// בחירת אזור חדש. הרשימה חוזרת לכותרת שלה, כמו כפתור.
+function startAreaFromSelect(sel) {
+  var value = sel.value;
+  sel.value = '';
+  if (!value) return;
+  areaFilter = value;
+  document.getElementById('areaFilterSelect').value = value;
+  selectAreaMode();
+}
+
+// החלפת הסינון בסרגל האזור - מחשבת מחדש את הרשת לאותו אזור, בלי בחירה מחדש
+function changeAreaFilter(value) {
+  areaFilter = value;
+  if (!areaBox || !routeTracksData) return; // עדיין בבחירת אזור/טעינה - הסינון יחול בסיומה
+  if (areaHighlightLayer) { mapInstance.removeLayer(areaHighlightLayer); areaHighlightLayer = null; }
+  areaSelectedRouteIds = [];
+  areaRouteColors = {};
+  areaRawResult = clipTracksToBox(routeTracksData, areaBox, areaFilter);
+  refreshAreaNet(false);
+  renderAreaRouteList(areaRouteNames);
+  updateActionsRowVisibility();
+}
+
+// סוג הפעילות של מסלול לפי הקטלוג: 'bike' / 'walk' / 'unknown' (כולל "לא ברור (מהירות חריגה...)")
+// 'none' = מסלול בחו"ל, שהפעילות שלו ריקה במכוון בקטלוג - בלי תגית; לא מוסר בסינון הרכיבה.
+function activityKind(id) {
+  if (!(id in routeActivity)) return 'unknown'; // הקטלוג לא נטען
+  var a = routeActivity[id];
+  if (a === '') return 'none';
+  if (a.indexOf('רכיבת') === 0) return 'bike';
+  if (a.indexOf('הליכה') === 0) return 'walk';
+  return 'unknown';
+}
+var ACTIVITY_LABELS = { bike: '🚲 רכיבה', walk: '🚶 הליכה', unknown: '❓ לא ברור' };
+
 // מתחיל בחירת אזור חדש - עוצר מצב עריכה פעיל (בלי למחוק את המסלול שבבנייה)
 // ומוחק אזור קודם, אם היה.
 function selectAreaMode() {
@@ -1174,11 +1238,14 @@ function finishAreaSelection(bounds) {
 
   var box = { south: bounds.getSouth(), west: bounds.getWest(), north: bounds.getNorth(), east: bounds.getEast() };
   // שמות המסלולים לרשימה - כישלון בטעינתם לא מפיל את הרשת, הרשימה תציג רק מספרים
+  // (ואז גם סוג הפעילות לא ידוע - כל המסלולים "לא ברור", וסינון הרכיבה לא מסיר אף אחד)
   var namesPromise = loadRouteNames().catch(function () { return {}; });
   Promise.all([loadRouteTracks(), namesPromise]).then(function (res) {
     if (!areaRect) return; // האזור נוקה בזמן הטעינה
     routeTracksData = res[0];
-    areaRawResult = clipTracksToBox(res[0], box);
+    areaBox = box;
+    areaRouteNames = res[1];
+    areaRawResult = clipTracksToBox(res[0], box, areaFilter);
     refreshAreaNet(true);
     renderAreaRouteList(res[1]);
     updateActionsRowVisibility();
@@ -1216,6 +1283,7 @@ function loadRouteNames() {
         var names = {};
         catalog.routes.forEach(function (r) {
           names[r.id] = r.file_name.replace(/\.gpx$/i, '');
+          routeActivity[r.id] = r.activity || '';
           routeFullStats[r.id] = { km: r.distance_km, up: r.elevation_gain_m, down: r.elevation_loss_m };
         });
         return names;
@@ -1254,9 +1322,11 @@ function clipSegmentToBox(lat0, lon0, lat1, lon1, box) {
 // tracks: {"<id>": [lat,lon,lat,lon,...]} (פורמט routes-tracks.json; מסלול עם
 // כמה מקטעים נפרדים: [[lat,lon,...],[lat,lon,...]]). כל ריצה רציפה של קטעים בתוך
 // המלבן הופכת למקטע נפרד; יציאה מהמלבן (או סוף מקטע) סוגרת את המקטע.
-function clipTracksToBox(tracks, box) {
+// filter: 'bike' - בלי מסלולי הליכה (ראו areaFilter); 'all' / חסר - כל המסלולים.
+function clipTracksToBox(tracks, box, filter) {
   var segments = [], byRoute = {};
   Object.keys(tracks).forEach(function (id) {
+    if (filter === 'bike' && activityKind(id) === 'walk') return;
     var lines = Array.isArray(tracks[id][0]) ? tracks[id] : [tracks[id]];
     var run = null;
     function closeRun() {
@@ -1288,10 +1358,12 @@ function renderAreaRouteList(names) {
   }).sort(function (a, b) { return b.km - a.km; });
   if (!items.length) { box.innerHTML = ''; box.style.display = 'none'; return; }
   box.innerHTML =
-    '<div class="area-route-title">🚲 המסלולים ברשת (' + items.length + ') - לחיצה על מסלול מציגה אותו במלואו, Ctrl+לחיצה מוסיפה מסלול נוסף, לחיצה נוספת מחזירה לרשת</div>' +
+    '<div class="area-route-title">' + (areaFilter === 'bike' ? '🚲 מסלולי רכיבה' : '🗺️ כלל המסלולים') + ' ברשת (' + items.length + ') - לחיצה על מסלול מציגה אותו במלואו, Ctrl+לחיצה מוסיפה מסלול נוסף, לחיצה נוספת מחזירה לרשת</div>' +
     '<div class="area-route-items">' + items.map(function (it) {
+      var kind = activityKind(it.id);
       return '<div class="area-route-item" data-id="' + escapeHtml(it.id) + '" onclick="toggleAreaRoute(this.dataset.id, event)">' +
-        '<span>#' + escapeHtml(it.id) + ' ' + escapeHtml(it.name) + '</span>' +
+        '<span>#' + escapeHtml(it.id) + ' ' + escapeHtml(it.name) +
+        (ACTIVITY_LABELS[kind] ? '<span class="area-route-act act-' + kind + '">' + ACTIVITY_LABELS[kind] + '</span>' : '') + '</span>' +
         '<span class="area-route-km" data-area-text="' + it.km.toFixed(1) + ' ק&quot;מ באזור">' + it.km.toFixed(1) + ' ק"מ באזור</span></div>';
     }).join('') + '</div>';
   box.style.display = 'block';
@@ -1480,6 +1552,7 @@ function clearArea() {
   areaFirstCorner = null;
   areaSegments = null;
   areaRawResult = null;
+  areaBox = null;
   if (mapInstance) {
     mapInstance.doubleClickZoom.enable();
     mapInstance.getContainer().style.cursor = '';

@@ -679,19 +679,115 @@ def find_override(file_name: str, rules: list, creator: str = "") -> dict:
     return override
 
 
+# פרמטר מרחק לסוג פעילות "לא ברור" (אושר ע"י יאיר 06.12.2026): הסיווג הרגיל (מהירות,
+# זמנים, שם קובץ, route_overrides.json, והכלל שקובץ בלי זמנים הוא "לא ברור") לא משתנה.
+# רק מסלול שיצא ממנו "לא ברור" (כולל "לא ברור (מהירות חריגה...)") ואורכו מעל הסף -
+# מסווג רכיבה: מעל 16 ק"מ זה בטוח רכיבה. הערך מסומן "(לפי מרחק)" כדי שיהיה ברור
+# מאיפה הגיע; כל הבדיקות באתר לפי תחילית ("רכיבת"), כך שהוא נספר כרכיבה בכל מקום.
+# מוחל על כל רשומה בכל בנייה (גם מהמטמון) - ראו main(). העלאת הסף בעתיד לא תחזיר
+# רשומות מהמטמון ל"לא ברור" - צריך בנייה מלאה (מחיקת build_cache) אחרי שינוי כזה.
+UNCLEAR_CYCLING_MIN_KM = 16.0
+
+# סיווג הליכה/רכיבה לפי מהירות **בתנועה** (אושר ע"י יאיר 06.12.2026). עד אז הסיווג היה
+# לפי המהירות הממוצעת על כל הזמן (gpx_analyzer: avg_speed_kmh), כולל עמידה - ורכיבה עם
+# עצירה ארוכה או מכשיר שנשאר דלוק בבית סווגה הליכה (נצפה: #582, 46 דק' עצירה, 7.0 ->
+# 17.2 קמ"ש בתנועה; #542, 5.4 שעות דלוק בבית). "בתנועה" = אותה הגדרה כמו "זמן בתנועה"
+# בכרטיס המסלול ב-catalog.html (MOVING_*): חלונות של 30 שנ', חלון נספר אם המהירות בו
+# לפחות 1.5 קמ"ש, פער של יותר מ-15 דק' בין נקודות לא נספר. קטעי נסיעה ברכב (driving)
+# לא נספרים. גבול ההליכה תלוי באורך: 7 קמ"ש עד 7 ק"מ, 5.5 קמ"ש מעל 7 ק"מ (נבדק על 424
+# הקלטות: כל ההליכות מעל 7 ק"מ זזות 2.4-5.1 קמ"ש בתנועה, הרכיבות הארוכות מ-7.9).
+MOVING_WINDOW_S = 30
+MOVING_MIN_KMH = 1.5
+MOVING_MAX_GAP_S = 900
+WALK_MAX_KMH_SHORT = 7.0     # מסלול עד WALK_SHORT_MAX_KM
+WALK_MAX_KMH_LONG = 5.5      # מסלול ארוך יותר
+WALK_SHORT_MAX_KM = 7.0
+ACTIVITY_RULE_VERSION = 2    # רשומה מהמטמון עם גרסה ישנה יותר - הסיווג מחושב מחדש (ראו main)
+
+
+def moving_speed_kmh(points, driving):
+    """מהירות ממוצעת בתנועה (ק"מ בתנועה / שעות בתנועה), או None אם אין מספיק זמנים."""
+    blocks = [(datetime.fromisoformat(b["start"]), datetime.fromisoformat(b["end"])) for b in driving or []]
+    pts = [p for p in points if p["time"] is not None
+           and not any(s <= p["time"] <= e for s, e in blocks)]
+    moving_s = moving_km = win_s = win_km = 0.0
+    for a, b in zip(pts, pts[1:]):
+        dt = (b["time"] - a["time"]).total_seconds()
+        if a.get("seg", 0) == b.get("seg", 0) and 0 < dt <= MOVING_MAX_GAP_S:
+            win_s += dt
+            win_km += renamer.haversine_km(a["lat"], a["lon"], b["lat"], b["lon"])
+            if win_s >= MOVING_WINDOW_S:
+                if win_km / (win_s / 3600) >= MOVING_MIN_KMH:
+                    moving_s += win_s
+                    moving_km += win_km
+                win_s = win_km = 0.0
+        else:
+            win_s = win_km = 0.0
+    if moving_s <= 0:
+        return None
+    return moving_km / (moving_s / 3600)
+
+
+def decide_activity(info, override, is_planned, points, driving, distance_km):
+    """סוג הפעילות של מסלול. points - אחרי clean_track_points; driving - detect_driving.
+    סדר: קובץ בלי זמנים -> "לא ברור" (כלל גורף, גובר גם על תיקון ידני); תיקון ידני
+    (route_overrides.json); מהירות בתנועה; ואם אין מספיק זמנים - הניחוש של gpx_analyzer.
+    פרמטר המרחק ל"לא ברור" מוחל אחר כך, ב-apply_distance_activity_rule()."""
+    if info.get("points_with_time_pct", 0) <= analyzer.PLANNED_MAX_TIME_RATIO * 100:
+        return "לא ברור"
+    if "activity" in override:
+        return override["activity"]
+    if not is_planned:
+        speed = moving_speed_kmh(points, driving)
+        if speed is not None:
+            return activity_by_moving_speed(speed, distance_km)
+    return info["activity_guess"]
+
+
+def activity_for_cached_record(path: Path, record: dict, override: dict):
+    """הסיווג מחדש לרשומה מהמטמון שנבנתה בכלל ישן (ACTIVITY_RULE_VERSION) - בלי ניתוח
+    מלא, כדי לא לסמן את הקובץ "נותח עכשיו" ולמחוק בלי צורך תמונות ממוזערות."""
+    info = analyzer.analyze_file(path)
+    is_planned = record["source"] == "תכנון מסלול"
+    points = [] if is_planned else clean_track_points(extract_track_points(path))[0]
+    return decide_activity(info, override or {}, is_planned, points, record.get("driving") or [],
+                           record["distance_km"])
+
+
+def activity_by_moving_speed(speed, distance_km):
+    walk_max = WALK_MAX_KMH_SHORT if distance_km <= WALK_SHORT_MAX_KM else WALK_MAX_KMH_LONG
+    if speed <= walk_max:
+        return "הליכה רגלית"
+    if speed <= analyzer.CYCLE_MAX_SPEED_KMH:
+        return "רכיבת אופניים"
+    return f"לא ברור (מהירות חריגה: {round(speed, 1)} קמ״ש)"
+ACTIVITY_BY_DISTANCE = "רכיבת אופניים (לפי מרחק)"
+
+
+def apply_distance_activity_rule(record: dict) -> dict:
+    # מסלול בחו"ל (אושר ע"י יאיר 06.12.2026): הפעילות ריקה - בחו"ל יכולה להיות גם
+    # פעילות אחרת (נסיעה בטוקטוק/סירה, טיול מודרך וכו'), ומהירות/מרחק לא מעידים עליה.
+    # גובר על כל שאר הכללים, כולל תיקון ידני ופרמטר המרחק. חל גם על רשומות מהמטמון,
+    # כי האזורים מחושבים מחדש בכל בנייה לפני הקריאה לכאן.
+    if "חו״ל" in (record.get("regions") or []):
+        record["activity"] = ""
+    elif record.get("activity", "").startswith("לא ברור") and (record.get("distance_km") or 0) > UNCLEAR_CYCLING_MIN_KM:
+        record["activity"] = ACTIVITY_BY_DISTANCE
+    return record
+
+
 def build_catalog_record(path: Path, info: dict, points: list, settlements_db, route_id: int,
                          override: dict = None):
     source = normalize_source_guess(info["source_guess"])  # "הקלטה" / "תכנון מסלול" / "לא ברור"
     override = override or {}
     source = override.get("source", source)  # תיקון ידני, ראו load_route_overrides()
-    activity = override.get("activity", info["activity_guess"])
+    # סוג הפעילות נקבע ב-decide_activity() אחרי הניקוי וזיהוי הנסיעה (למטה).
     # כלל גורף (אושר ע"י יאיר 22.11.2026): קובץ בלי חותמות זמן (עד 10% מהנקודות,
     # PLANNED_MAX_TIME_RATIO) הוא תמיד תכנון מסלול עם סוג פעילות "לא ברור" - גובר
     # גם על route_overrides.json (למשל ייצוא סטרבה בלי זמנים, שקודם סווג כהקלטת
     # רכיבה). בלי זמנים אי אפשר לדעת אם זו הקלטה, ולא באיזו מהירות נעשתה.
     if info.get("points_with_time_pct", 0) <= analyzer.PLANNED_MAX_TIME_RATIO * 100:
         source = "תכנון מסלול"
-        activity = "לא ברור"
     is_planned = source == "תכנון מסלול"
 
     # ניקוי קפיצות GPS מבוסס על מהירות/הפרש-גובה **מרומזים מחותמות הזמן** בין
@@ -712,6 +808,10 @@ def build_catalog_record(path: Path, info: dict, points: list, settlements_db, r
 
     coords = [(p["lat"], p["lon"]) for p in points]
     segment_starts = split_segments(points)
+    distance_km = round(sum(calc_distance_km(seg) for seg in coords_by_segment(coords, segment_starts)), 2)
+
+    activity = decide_activity(info, override, is_planned, points, driving, distance_km)
+
     elevations = [p["ele"] for p in points]
     times = [p["time"] for p in points]
 
@@ -737,7 +837,8 @@ def build_catalog_record(path: Path, info: dict, points: list, settlements_db, r
         "date_source": date_source,
         "activity": activity,
         "source": source,
-        "distance_km": round(sum(calc_distance_km(seg) for seg in coords_by_segment(coords, segment_starts)), 2),
+        "distance_km": distance_km,
+        "_activity_rule": ACTIVITY_RULE_VERSION,  # שדה עבודה (מטמון) - מוסר לפני הכתיבה לקובץ
         "elevation_gain_m": elevation_gain,
         "elevation_loss_m": elevation_loss,
         "point_count": len(points),
@@ -812,6 +913,40 @@ def simplify_track(coords, tolerance_m=TRACK_SIMPLIFY_TOLERANCE_M):
     return [coords[i] for i in range(n) if keep[i]]
 
 
+def track_segments_without_driving(r):
+    """מקטעי הקו של מסלול ל-routes-tracks.json, בלי קטעי נסיעה ברכב (נוסף 06.12.2026).
+    routes-tracks.json הוא מקור הקווים של רשת המסלולים באזור (gps_upload.html - כולל
+    'חיתוך לפי מסלולים קיימים' והורדת הרשת) ושל החיפוש לפי קורדינטות (catalog.html) -
+    קטע נסיעה ברכב שנשאר בו מופיע שם כאילו היה שביל. בקובץ עצמו אין זמנים, לכן החיתוך
+    נעשה כאן: הנקודות שבתוך טווח הזמן של כל קטע נסיעה (r["driving"]) מוסרות, והמסלול
+    מתפצל במקומן למקטעים נפרדים (בלי קו ביניהם). הקטלוג, התמונה הממוזערת והמרחק לא
+    משתנים - שם הנסיעה מוצגת ומסומנת כטעות הקלטה."""
+    coords = r.get("_coords") or []
+    segments = coords_by_segment(coords, r.get("_segment_starts") or [])
+    if not r.get("driving"):
+        return segments
+    points, _ = clean_track_points(extract_track_points(get_gpx_dir() / r["file_name"]))
+    if len(points) != len(coords):
+        print(f"  ⚠ #{r['id']}: מספר הנקודות לא תואם את הרשומה - קטעי הנסיעה לא נחתכו מ-routes-tracks.json")
+        return segments
+    blocks = [(datetime.fromisoformat(b["start"]), datetime.fromisoformat(b["end"])) for b in r["driving"]]
+    drop = [p["time"] is not None and any(s <= p["time"] <= e for s, e in blocks) for p in points]
+    bounds = [0] + list(r.get("_segment_starts") or []) + [len(coords)]
+    out = []
+    for k in range(len(bounds) - 1):
+        run = []
+        for i in range(bounds[k], bounds[k + 1]):
+            if drop[i]:
+                if len(run) >= 2:
+                    out.append(run)
+                run = []
+            else:
+                run.append(coords[i])
+        if len(run) >= 2:
+            out.append(run)
+    return out
+
+
 def write_tracks_file(records, out_path: Path):
     """שורה אחת לכל מסלול (ממוין לפי id) - כדי שמסלול חדש/שהשתנה יופיע ב-diff
     של גיט כשורה בודדת, לא כשינוי בקובץ ענק בשורה אחת. הנקודות שטוחות
@@ -829,8 +964,10 @@ def write_tracks_file(records, out_path: Path):
         coords = r.get("_coords") or []
         if not coords:
             continue
-        segments = coords_by_segment(coords, r.get("_segment_starts") or [])
-        data = flatten(coords) if len(segments) == 1 else [flatten(seg) for seg in segments]
+        segments = track_segments_without_driving(r)
+        if not segments:
+            continue
+        data = flatten(segments[0]) if len(segments) == 1 else [flatten(seg) for seg in segments]
         lines.append(f'"{r["id"]}":' + json.dumps(data, separators=(",", ":")))
     with open(out_path, "w", encoding="utf-8", newline="\n") as f:
         f.write("{\n" + ",\n".join(lines) + "\n}\n")
@@ -1053,7 +1190,10 @@ def main():
             # האזורים מחושבים מחדש בכל הרצה (זול - רק דגימת נקודות), כדי ששינוי בגבולות
             # ב-classify_point_region() יחול גם על מסלולים מהמטמון.
             cached["record"]["regions"] = classify_route_regions(cached["record"].get("_coords") or [])
-            records.append(cached["record"])
+            if cached["record"].get("_activity_rule") != ACTIVITY_RULE_VERSION:
+                cached["record"]["activity"] = activity_for_cached_record(path, cached["record"], override)
+                cached["record"]["_activity_rule"] = ACTIVITY_RULE_VERSION
+            records.append(apply_distance_activity_rule(cached["record"]))
             new_build_cache[path.name] = cached
             reused_count += 1
             continue
@@ -1064,7 +1204,7 @@ def main():
         if sig is not None and sig not in route_ids:
             route_ids = assign_route_ids([sig], route_ids)
         route_id = route_ids.get(sig, 0)  # 0 = קובץ בלי נקודות בכלל, לא אמור לקרות בפועל
-        record = build_catalog_record(path, info, points, settlements_db, route_id, override)
+        record = apply_distance_activity_rule(build_catalog_record(path, info, points, settlements_db, route_id, override))
         records.append(record)
         new_build_cache[path.name] = {"size": stat.st_size, "mtime": stat.st_mtime, "record": record,
                                       "override": override}
@@ -1121,6 +1261,7 @@ def main():
     for r in records:
         r.pop("_coords", None)
         r.pop("_segment_starts", None)
+        r.pop("_activity_rule", None)
 
     catalog = {
         "generated_at": datetime.now().isoformat(timespec="seconds"),

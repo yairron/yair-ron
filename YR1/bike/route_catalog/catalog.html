@@ -434,6 +434,7 @@ function formatGeneratedAt(iso) {
 }
 
 function activityBadge(activity) {
+  if (!activity) return ''; // מסלול בחו"ל - פעילות ריקה במכוון (build_routes_catalog.py)
   if (activity.indexOf('הליכה') === 0) return '🚶 הליכה';
   if (activity.indexOf('רכיבת') === 0) return '🚵 רכיבה';
   return '❓ לא ברור';
