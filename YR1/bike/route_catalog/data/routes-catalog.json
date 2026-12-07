@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-06T19:54:50",
-  "route_count": 577,
+  "generated_at": "2026-12-07T14:19:29",
+  "route_count": 578,
   "routes": [
     {
       "id": 698,
@@ -15013,6 +15013,36 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2026-11-27_חוף הכרמל_לתחנת אוניברסיטה_הקלטה.jpg"
+    },
+    {
+      "id": 802,
+      "file_name": "2026-12-07 סובב דרום רמה.gpx",
+      "gpx_path": "GPX_files/2026-12-07 סובב דרום רמה.gpx",
+      "date": "2026-12-07",
+      "date_source": "שם קובץ",
+      "activity": "רכיבת אופניים (לפי מרחק)",
+      "source": "תכנון מסלול",
+      "distance_km": 68.82,
+      "elevation_gain_m": 1005,
+      "elevation_loss_m": 1011,
+      "point_count": 945,
+      "start_lat": 32.90244,
+      "start_lon": 35.64761,
+      "end_lat": 32.90181,
+      "end_lon": 35.6475,
+      "regions": [
+        "רמת הגולן והחרמון"
+      ],
+      "settlements": [
+        "עין גב",
+        "אפיק",
+        "רמת מגשימים"
+      ],
+      "settlements_found": true,
+      "invalid": false,
+      "removed_points": 0,
+      "driving": [],
+      "thumbnail": "thumbnails/2026-12-07 סובב דרום רמה.jpg"
     },
     {
       "id": 728,
