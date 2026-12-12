@@ -96,7 +96,7 @@ const SENIOR_RIGHTS_2026_DATA = {
                             </tr></thead>
                             <tbody>
                                 <tr><td style="padding:9px;border:1px solid #ddd;">תקרת זכאות לתחילת קצבה</td><td style="padding:9px;border:1px solid #ddd;font-weight:700;">${c('disability_work_start_ceiling')} ₪</td></tr>
-                                <tr><td style="padding:9px;border:1px solid #ddd;">סף ללא הפחתה לבעלי 100% אי-כושר</td><td style="padding:9px;border:1px solid #ddd;font-weight:700;">${c('disability_work_no_reduction_ceiling')} ₪</td></tr>
+                                <tr><td style="padding:9px;border:1px solid #ddd;">סף ללא הפחתה לבעלי 100% אי-כושר</td><td style="padding:9px;border:1px solid #ddd;font-weight:700;">${c('disability_work_100_income_00')} ₪</td></tr>
                                 <tr><td style="padding:9px;border:1px solid #ddd;">הכנסה שממנה קצבת היחיד מתאפסת (בעלי 100%; תוספות לבני משפחה ממשיכות)</td><td style="padding:9px;border:1px solid #ddd;font-weight:700;">${c('disability_work_cancellation_ceiling')} ₪</td></tr>
                             </tbody>
                         </table>
@@ -142,7 +142,7 @@ const SENIOR_RIGHTS_2026_DATA = {
 
                         <h4 class="no-accordion" style="margin:10px 0 6px 0;">ד. גמישות בעבודה</h4>
                         <div style="background:#E3F2FD;border:1px solid #90CAF9;border-radius:12px;padding:14px 16px;margin:10px 0;">
-                            <p style="margin:0 0 8px 0;">עד הכנסה של <strong>${c('disability_work_no_reduction_ceiling')} ₪</strong> ברוטו, הקצבה המלאה נשמרת.</p>
+                            <p style="margin:0 0 8px 0;">עד הכנסה של <strong>${c('disability_work_100_income_00')} ₪</strong> ברוטו, הקצבה המלאה נשמרת.</p>
                             <p style="margin:0;">מעל הסכום - יש הפחתה הדרגתית, אך תקרת תחילת הזכאות לקצבה היא <strong>${c('disability_work_start_ceiling')} ₪</strong>.</p>
                         </div>
 
