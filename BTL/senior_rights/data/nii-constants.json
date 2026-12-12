@@ -2075,17 +2075,21 @@
   },
   "birth_grant_triplets": {
     "id": "NII-154",
-    "value": 15402,
+    "value": 15771,
     "type": "currency",
     "label": "מענק לידה — שלישייה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/maternity/Orim%20Meyuhadim/Pages/Mahank-Lehore-Myohad.aspx",
+    "note": "תוקן 12.12.2026: היה 15,402. סכום המענק (החל מ-01.01.2026)."
   },
   "maternity_benefit_daily_max": {
     "id": "NII-155",
-    "value": 1711,
+    "value": 1752.33,
     "type": "currency",
-    "label": "דמי לידה — מקסימום יומי",
-    "updated": "2025-01"
+    "label": "דמי לידה מירביים ליום",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/BENEFITS/MATERNITY/CHILDBIRTH_ALLOWANCE/Pages/ShiureyLeda.aspx",
+    "note": "תוקן 12.12.2026: היה 1,711 (ינואר 2025). סכום הקצבה החל מ-01.01.2026."
   },
 
   "pension_child_supplement": {
@@ -2202,18 +2206,21 @@
 
   "holocaust_section2_monthly_euro": {
     "id": "NII-194",
-    "value": 667,
+    "value": 705,
     "type": "euro",
     "label": "קצבת קרן סעיף 2 (ועידת התביעות) — חודשי (באירו)",
-    "note": "בתוקף מאפריל 2024",
-    "updated": "2024-04"
+    "note": "תוקן 12.12.2026: היה 667 (אפריל 2024). לפי ועידת התביעות: monthly payments of €705, paid in quarterly installments.",
+    "updated": "2026-12",
+    "source": "https://www.claimscon.org/our-work/compensation/background/article2-article2/"
   },
   "holocaust_section2_quarterly_euro": {
     "id": "NII-195",
-    "value": 2001,
+    "value": 2115,
     "type": "euro",
     "label": "קצבת קרן סעיף 2 (ועידת התביעות) — רבעוני (באירו)",
-    "note": "בתוקף מאפריל 2024",
-    "updated": "2024-04"
+    "note": "תוקן 12.12.2026: היה 2,001 (אפריל 2024). התשלום החודשי משולם בתשלומים רבעוניים; העמוד אינו מציין סכום רבעוני במפורש.",
+    "updated": "2026-12",
+    "source": "https://www.claimscon.org/our-work/compensation/background/article2-article2/",
+    "formula": "3 × holocaust_section2_monthly_euro (3 × 705)"
   }
 }
