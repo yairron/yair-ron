@@ -401,10 +401,18 @@
         </footer>
     </div>
 
+    <script src="data/benefits-index-data.js"></script>
     <script>
         async function loadBenefits() {
-            const res = await fetch('data/benefits-index.json');
-            const data = await res.json();
+            // הנתונים ב-data/benefits-index-data.js; הסכומים נקראים מ-nii-constants.json
+            let nii = {};
+            try {
+                const res = await fetch('data/nii-constants.json');
+                if (res.ok) nii = await res.json();
+            } catch (e) {
+                console.warn('NII load failed', e);
+            }
+            const data = { lastUpdate: BENEFITS_INDEX_DATA.lastUpdate, categories: BENEFITS_INDEX_DATA.categories(nii) };
             const container = document.getElementById('accordion');
 
             // Update last update date

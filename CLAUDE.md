@@ -17,10 +17,30 @@ python BTL/support_files/senior_rights/scripts/update_nii_values.py
 הסקריפט מעדכן ערכי fallback ב-`<span data-nii="...">` בכל קבצי ה-HTML תחת `BTL/senior_rights/`.
 
 **חשוב:** הסקריפט הזה מזהה רק את התבנית הפשוטה `<span data-nii="KEY">` (בלי תכונות נוספות). הוא **לא** מעדכן:
-- עמודים עם תוכן סטטי שהוטמע בשיטת "מנוע הליבה" (ראו הסעיף הבא) — 7 עמודים, ראו רשימה שם.
+- עמודים עם תוכן סטטי שהוטמע בשיטת "מנוע הליבה" (ראו הסעיף הבא) — 8 עמודים, ראו רשימה שם.
 - עמודים מקבוצה ד׳ (ראו הסעיף שאחריו) — כולל גם מופעי `data-nii` עם תכונת `data-format` נלווית.
 
 **לכן, אחרי כל עדכון של `nii-constants.json`, יש להריץ את כל שלושת התהליכים הבאים** (לא רק את זה): את הסקריפט הזה, את `bake_static_content.py` על כל עמודי "מנוע הליבה", ואת `sync_static_values.py` על כל עמודי קבוצה ד׳.
+
+**פקודה אחת לכל השרשרת (נוסף 12.12.2026):**
+```
+python BTL/support_files/senior_rights/scripts/run_nii_pipeline.py
+```
+מריצה את שלושת התהליכים על כל העמודים ברשימות שבסעיפים למטה (`BAKE_PAGES`/`SYNC_PAGES` בתוך הסקריפט — **לעדכן אותן יחד עם הרשימות כאן**), בונה מחדש את `build_ai_summary.py` ו-`build_search_index.py`, מחזירה את דוחות ה-parity לגרסה שב-git אם כל ה-bake עברו, ובסוף **סורקת את האתר ומחפשת סכומים ישנים** שנשארו כתובים בטקסט — לפי `applied-*.json` האחרון (ראו הסעיף הבא) או `--values 2874,1711`. הסריקה מחריגה את ה-FAQ (`faq.html`/`faq-data.js` — הסכומים שם להמחשה בלבד ואסור לעדכן אותם), את `nii-constants.json`, `ai-content`, `search-index.json`, `support_files`, `BTL/files`, ועמודי העתק-חוזר `data_YYYYMM.html`. `--check-only` מריץ הכול בלי לכתוב; `--scan-only` רק את הסריקה. כל מופע בסריקה הוא מועמד לבדיקה, לא בהכרח שגיאה.
+
+**`benefits-index.html` (ריכוז קצבאות ותשלומים) — דינמי מ-12.12.2026:** הנתונים עברו מ-`data/benefits-index.json` (נמחק — טקסט קבוע שהתיישן: 8 סכומים שגויים, כולל נכות חלקית ישנה, 1,711/15,402 ודמי אבטלה שגויים) ל-`data/benefits-index-data.js`, שבו כל סכום נקרא מ-`nii-constants.json` דרך `c(key)`/`n(key)` בזמן טעינת העמוד. לכן אין צורך בשום סקריפט אחרי עדכון — אבל **אסור להוסיף שם סכום כמספר קשיח**; סכום חדש = מפתח ב-`nii-constants.json` (נוספו לשם כך NII-324 עד NII-348: סף "משתכר" בניידות, טבלאות הבטחת הכנסה בגיל עבודה, וימי אבטלה מרביים). העמוד עדיין נבנה ב-JS בלבד (לא מוטמע/baked) ומסומן `exclude` ב-`build_ai_summary.py`.
+
+### עדכון שנתי מחוזר שיעורי התשלום (ינואר) — נוסף 12.12.2026
+
+עד לתאריך זה לא היה תהליך מתועד לעדכון מהחוזר — הערכים הוקלדו ידנית ל-`nii-constants.json` (כך נכנסה טעות ההקלדה של החוזר עצמו, 2,874 במקום 3,000 ליחיד + 2 ילדים, NII-005). התהליך החדש, עם הוראות מלאות ב-`BTL/support_files/senior_rights/circulars/README.md`:
+
+1. **תמלול** החוזר (PDF סרוק, אין שכבת טקסט) לקובץ `circulars/circular-YYYY-MM.json`, בדיוק בפורמט של `circular-2026-01.json` (חוזר 33). לתמלל ממה שרואים — לא למלא תבנית מהשנה הקודמת.
+2. `python BTL/support_files/senior_rights/scripts/circular_update.py check circular-YYYY-MM.json` — משווה מול `circulars/circular-mapping.json`, שמכיל את **המבנה המדויק של החוזר הקודם** (25 טבלאות/תת-טבלאות, סדר, כותרות, עמודות, תוויות שורות) ואת המפתח לכל שורה. **כל הבדל מבני → עוצר (קוד 2) ומפרט את ההבדלים.** אחר כך כללי עקביות (למשל יחיד + 2 ילדים = יחיד + 2 × תוספת ילד; שורות שהן אחוז מהשכר הממוצע) — הפרה → עוצר (קוד 3). טעות מוכחת בחוזר מתקנים בתמלול בשדה `correction` (value + reason), לא ב-`values`. אחר כך אזהרות: ירידה, שינוי חריג, היסטוריה שלא תואמת לחוזר הקודם, ערך באתר שלא תואם לעמודת השנה שעברה, וטבלת ישן מול חדש.
+3. `circular_update.py apply circular-YYYY-MM.json` — רק אם אין שגיאות: כותב `value`+`updated` (כולל `also_keys` ונגזרים כמו `pension_child_supplement`), כותב `circulars/applied-YYYY-MM.json` (שינויים, משימות ידניות, ומפתחות שהחוזר לא מכסה), ומגלגל את המיפוי לחוזר החדש.
+4. לעדכן ידנית את מה שב-`manual_todo`/`not_covered_by_circular` (כ-190 מפתחות שמקורם אינו החוזר — נכות, ילדים, ניצולי שואה, אבות בית וכו').
+5. `run_nii_pipeline.py` (למעלה), ומעבר על תוצאות הסריקה.
+
+**שינוי מבנה אמיתי בחוזר** (טבלה/שורה חדשה, שהוסרה, או שהשתנה ניסוחה) — מעדכנים את `circular-mapping.json` ידנית ומתעדים ב-README. **אסור למפות את ה.4 (יתום משני הורים, הבטחת הכנסה) ל-`orphan_both_parents_first` (NII-019)** — זו קצבת שאירים, נתון אחר. `circular_update.py selftest` חייב לעבור תמיד (ה-baseline מול המיפוי ומול האתר).
 
 **קובצי ריכוז לכלי בינה מלאכותית:**
 ```
@@ -196,13 +216,14 @@ python BTL/support_files/senior_rights/scripts/bake_static_content.py <page.html
 
 הסקריפט טוען את העמוד בדפדפן אמיתי מול הערכים החדשים, לוכד את התוכן הסופי, מטמיע אותו בקובץ, ומריץ אוטומטית את `verify_render_parity.py` כדי לוודא שלא נוצר שינוי בלתי-רצוי.
 
-**7 עמודים ידועים עם תוכן מוטמע בשיטה הזו — יש להריץ על כולם אחרי כל עדכון:**
+**8 עמודים ידועים עם תוכן מוטמע בשיטה הזו — יש להריץ על כולם אחרי כל עדכון** (`nursing_care_benefit_guide.html` נוסף לרשימה ב-12.12.2026 — עמוד פיילוט שמשתמש בערכי NII ולא היה ברשימה):
 ```
 nechut_vs_shairim.html
 senior_citizens_rights_2026.html
 nursing_home_guide.html
 senior_rights_full.html
 financial-tables-and-definitions.html
+nursing_care_benefit_guide.html
 new_immigrants/gimlat_zikna_meyuchedet.html
 new_immigrants/international_treaties.html
 ```
@@ -223,12 +244,13 @@ python BTL/support_files/senior_rights/scripts/check_nii_values_sync.py <page.ht
 
 בדיקה **עצמאית** — מחשבת בעצמה, ישירות מ-`nii-constants.json`, מה הערך הצפוי, בלי להסתמך על קוד הסנכרון. חובה להריץ את שני הכלים (לא להסתפק ב-`--check-only` של הראשון כבדיקה).
 
-**4 עמודים ידועים בקבוצה זו — יש להריץ את שני הכלים על כולם אחרי כל עדכון:**
+**5 עמודים ידועים בקבוצה זו — יש להריץ את שני הכלים על כולם אחרי כל עדכון** (`sherutim_meiuchadim.html` נוסף ב-12.12.2026 — משתמש בתגי `data-nii-key` ולא היה ברשימה; נבדק ושני הכלים עוברים עליו):
 ```
 imputed_income_guide.html
 old_pension_income_test_full_guide.html
 survivors_benefits_guide_2026.html
 women_transition_benefit_guide.html
+sherutim_meiuchadim.html
 ```
 
 **5 עמודים נוספים תחת `BTL/additional_guides/html/` — אותה שיטה בדיוק, יש לציין את הנתיב המלא (לא רק שם הקובץ) בהרצה:**

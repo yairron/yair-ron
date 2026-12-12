@@ -1,0 +1,244 @@
+{
+  "_about": "מיפוי חוזר שיעורי התשלום (אזרח ותיק ושארים) ל-nii-constants.json. מכיל את המבנה המדויק של החוזר הקודם (טבלאות, סדר, כותרות, עמודות, תוויות שורות) — חוזר חדש חייב להיות זהה לו במבנה ובסדר, אחרת circular_update.py עוצר. 'columns' כאן הן עמודות החוזר הקודם; בחוזר החדש כל עמודת 'חודש שנה' צפויה לזוז בשנה אחת קדימה. אחרי apply מוצלח הסקריפט מגלגל את baseline ואת columns לחוזר החדש. ראו README.md.",
+  "baseline": "circular-2026-01.json",
+  "tables": [
+    {"code": "א", "title": "קצבת אזרח ותיק בסיסית",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "קצבת יחיד", "key": "pension_single_basic"},
+       {"label": "קצבה זוגית", "key": "pension_couple_basic"},
+       {"label": "יחיד + ילד", "key": "pension_single_1child"},
+       {"label": "יחיד + 2 ילדים", "key": "pension_single_2children"},
+       {"label": "זוג + ילד", "key": "pension_couple_1child"},
+       {"label": "זוג + 2 ילדים", "key": "pension_couple_2children"},
+       {"label": "מבוטח בגיל 80", "key": "pension_single_over80"}
+     ]},
+    {"code": "ב", "title": "קצבת שאירים בסיסית",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "אלמן", "key": "survivors_widow_over50"},
+       {"label": "ילד שאיר", "key": "survivors_orphan"},
+       {"label": "ילד שאיר בודד", "key": "survivors_orphan_single"},
+       {"label": "אלמן/הצעיר/ה", "key": "survivors_widow_40_49"},
+       {"label": "אלמן/ה בגיל 80", "key": "survivors_widow_over80"}
+     ]},
+    {"code": "ג", "title": "דמי מחיה ליתומים",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "דמי מחיה – 6.5%", "key": "livelihood_allowance_6_5"},
+       {"label": "דמי מחיה – 9%", "key": "livelihood_allowance_9"}
+     ]},
+    {"code": "ד", "title": "הכנסה המותרת לצורך תשלום דמי מחיה ליתום",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "יתום אחד", "key": "livelihood_income_threshold_orphan"},
+       {"label": "כל יתום נוסף", "key": "livelihood_child_addition"}
+     ]},
+    {"code": "ה.1", "title": "השלמת הכנסה (לפי חוק הבטחת הכנסה) – למבוטחים בגילאי פרישה ומקבלי שאירים | מבוטחים שטרם מלאו להם שבעים שנה",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "יחיד", "key": "income_supplement_single_under70"},
+       {"label": "זוג", "key": "income_supplement_couple_under70"},
+       {"label": "זוג + ילד", "key": "income_supplement_couple_1child_under70"},
+       {"label": "זוג + 2", "key": "income_supplement_couple_2children_under70"},
+       {"label": "יחיד + ילד", "key": "income_supplement_single_1child_under70"},
+       {"label": "יחיד + 2", "key": "income_supplement_single_2children_under70"}
+     ]},
+    {"code": "ה.2", "title": "מבוטחים שמלאו להם שבעים שנה וטרם מלאו שמונים שנה",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "יחיד", "key": "income_supplement_single_70_80"},
+       {"label": "זוג", "key": "income_supplement_couple_70_80"},
+       {"label": "זוג + ילד", "key": "income_supplement_couple_1child_70_80"},
+       {"label": "זוג + 2", "key": "income_supplement_couple_2children_70_80"},
+       {"label": "יחיד + ילד", "key": "income_supplement_single_1child_70_80"},
+       {"label": "יחיד + 2", "key": "income_supplement_single_2children_70_80"}
+     ]},
+    {"code": "ה.3", "title": "מבוטחים שמלאו להם שמונים שנה",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "יחיד", "key": "income_supplement_single_over80"},
+       {"label": "זוג", "key": "income_supplement_couple_over80"},
+       {"label": "זוג + ילד", "key": "income_supplement_couple_1child_over80"},
+       {"label": "זוג + 2", "key": "income_supplement_couple_2children_over80"},
+       {"label": "יחיד + ילד", "key": "income_supplement_single_1child_over80"},
+       {"label": "יחיד + 2", "key": "income_supplement_single_2children_over80"}
+     ]},
+    {"code": "ה.4", "title": "יתומים משני הורים + ילד נטוש",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "ילד", "key": null, "reason": "אין נתון באתר. אסור למפות ל-orphan_both_parents_first (NII-019, 2,284) — זו קצבת שאירים, וכאן מדובר בהבטחת הכנסה."},
+       {"label": "שני ילדים", "key": null, "reason": "אין נתון באתר."},
+       {"label": "כל ילד נוסף", "key": null, "reason": "אין נתון באתר."}
+     ]},
+    {"code": "ו", "title": "ניכויים לביטוח בריאות ממלכתי",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "אזרח ותיק/שאירים בתוספת ה\"ה", "key": "health_deduction_with_supplement"},
+       {"label": "שאירים – לפני גיל פרישה ולא עובדים", "key": null, "reason": "אין מפתח נפרד; זהה לשורה 1 (כלל ו-1)."},
+       {"label": "אזרח ותיק – יחיד ללא ה\"ה", "key": "health_insurance_deduction_single"},
+       {"label": "שאירים – בגיל זכאות ללא ה\"ה", "key": null, "reason": "אין מפתח נפרד; זהה לשורה 3 (כלל ו-2)."},
+       {"label": "אזרח ותיק – זוג ללא ה\"ה", "key": "health_insurance_deduction_couple"}
+     ]},
+    {"code": "ז", "title": "מדדי זכאות להשלמת הכנסה",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "פנסיה | יחיד | 13%", "key": "pension_income_exempt_single"},
+       {"label": "פנסיה | זוג | 20.5%", "key": "pension_income_exempt_couple"},
+       {"label": "מעבודה | יחיד | 21.5%", "key": "work_income_exempt_single"},
+       {"label": "מעבודה | זוג | 25.5%", "key": "work_income_exempt_couple"},
+       {"label": "מעבודה הורה עצמאי", "key": "work_income_exempt_self_employed"},
+       {"label": "הכנסה מסכום כסף שאינם מעבודה | יחיד | סכום בסיסי X 4", "key": "imputed_income_exempt_single"},
+       {"label": "הכנסה מסכום כסף שאינם מעבודה | זוג | סכום בסיסי X 6", "key": "imputed_income_exempt_couple"},
+       {"label": "אחוז ניכוי מחסכונות בנק", "key": "imputed_income_rate"}
+     ]},
+    {"code": "ח", "title": "הסכום הקובע לעניין השלמת הכנסה",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "הסכום הקובע לאלמן/ה ללא ילדים עד גיל פרישה", "key": "income_supplement_widow_no_children"}
+     ]},
+    {"code": "ט", "title": "מודד רכב בה\"ה",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "שווי רכב שולל", "key": "vehicle_threshold_extended"},
+       {"label": "שווי רכב לא נחשב לעובד", "key": "vehicle_exempt_worker"},
+       {"label": "שווי רכב לא נחשב ללא עובד", "key": "vehicle_exempt_non_worker"},
+       {"label": "מודד עובד לפני גיל פרישה 25%", "key": "housing_allowance_worker_before_retirement"},
+       {"label": "מודד עובד מעל גיל פרישה 17%", "key": "housing_allowance_worker_after_retirement"}
+     ]},
+    {"code": "י", "title": "לוח ט' הכנסה מרבית חודשית",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "ללא תלויים – פרט 1 ללוח ט", "key": "survivors_income_test_no_dependents",
+        "also_keys": ["income_test_spouse_ceiling", "disability_spouse_income_ceiling"],
+        "also_reason": "באתר שלושה מפתחות עם אותו ערך (57% מהשכר הממוצע) — מתעדכנים יחד."},
+       {"label": "עם תלוי – פרט 2 ללוח ט", "key": "survivors_income_test_with_dependents"},
+       {"label": "בעד כל תלוי נוסף – פרט 3", "key": null, "reason": "אין מפתח נפרד; זהה לד-2 (כלל 7%)."},
+       {"label": "אלמן שכיר או בפרישה", "key": "survivors_income_allowed_employed"},
+       {"label": "פנסיית שאירים לאלמן שכיר", "key": "survivors_pension_employed_ceiling"}
+     ]},
+    {"code": "ט1", "title": "לוח ט'1 הכנסה מרבית חודשית לאזרח ותיק",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "יחיד בגיל פרישה – פרט 1 ללוח ט'1", "key": "income_test_single_full"},
+       {"label": "יחיד+1 פרישה – פרט 2 ללוח ט'1", "key": "income_test_married_full"},
+       {"label": "בעד כל תלוי נוסף – פרט 3", "key": null, "reason": "אין מפתח נפרד; זהה לד-2 (כלל 7%)."}
+     ]},
+    {"code": "יא.1", "title": "תעריף רכיבי נכות | נכות",
+     "columns": ["ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "יחיד", "key": null, "reason": "אין באתר מפתח לרכיב היחיד (disability_full, 4,711, כולל תוספות — אינו אותו נתון)."},
+       {"label": "בן זוג", "key": "disability_spouse"},
+       {"label": "ילד", "key": "disability_child"}
+     ]},
+    {"code": "יא.2", "title": "רכיבים נוספים לפי דרגת אי כושר או נכות רפואית",
+     "columns": ["ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "נכות רפואית 80%", "key": "disability_addition_80"},
+       {"label": "נכות רפואית 50% - 79%", "key": "disability_addition_79_50"},
+       {"label": "נכות רפואית 40%-49%", "key": "disability_addition_49_40"},
+       {"label": "נכות רפואית 40%-49% לפי סעיפים 33/91/32", "key": "disability_addition_40_before"},
+       {"label": "סכום 2 נכה", "key": "disability_sum_2"},
+       {"label": "סכום 3 נכה שוטף", "key": "disability_sum_3_current"},
+       {"label": "סכום 3 נכה מלאי", "key": "disability_sum_3_full"},
+       {"label": "סכום 4 נכה מלאי", "key": "disability_sum_4_full"},
+       {"label": "סכום 4 נכה שוטף 75%", "key": "disability_sum_4_current_75"},
+       {"label": "סכום 4 נכה שוטף 74%", "key": "disability_sum_4_current_74"},
+       {"label": "סכום 4 נכה שוטף 65%", "key": "disability_sum_4_current_65"},
+       {"label": "סכום 4 נכה שוטף 60%", "key": "disability_sum_4_current_60"},
+       {"label": "סכום 4 נכה שוהה במוסד", "key": "disability_sum_4_mobility"}
+     ]},
+    {"code": "יא.3", "title": "מדדים לתוספת תלוי | הכנסה קובעת בנכות",
+     "columns": ["ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "מעבודה שלא ניתנת לניכוי", "key": "disability_linked_no_waiting"},
+       {"label": "מודד להכנסה שלא מעבודה", "key": "disability_extra_work"}
+     ]},
+    {"code": "יב", "title": "מענק בר מצווה",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "מענק בר מצווה", "key": "bar_mitzvah_grant"}
+     ]},
+    {"code": "יג", "title": "מענק פטירה",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "מכוח חוק הביטוח הלאומי", "key": "death_grant"},
+       {"label": "מכוח חוק הבטחת הכנסה", "key": null, "reason": "אין מפתח נפרד; זהה לשורה 1 (כלל יג-1)."}
+     ]},
+    {"code": "יד", "title": "דמי כיס למאושפזים",
+     "columns": ["ינואר 2022", "ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "כולל ה\"ה 20% מקצבת יחיד מלאה", "key": "pocket_money_with_supplement"},
+       {"label": "ללא ה\"ה בזקנה 36% מקצבה בסיסית ע\"פ התקנות", "key": "pocket_money_without_supplement"}
+     ]},
+    {"code": "טו", "title": "מענק חימום",
+     "columns": ["אוקטובר 2023", "אוקטובר 2024", "אוקטובר 2025", "אוקטובר 2026"],
+     "rows": [
+       {"label": "מענק חימום", "key": "heating_grant"}
+     ]},
+    {"code": "טז", "title": "הכנסה מותרת לעניין מענק מעבר",
+     "columns": ["ינואר 2023", "ינואר 2024", "ינואר 2025", "ינואר 2026"],
+     "rows": [
+       {"label": "הכנסה מותרת לעניין מענק מעבר", "key": "transition_grant_income_allowed"}
+     ]},
+    {"code": "יז", "title": "מענק מעבר",
+     "columns": ["ערך"],
+     "rows": [
+       {"label": "סכום מענק מינימלי", "key": "transition_grant_min"},
+       {"label": "סכום מענק מקסימלי", "key": "transition_grant_max"},
+       {"label": "הכנסה מקצבאות שאינה עולה על", "key": null, "reason": "זהה לטבלה טז (כלל יז-1)."}
+     ]},
+    {"code": "נספח-ט", "title": "לוח ט' הכנסה מרבית לעניין תלויים ושאירים (אחוז מהשכר הממוצע)",
+     "columns": ["אחוז"],
+     "rows": [
+       {"label": "ללא תלויים", "key": null, "reason": "אחוז — משמש את כלל השכר הממוצע."},
+       {"label": "1", "key": null, "reason": "אחוז — משמש את כלל השכר הממוצע."},
+       {"label": "בעד כל תלוי נוסף", "key": null, "reason": "אחוז — משמש את כלל השכר הממוצע."}
+     ]},
+    {"code": "נספח-ט1", "title": "לוח ט'1 הכנסה מרבית לעניין אזרח ותיק (אחוז מהשכר הממוצע)",
+     "columns": ["אחוז"],
+     "rows": [
+       {"label": "ללא תלויים", "key": null, "reason": "אחוז — משמש את כלל השכר הממוצע."},
+       {"label": "1", "key": null, "reason": "אחוז — משמש את כלל השכר הממוצע."},
+       {"label": "בעד כל תלוי נוסף", "key": null, "reason": "אחוז — משמש את כלל השכר הממוצע."}
+     ]}
+  ],
+
+  "derived": [
+    {"key": "pension_spouse_supplement", "expr": "[א#2] - [א#1]", "note": "תוספת בן/בת זוג = קצבה זוגית − קצבת יחיד"},
+    {"key": "pension_child_supplement", "expr": "[א#3] - [א#1]", "note": "תוספת ילד = יחיד + ילד − קצבת יחיד"}
+  ],
+
+  "rules": [
+    {"id": "א-1", "expr": "[א#4] == [א#1] + 2 * ([א#3] - [א#1])", "desc": "יחיד + 2 ילדים = קצבת יחיד + 2 × תוספת ילד (הכלל שתופס את ה-2,874)"},
+    {"id": "א-2", "expr": "[א#5] == [א#2] + ([א#3] - [א#1])", "desc": "זוג + ילד = קצבה זוגית + תוספת ילד"},
+    {"id": "א-3", "expr": "[א#6] == [א#2] + 2 * ([א#3] - [א#1])", "desc": "זוג + 2 ילדים = קצבה זוגית + 2 × תוספת ילד"},
+    {"id": "ב-1", "expr": "[ב#1] == [א#1]", "desc": "קצבת אלמן = קצבת יחיד"},
+    {"id": "ב-2", "expr": "[ב#5] == [א#7]", "desc": "אלמן/ה בגיל 80 = מבוטח בגיל 80"},
+    {"id": "ו-1", "expr": "[ו#2] == [ו#1]", "desc": "ניכוי ביטוח בריאות: שאירים לפני גיל פרישה = עם השלמת הכנסה"},
+    {"id": "ו-2", "expr": "[ו#4] == [ו#3]", "desc": "ניכוי ביטוח בריאות: שאירים בגיל זכאות = אזרח ותיק יחיד"},
+    {"id": "ז-1", "expr": "[ז#6] / 4 == [ז#7] / 6", "tol": 1, "desc": "הון: יחיד = 4 × סכום בסיסי, זוג = 6 × סכום בסיסי (אותו סכום בסיסי)"},
+    {"id": "יג-1", "expr": "[יג#2] == [יג#1]", "desc": "מענק פטירה: שתי השורות זהות"},
+    {"id": "יז-1", "expr": "[יז#3] == [טז#1]", "desc": "תקרת ההכנסה בטקסט מענק המעבר = טבלה טז"},
+    {"id": "7%-1", "expr": "[י#3] == [ד#2]", "desc": "בעד כל תלוי נוסף (לוח ט') = כל יתום נוסף"},
+    {"id": "7%-2", "expr": "[ט1#3] == [ד#2]", "desc": "בעד כל תלוי נוסף (לוח ט'1) = כל יתום נוסף"},
+    {"id": "יד-1", "expr": "[יד#2] == round(0.36 * [א#1])", "tol": 1, "desc": "דמי כיס ללא ה\"ה = 36% מקצבת יחיד"}
+  ],
+
+  "average_wage": {
+    "key": "average_wage",
+    "desc": "כל השורות האלה הן אחוז קבוע מהשכר הממוצע. הסקריפט מחפש שכר ממוצע (שלם) אחד שמסביר את כולן (עיגול רגיל, סטייה עד 1 ₪). אם אין כזה — שגיאה. אם יש בדיוק טווח אחד — מוצג, ומתעדכן ב-average_wage רק אם הערך הנוכחי באתר מחוץ לטווח (באישור במסך).",
+    "rows": [
+      {"row": "י#1", "pct": "[נספח-ט#1]"},
+      {"row": "י#2", "pct": "[נספח-ט#2]"},
+      {"row": "י#3", "pct": "[נספח-ט#3]"},
+      {"row": "ט1#1", "pct": "[נספח-ט1#1]"},
+      {"row": "ט1#2", "pct": "[נספח-ט1#2]"},
+      {"row": "ט1#3", "pct": "[נספח-ט1#3]"},
+      {"row": "ז#1", "pct": "13"},
+      {"row": "ז#2", "pct": "20.5"},
+      {"row": "ט#4", "pct": "25"},
+      {"row": "ט#5", "pct": "17"}
+    ]
+  }
+}

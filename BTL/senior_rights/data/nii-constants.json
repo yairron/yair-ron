@@ -2226,5 +2226,231 @@
     "updated": "2026-12",
     "source": "https://www.claimscon.org/our-work/compensation/background/article2-article2/",
     "formula": "3 × holocaust_section2_monthly_euro (3 × 705)"
+  },
+
+  "mobility_no_car_earner_min_income": {
+    "id": "NII-324",
+    "value": 2838,
+    "type": "currency",
+    "label": "קצבת ניידות לחסר רכב — הכנסה מעבודה מינימלית להגדרה כ'משתכר' (מסלול 80% מוגבלות לפחות)",
+    "updated": "2026-01",
+    "source": "https://www.kolzchut.org.il/he/קצבת_ניידות_חודשית_למי_שאין_ברשותם_רכב",
+    "note": "נוסף 12.12.2026. לפי כל זכות: 'משתכרים מעל 2,838 ₪ (נכון ל-2026)'. זהו סף מינימום (מעל), לא תקרה. עמודי הניידות באתר הביטוח הלאומי חסמו גישה אוטומטית — לאמת שם בעדכון הבא."
+  },
+  "income_support_25_54_single": {
+    "id": "NII-325",
+    "value": 2076,
+    "type": "currency",
+    "label": "הבטחת הכנסה (גיל עבודה) — גיל 25–54 — יחיד (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'. בגיל 20–24 למי שפטור מהתייצבות — אותם סכומים."
+  },
+  "income_support_25_54_couple": {
+    "id": "NII-326",
+    "value": 2855,
+    "type": "currency",
+    "label": "הבטחת הכנסה (גיל עבודה) — גיל 25–54 — בני זוג (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'. בגיל 20–24 למי שפטור מהתייצבות — אותם סכומים."
+  },
+  "income_support_25_54_couple_1child": {
+    "id": "NII-327",
+    "value": 3115,
+    "type": "currency",
+    "label": "הבטחת הכנסה (גיל עבודה) — גיל 25–54 — זוג + ילד (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'. בגיל 20–24 למי שפטור מהתייצבות — אותם סכומים."
+  },
+  "income_support_25_54_couple_2children": {
+    "id": "NII-328",
+    "value": 3478,
+    "type": "currency",
+    "label": "הבטחת הכנסה (גיל עבודה) — גיל 25–54 — זוג + 2 ילדים ויותר (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'. בגיל 20–24 למי שפטור מהתייצבות — אותם סכומים."
+  },
+  "income_support_25_54_single_parent_1child": {
+    "id": "NII-329",
+    "value": 3478,
+    "type": "currency",
+    "label": "הבטחת הכנסה (גיל עבודה) — גיל 25–54 — הורה יחיד + ילד (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'. בגיל 20–24 למי שפטור מהתייצבות — אותם סכומים."
+  },
+  "income_support_25_54_single_parent_2children": {
+    "id": "NII-330",
+    "value": 4049,
+    "type": "currency",
+    "label": "הבטחת הכנסה (גיל עבודה) — גיל 25–54 — הורה יחיד + 2 ילדים ויותר (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'. בגיל 20–24 למי שפטור מהתייצבות — אותם סכומים."
+  },
+  "income_support_55_retirement_single": {
+    "id": "NII-331",
+    "value": 2596,
+    "type": "currency",
+    "label": "הבטחת הכנסה (גיל עבודה) — גיל 55 עד גיל פרישה — יחיד (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'."
+  },
+  "income_support_55_retirement_couple": {
+    "id": "NII-332",
+    "value": 3893,
+    "type": "currency",
+    "label": "הבטחת הכנסה (גיל עבודה) — גיל 55 עד גיל פרישה — בני זוג (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'."
+  },
+  "income_support_55_retirement_couple_1child": {
+    "id": "NII-333",
+    "value": 4516,
+    "type": "currency",
+    "label": "הבטחת הכנסה (גיל עבודה) — גיל 55 עד גיל פרישה — זוג + ילד (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'."
+  },
+  "income_support_55_retirement_couple_2children": {
+    "id": "NII-334",
+    "value": 5139,
+    "type": "currency",
+    "label": "הבטחת הכנסה (גיל עבודה) — גיל 55 עד גיל פרישה — זוג + 2 ילדים ויותר (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'."
+  },
+  "income_support_55_retirement_single_parent_1child": {
+    "id": "NII-335",
+    "value": 4250,
+    "type": "currency",
+    "label": "הבטחת הכנסה (גיל עבודה) — גיל 55 עד גיל פרישה — הורה יחיד + ילד (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'."
+  },
+  "income_support_55_retirement_single_parent_2children": {
+    "id": "NII-336",
+    "value": 5289,
+    "type": "currency",
+    "label": "הבטחת הכנסה (גיל עבודה) — גיל 55 עד גיל פרישה — הורה יחיד + 2 ילדים ויותר (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'."
+  },
+  "income_support_20_24_jobseeker_single": {
+    "id": "NII-337",
+    "value": 1661,
+    "type": "currency",
+    "label": "הבטחת הכנסה — גיל 20–24 שמתייצב בשירות התעסוקה — יחיד (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. עם ילדים — כמו גיל 25–54."
+  },
+  "income_support_20_24_jobseeker_couple": {
+    "id": "NII-338",
+    "value": 2284,
+    "type": "currency",
+    "label": "הבטחת הכנסה — גיל 20–24 שמתייצב בשירות התעסוקה — בני זוג (סכום מרבי)",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "note": "נוסף 12.12.2026. עם ילדים — כמו גיל 25–54."
+  },
+  "unemployment_max_days_under25_upto2": {
+    "id": "NII-339",
+    "value": 50,
+    "type": "number",
+    "label": "דמי אבטלה — מספר ימים מרבי — עד גיל 25, עד 2 תלויים",
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
+  },
+  "unemployment_max_days_under25_3plus": {
+    "id": "NII-340",
+    "value": 138,
+    "type": "number",
+    "label": "דמי אבטלה — מספר ימים מרבי — עד גיל 25, 3 תלויים ויותר",
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
+  },
+  "unemployment_max_days_25_28_upto2": {
+    "id": "NII-341",
+    "value": 67,
+    "type": "number",
+    "label": "דמי אבטלה — מספר ימים מרבי — גיל 25 עד 28, עד 2 תלויים",
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
+  },
+  "unemployment_max_days_25_28_3plus": {
+    "id": "NII-342",
+    "value": 138,
+    "type": "number",
+    "label": "דמי אבטלה — מספר ימים מרבי — גיל 25 עד 28, 3 תלויים ויותר",
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
+  },
+  "unemployment_max_days_28_35_upto2": {
+    "id": "NII-343",
+    "value": 100,
+    "type": "number",
+    "label": "דמי אבטלה — מספר ימים מרבי — גיל 28 עד 35, עד 2 תלויים",
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
+  },
+  "unemployment_max_days_28_35_3plus": {
+    "id": "NII-344",
+    "value": 138,
+    "type": "number",
+    "label": "דמי אבטלה — מספר ימים מרבי — גיל 28 עד 35, 3 תלויים ויותר",
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
+  },
+  "unemployment_max_days_35_45_upto2": {
+    "id": "NII-345",
+    "value": 138,
+    "type": "number",
+    "label": "דמי אבטלה — מספר ימים מרבי — גיל 35 עד 45, עד 2 תלויים",
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
+  },
+  "unemployment_max_days_35_45_3plus": {
+    "id": "NII-346",
+    "value": 175,
+    "type": "number",
+    "label": "דמי אבטלה — מספר ימים מרבי — גיל 35 עד 45, 3 תלויים ויותר",
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
+  },
+  "unemployment_max_days_45plus": {
+    "id": "NII-347",
+    "value": 175,
+    "type": "number",
+    "label": "דמי אבטלה — מספר ימים מרבי — גיל 45 ומעלה",
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
+  },
+  "unemployment_max_days_women_57_67": {
+    "id": "NII-348",
+    "value": 300,
+    "type": "number",
+    "label": "דמי אבטלה — מספר ימים מרבי — נשים בגיל 57–67 ילידות 1.1.1960 ואילך",
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'. החל מינואר 2022, במקום 175 ימים."
   }
 }
