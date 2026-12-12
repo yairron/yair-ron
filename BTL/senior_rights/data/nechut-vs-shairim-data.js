@@ -97,7 +97,7 @@ const SENIOR_RIGHTS_2026_DATA = {
                             <tbody>
                                 <tr><td style="padding:9px;border:1px solid #ddd;">תקרת זכאות לתחילת קצבה</td><td style="padding:9px;border:1px solid #ddd;font-weight:700;">${c('disability_work_start_ceiling')} ₪</td></tr>
                                 <tr><td style="padding:9px;border:1px solid #ddd;">סף ללא הפחתה לבעלי 100% אי-כושר</td><td style="padding:9px;border:1px solid #ddd;font-weight:700;">${c('disability_work_no_reduction_ceiling')} ₪</td></tr>
-                                <tr><td style="padding:9px;border:1px solid #ddd;">תקרת ביטול קצבה לבעלי 100%</td><td style="padding:9px;border:1px solid #ddd;font-weight:700;">${c('disability_work_cancellation_ceiling')} ₪</td></tr>
+                                <tr><td style="padding:9px;border:1px solid #ddd;">הכנסה שממנה קצבת היחיד מתאפסת (בעלי 100%; תוספות לבני משפחה ממשיכות)</td><td style="padding:9px;border:1px solid #ddd;font-weight:700;">${c('disability_work_cancellation_ceiling')} ₪</td></tr>
                             </tbody>
                         </table>
                     </div>
