@@ -73,15 +73,37 @@ class QuestionnaireEngine {
     applyNiiMapping(nii) {
         if (!this.data.calculationRules) this.data.calculationRules = {};
         Object.entries(this.data.niiMapping).forEach(([rulePath, niiKey]) => {
-            if (nii[niiKey]?.value === undefined) return;
+            // niiKey: שם מפתח ב-nii-constants.json, או {"expr": "key_a - key_b"} — נוסחה חשבונית פשוטה על מפתחות
+            const value = (niiKey && typeof niiKey === 'object')
+                ? this.evalNiiExpr(niiKey.expr, nii)
+                : nii[niiKey]?.value;
+            if (value === undefined) return;
             const parts = rulePath.split('.');
             let obj = this.data.calculationRules;
             for (let i = 0; i < parts.length - 1; i++) {
                 if (!obj[parts[i]]) obj[parts[i]] = {};
                 obj = obj[parts[i]];
             }
-            obj[parts[parts.length - 1]] = nii[niiKey].value;
+            obj[parts[parts.length - 1]] = value;
         });
+    }
+
+    /**
+     * Evaluate a niiMapping expression such as "imputed_bracket_couple_under55_mid - imputed_income_bracket_threshold".
+     * Only NII key names, numbers and + - * / ( ) are allowed. Returns undefined if a key is missing or the result is invalid
+     * (the hardcoded fallback in calculationRules is then kept).
+     */
+    evalNiiExpr(expr, nii) {
+        if (typeof expr !== 'string') return undefined;
+        let missing = false;
+        const numeric = expr.replace(/[a-z][a-z0-9_]*/g, key => {
+            const v = nii[key]?.value;
+            if (typeof v !== 'number') { missing = true; return '0'; }
+            return '(' + v + ')';
+        });
+        if (missing || !/^[\d\s.+\-*/()]+$/.test(numeric)) return undefined;
+        const result = Function('"use strict"; return (' + numeric + ');')();
+        return Number.isFinite(result) ? Math.round(result * 1e6) / 1e6 : undefined;
     }
 
     /**
