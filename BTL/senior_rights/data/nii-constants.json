@@ -870,7 +870,9 @@
     "value": 649,
     "type": "currency",
     "label": "מענק חימום שנתי לאזרחים ותיקים עם השלמת הכנסה",
-    "updated": "2024-10"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 — קצבאות אזרח ותיק ושארים 01-2026",
+    "note": "12.12.2026: הסכום אומת מול חוזר ינואר 2026 (ללא שינוי); תאריך העדכון היה 2024-10."
   },
 
   "bar_mitzvah_grant": {
@@ -2116,11 +2118,12 @@
 
   "holocaust_persecution_enhanced_100": {
     "id": "NII-183",
-    "value": 13141,
+    "value": 13004.32,
     "type": "currency",
     "label": "תגמול מוגדל לפי הכנסה לנכי רדיפות הנאצים — נכות 100% (מקסימום)",
-    "source": "הרשות לזכויות ניצולי השואה",
-    "updated": "2025-07"
+    "source": "https://www.gov.il/he/pages/rights_subject3?chapterIndex=2",
+    "updated": "2026-12",
+    "note": "תוקן 12.12.2026: היה 13,141 (יולי 2025). לפי הרשות: תקרת התגמול נעה מסך 7,139.97 ₪ ל-25% נכות ועד 13,004.32 ₪ ל-100% נכות."
   },
 
   "cpi_rate_2026": {
@@ -2157,11 +2160,12 @@
   },
   "holocaust_persecution_enhanced_min_25pct": {
     "id": "NII-188",
-    "value": 7064,
+    "value": 7139.97,
     "type": "currency",
     "label": "תגמול מוגדל למעוטי הכנסה — מינימום (25% נכות)",
-    "source": "https://www.gov.il/he/pages/rights_subject1?chapterIndex=2",
-    "updated": "2026-01"
+    "source": "https://www.gov.il/he/pages/rights_subject3?chapterIndex=2",
+    "updated": "2026-12",
+    "note": "תוקן 12.12.2026: היה 7,064. לפי הרשות: תקרת התגמול נעה מסך 7,139.97 ₪ ל-25% נכות ועד 13,004.32 ₪ ל-100% נכות."
   },
 
   "holocaust_recreation_grant": {
