@@ -163,8 +163,46 @@ FILE_SPECIFIC_DERIVED_RULES = {
         "partial_floor_rounded": lambda c: format_currency(
             round(c["pension_single_basic"]["value"] * 0.10)
         ),
+        # דוגמאות החישוב (נוספו 12.12.2026). js_round = Math.round של JS
+        # (חצי כלפי מעלה), לא round של פייתון (בנקאי).
+        "example_single_excess": lambda c: format_currency(
+            11000 - c["income_test_single_full"]["value"]
+        ),
+        "example_single_cut": lambda c: format_currency(js_round(
+            (11000 - c["income_test_single_full"]["value"]) * c["income_test_deduction_rate"]["value"] / 100
+        )),
+        "example_married_excess": lambda c: format_currency(
+            15000 - c["income_test_married_full"]["value"]
+        ),
+        "example_married_cut": lambda c: format_currency(js_round(
+            (15000 - c["income_test_married_full"]["value"]) * c["income_test_deduction_rate"]["value"] / 100
+        )),
+        "example_asset_excess": lambda c: format_currency(
+            42000 - c["income_test_married_asset_full"]["value"]
+        ),
+        "example_asset_cut": lambda c: format_currency(js_round(
+            (42000 - c["income_test_married_asset_full"]["value"]) * c["income_test_deduction_rate"]["value"] / 100
+        )),
+        "example_asset_result": lambda c: format_currency(
+            c["pension_single_basic"]["value"] * 1.5 - js_round(
+                (42000 - c["income_test_married_asset_full"]["value"]) * c["income_test_deduction_rate"]["value"] / 100
+            )
+        ),
+    },
+    # נוסף 12.12.2026, הועתק מקוד ה-JS בפועל (oved_zar_bituach_leumi.html):
+    # Math.round(6900 * rate) / 100, data-nii-format="plain".
+    "additional_guides/html/oved_zar_bituach_leumi.html": {
+        "example_contribution": lambda c: format_currency(
+            js_round(6900 * c["household_foreign_resident_employer_rate"]["value"]) / 100
+        ),
     },
 }
+
+
+def js_round(x):
+    """Math.round של JS: חצי כלפי מעלה."""
+    import math
+    return math.floor(x + 0.5)
 
 
 def format_currency(value) -> str:

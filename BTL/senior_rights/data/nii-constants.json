@@ -2452,5 +2452,23 @@
     "updated": "fixed",
     "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
     "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'. החל מינואר 2022, במקום 175 ימים."
+  },
+  "minimum_wage_monthly": {
+    "id": "NII-349",
+    "value": 6443.85,
+    "type": "currency",
+    "label": "שכר מינימום חודשי (מגיל 18) — חל גם על עובד זר בסיעוד",
+    "updated": "2026-04",
+    "source": "https://www.btl.gov.il/MEDINIYUT/GENERALDATA/Pages/שכר%20מינימום.aspx",
+    "note": "נוסף 12.12.2026. החל מ-01.04.2026 (שכר שעתי 35.40 ₪). מתעדכן באפריל, לא בחוזר ינואר."
+  },
+  "household_foreign_resident_employer_rate": {
+    "id": "NII-350",
+    "value": 3.6,
+    "type": "percent",
+    "label": "דמי ביטוח לאומי — עובד משק בית תושב חוץ (כולל עובד זר בסיעוד) — שיעור המעסיק בלבד",
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/Insurance/Rates/Pages/%d7%a2%d7%95%d7%91%d7%93%20%d7%9e%d7%a9%d7%a7%20%d7%91%d7%99%d7%aa.aspx",
+    "note": "נוסף 12.12.2026. 'ישלם עבורם המעסיק בלבד דמי ביטוח בשיעור של 3.6% משכרם' — אין ניכוי משכר העובד."
   }
 }

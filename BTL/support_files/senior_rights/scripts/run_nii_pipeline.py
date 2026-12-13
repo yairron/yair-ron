@@ -65,6 +65,10 @@ SYNC_PAGES = [
     "additional_guides/html/mekarim_meyuchadim.html",
     "additional_guides/html/nechut_mul_shairim.html",
     "additional_guides/html/takrut_hachnasa.html",
+    "additional_guides/html/dmei_michya_leshairim.html",
+    "additional_guides/html/nechut_klalit_mul_avoda.html",
+    "additional_guides/html/zchuyot_achrei_ishpuz.html",
+    "additional_guides/html/oved_zar_bituach_leumi.html",
 ]
 
 # סריקה: מה לא לסרוק
