@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-07T21:22:38",
-  "route_count": 578,
+  "generated_at": "2026-12-18T18:15:29",
+  "route_count": 581,
   "routes": [
     {
       "id": 698,
@@ -16119,6 +16119,37 @@
       "thumbnail": "thumbnails/מחצבה קיצור לסינגל כברי דרדרת כביש נוף מנות.jpg"
     },
     {
+      "id": 803,
+      "file_name": "מים אל ים.gpx",
+      "gpx_path": "GPX_files/מים אל ים.gpx",
+      "date": "2026-12-18",
+      "date_source": "תאריך שינוי הקובץ (גיבוי)",
+      "activity": "רכיבת אופניים (לפי מרחק)",
+      "source": "תכנון מסלול",
+      "distance_km": 54.2,
+      "elevation_gain_m": 579,
+      "elevation_loss_m": 777,
+      "point_count": 913,
+      "start_lat": 32.90226,
+      "start_lon": 35.09142,
+      "end_lat": 32.84161,
+      "end_lon": 35.51052,
+      "regions": [
+        "רמת הגולן והחרמון",
+        "צפון"
+      ],
+      "settlements": [
+        "כפר מנדא",
+        "אעבלין",
+        "חמאם"
+      ],
+      "settlements_found": true,
+      "invalid": false,
+      "removed_points": 0,
+      "driving": [],
+      "thumbnail": "thumbnails/מים אל ים.jpg"
+    },
+    {
       "id": 742,
       "file_name": "מיתר_הר עמשא_ערד_ibt.gpx",
       "gpx_path": "GPX_files/מיתר_הר עמשא_ערד_ibt.gpx",
@@ -16147,6 +16178,36 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/מיתר_הר עמשא_ערד_ibt.jpg"
+    },
+    {
+      "id": 804,
+      "file_name": "מנדרין לנתניה.gpx",
+      "gpx_path": "GPX_files/מנדרין לנתניה.gpx",
+      "date": "2026-12-18",
+      "date_source": "תאריך שינוי הקובץ (גיבוי)",
+      "activity": "רכיבת אופניים (לפי מרחק)",
+      "source": "תכנון מסלול",
+      "distance_km": 64.67,
+      "elevation_gain_m": 505,
+      "elevation_loss_m": 511,
+      "point_count": 10413,
+      "start_lat": 32.12077,
+      "start_lon": 34.81156,
+      "end_lat": 32.12072,
+      "end_lon": 34.81161,
+      "regions": [
+        "מרכז"
+      ],
+      "settlements": [
+        "תל יצחק",
+        "געש",
+        "חרוצים"
+      ],
+      "settlements_found": true,
+      "invalid": false,
+      "removed_points": 0,
+      "driving": [],
+      "thumbnail": "thumbnails/מנדרין לנתניה.jpg"
     },
     {
       "id": 782,
@@ -16615,6 +16676,37 @@
       "removed_points": 1,
       "driving": [],
       "thumbnail": "thumbnails/סינגלים דימונה.jpg"
+    },
+    {
+      "id": 805,
+      "file_name": "עין השופט אביאל.gpx",
+      "gpx_path": "GPX_files/עין השופט אביאל.gpx",
+      "date": "2026-12-12",
+      "date_source": "timestamps בקובץ",
+      "activity": "רכיבת אופניים",
+      "source": "הקלטה",
+      "distance_km": 48.81,
+      "elevation_gain_m": 609,
+      "elevation_loss_m": 608,
+      "point_count": 10440,
+      "start_lat": 32.60155,
+      "start_lon": 35.09698,
+      "end_lat": 32.60041,
+      "end_lon": 35.09749,
+      "regions": [
+        "צפון",
+        "מרכז"
+      ],
+      "settlements": [
+        "עמיקם",
+        "גבעת עדה",
+        "רגבים"
+      ],
+      "settlements_found": true,
+      "invalid": false,
+      "removed_points": 0,
+      "driving": [],
+      "thumbnail": "thumbnails/עין השופט אביאל.jpg"
     },
     {
       "id": 789,
