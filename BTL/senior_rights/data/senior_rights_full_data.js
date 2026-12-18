@@ -813,11 +813,6 @@ const PAGE_DATA = {
           <p style="margin:8px 0 0 0;">יציאה לחו"ל לתקופה של עד <strong>${v('income_supplement_abroad_mourning_max_weeks')} שבועות</strong> לצורך אבל (בן/בת זוג, הורה, ילד, אח/אחות) אינה נספרת במניין היציאות לאותה שנה — לפי שיקול דעתו של הביטוח הלאומי. יש להגיש אסמכתא.</p>
         </div>
 
-        <div style="background:#e8f5e9;padding:15px;border-radius:8px;margin:10px 0;border-right:4px solid #43a047;">
-          <strong>☪️ עלייה לרגל לחאג' — למוסלמים</strong>
-          <p style="margin:8px 0 0 0;">מוסלמים שיצאו לחאג׳ לראשונה בחייהם, לתקופה של עד <strong>${v('income_supplement_abroad_hajj_max_days')} ימים</strong>, הגמלה אינה נפגעת.</p>
-        </div>
-
         <h4 id="is-abroad-couple">👫 בני זוג</h4>
 
         <ul>

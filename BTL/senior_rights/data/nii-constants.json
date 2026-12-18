@@ -846,17 +846,6 @@
     "source_type": "btl",
     "source_checked": "2026-12-13"
   },
-  "income_supplement_abroad_hajj_max_days": {
-    "id": "NII-241",
-    "value": 23,
-    "type": "number",
-    "label": "השלמת הכנסה — שהייה מקסימלית לחאג' ראשון בחיים ללא פגיעה בגמלה (ימים)",
-    "updated": "2026-01",
-    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%D7%A9%D7%94%D7%95%D7%AA%20%D7%91%D7%97%D7%95%D7%9C.aspx",
-    "source_type": "btl",
-    "note": "לא אומת לאזרח ותיק: הכלל מופיע רק בעמוד הבטחת הכנסה (גיל העבודה), שקובע במפורש שמי שהגיע לגיל פרישה נבדק לפי כללי אזרח ותיק. בעמוד אזרח ותיק ובכל זכות לגיל פרישה אין אזכור לחאג' (נבדק 18.12.2026).",
-    "source_quote": "הביטוח הלאומי, הבטחת הכנסה — מקבל קצבה היוצא לחו\"ל: \"מי שיצא למכה בחאג', פעם אחת בחיים לתקופה של עד 23 ימים אינה שוללת זכאות לקצבה\""
-  },
   "residency_recognition_abroad_max_years": {
     "id": "NII-242",
     "value": 5,
@@ -2402,7 +2391,7 @@
     "source": "https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/%d7%a9%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
     "source_type": "btl",
     "source_checked": "2026-12-13"
-  },
+  },
   "special_services_112": {
     "id": "NII-112",
     "value": 4501,
@@ -3139,24 +3128,36 @@
     "value": 171,
     "type": "currency",
     "label": "דמי נסיעות להבראה עם טיפולים — נכי רדיפות הנאצים",
-    "source": "https://www.gov.il/he/pages/rights_subject1?chapterIndex=2",
+    "source": "https://www.gov.il/he/pages/rights_subject1?chapterIndex=3",
     "updated": "2026-01",
-    "source_type": "holocaust_authority"
+    "source_type": "holocaust_authority",
+    "source_checked": "2026-12-18",
+    "source_quote": "הרשות לזכויות ניצולי השואה, נכי רדיפות הנאצים — הטבות נלוות: \"זכאים במקום הבראה כספית, להבראה של 14 יום הכוללת טיפולים, ולדמי נסיעות להבראה בסך 171 ₪.\""
   },
 
   "holocaust_foreign_worker_aid": {
     "id": "NII-192",
-    "value": 1000,
+    "value": 1250,
     "type": "currency",
     "label": "סיוע חודשי לעובד זר לניצולי שואה עם דמנציה",
-    "updated": "2026-01"
+    "updated": "2026-12",
+    "source": "https://www.gov.il/he/pages/rights_subject1?chapterIndex=3",
+    "source_type": "holocaust_authority",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי עמוד הרשות: היה 1,000.",
+    "source_quote": "הרשות לזכויות ניצולי השואה, נכי רדיפות הנאצים — הטבות נלוות: \"סיוע  חודשי למימון אחזקת עובד זר (1,250 ₪)\" — למוכרים בדמנציה מהמעגל הראשון."
   },
   "holocaust_home_help_aid": {
     "id": "NII-193",
-    "value": 778,
+    "value": 872,
     "type": "currency",
-    "label": "סיוע חודשי בעזרה בבית לניצולי שואה",
-    "updated": "2026-01"
+    "label": "סיוע חודשי לעזרה סיעודית בבית ע\"י עובד ישראלי — ניצולי שואה מוכרים בדמנציה",
+    "updated": "2026-12",
+    "source": "https://www.gov.il/he/pages/rights_subject1?chapterIndex=3",
+    "source_type": "holocaust_authority",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי עמוד הרשות: היה 778.",
+    "source_quote": "הרשות לזכויות ניצולי השואה, נכי רדיפות הנאצים — הטבות נלוות: \"או סיוע חודשי לעזרה סיעודית בבית על ידי עובד ישראלי (872 ₪) ככל שהניצול מקבל גמלת סיעוד מהמוסד לביטוח לאומי.\" — למוכרים בדמנציה מהמעגל הראשון, חלופה לסיוע לעובד זר."
   },
 
   "holocaust_section2_monthly_euro": {
