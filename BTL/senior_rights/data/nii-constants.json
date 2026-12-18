@@ -133,8 +133,11 @@
     "type": "percent",
     "label": "תוספת דחייה מקסימלית לגבר (3 שנות דחייה)",
     "updated": "fixed",
-    "source": "https://www.btl.gov.il/benefits/old_age/Shum/Pages/Tosafot.aspx",
-    "source_type": "btl"
+    "source": "https://www.btl.gov.il/benefits/old_age/Pages/t-dchiyatkitsba.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "נגזר: 5% לשנה × 3 שנים (גיל פרישה 67 עד גיל זכאות 70). העמוד לא מציין תקרה במספר.",
+    "source_quote": "הביטוח הלאומי, תוספת דחיית קצבה: \"התוספת היא בגובה 5% מהקצבה (כולל תוספת הוותק) עבור כל שנה מגיל הפרישה ועד גיל הזכאות\""
   },
   "deferral_bonus_max_female": {
     "id": "NII-013",
@@ -142,8 +145,11 @@
     "type": "percent",
     "label": "תוספת דחייה מקסימלית לאישה (עד 8 שנות דחייה)",
     "updated": "fixed",
-    "source": "https://www.btl.gov.il/benefits/old_age/Shum/Pages/Tosafot.aspx",
-    "source_type": "btl"
+    "source": "https://www.btl.gov.il/benefits/old_age/Pages/t-dchiyatkitsba.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "נגזר: 5% לשנה × עד 8 שנים (גיל פרישה 62 עד גיל זכאות 70) — חל על נשים שגיל הפרישה שלהן 62; למי שגיל פרישתה גבוה יותר התקרה נמוכה יותר. העמוד לא מציין תקרה במספר.",
+    "source_quote": "הביטוח הלאומי, תוספת דחיית קצבה: \"התוספת היא בגובה 5% מהקצבה (כולל תוספת הוותק) עבור כל שנה מגיל הפרישה ועד גיל הזכאות\""
   },
 
   "survivors_widow_over50": {
@@ -822,7 +828,13 @@
     "value": 6,
     "type": "number",
     "label": "השלמת הכנסה — שהייה מקסימלית בחו\"ל לצורך טיפול רפואי (חודשים)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.kolzchut.org.il/he/%D7%94%D7%A9%D7%9C%D7%9E%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94_%D7%9C%D7%9E%D7%A7%D7%91%D7%9C%D7%99_%D7%A7%D7%A6%D7%91%D7%AA_%D7%96%D7%99%D7%A7%D7%A0%D7%94_%D7%90%D7%95_%D7%A9%D7%90%D7%99%D7%A8%D7%99%D7%9D_%D7%91%D7%92%D7%99%D7%9C_%D7%A4%D7%A8%D7%99%D7%A9%D7%94_%D7%94%D7%A9%D7%95%D7%94%D7%99%D7%9D_%D7%91%D7%97%D7%95%22%D7%9C",
+    "source_type": "kolzchut",
+    "source_checked": "2026-12-18",
+    "note": "לא מופיע בעמוד הביטוח הלאומי לאזרח ותיק (emHashlamatHachnasa) — מופיע בעמוד הבטחת הכנסה בגיל העבודה ובכל זכות לגיל פרישה.",
+    "source_quote": "כל זכות, \"השלמת הכנסה למקבלי קצבת זיקנה או שאירים בגיל פרישה השוהים בחו\"ל\": \"במשך 6 חודשים לכל היותר, אם יגיש אישור מקופת חולים\"",
+    "source_updated": "2026-09-30"
   },
   "income_supplement_abroad_mourning_max_weeks": {
     "id": "NII-240",
@@ -839,7 +851,11 @@
     "value": 23,
     "type": "number",
     "label": "השלמת הכנסה — שהייה מקסימלית לחאג' ראשון בחיים ללא פגיעה בגמלה (ימים)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%D7%A9%D7%94%D7%95%D7%AA%20%D7%91%D7%97%D7%95%D7%9C.aspx",
+    "source_type": "btl",
+    "note": "לא אומת לאזרח ותיק: הכלל מופיע רק בעמוד הבטחת הכנסה (גיל העבודה), שקובע במפורש שמי שהגיע לגיל פרישה נבדק לפי כללי אזרח ותיק. בעמוד אזרח ותיק ובכל זכות לגיל פרישה אין אזכור לחאג' (נבדק 18.12.2026).",
+    "source_quote": "הביטוח הלאומי, הבטחת הכנסה — מקבל קצבה היוצא לחו\"ל: \"מי שיצא למכה בחאג', פעם אחת בחיים לתקופה של עד 23 ימים אינה שוללת זכאות לקצבה\""
   },
   "residency_recognition_abroad_max_years": {
     "id": "NII-242",
@@ -853,10 +869,15 @@
   },
   "income_supplement_reporting_deadline_days": {
     "id": "NII-243",
-    "value": 30,
+    "value": 60,
     "type": "number",
     "label": "השלמת הכנסה — מספר ימים לדיווח על שינוי שעשוי להשפיע על הזכאות",
-    "updated": "2026-01"
+    "updated": "2012-01",
+    "source": "https://www.btl.gov.il/Laws1/00_0002_000000.pdf",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026: היה 30 — נוסח סעיף 20 המקורי, שהוחלף בתיקון 36 (תחילה 1.1.2012) לפי הערה 125 בנוסח המשולב.",
+    "source_quote": "חוק הבטחת הכנסה, התשמ\"א-1980, סעיף 20 (חובת עדכון פרטים): \"מקבל גמלה יודיע בכתב למוסד לביטוח לאומי על כל שינוי שחל במצבו המשפחתי, בהכנסותיו או בעניין אחר, שלגביהם מסר בעבר מידע למוסד או בעניין שלגביו הודיע לו המוסד כי הוא דרוש לצורך קבלת גמלה, בתוך שישים ימים ממועד השינוי, והכל אם השינוי עשוי להשפיע על זכאותו לגמלה או על שיעורה.\""
   },
 
   "survivors_income_test_no_dependents": {
@@ -1209,7 +1230,11 @@
     "value": 0.03,
     "type": "rate",
     "label": "שיעור חישוב שווי הרכב להפחתה מהשלמת הכנסה (3%)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/hashHachZ/Pages/rechevZ.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "source_quote": "הביטוח הלאומי, השפעת רכב על תוספת השלמת הכנסה: \"מסכום שווי הרכב לאחר שהופחת סכום הזיכוי בסך 19,610 ש\"ח או 11,227 ש\"ח (כמפורט בשלב 1) - יילקח בחשבון 3%.\""
   },
 
   "transition_grant_income_allowed": {

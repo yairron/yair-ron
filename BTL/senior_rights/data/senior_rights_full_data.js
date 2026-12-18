@@ -857,7 +857,7 @@ const PAGE_DATA = {
 
         <div style="background:#ffebee;padding:15px;border-radius:8px;margin:10px 0;border-right:4px solid #d32f2f;">
           <p style="font-size:1.1em;font-weight:bold;">⏱ ${v('income_supplement_reporting_deadline_days')} יום — לא יותר</p>
-          <p style="margin:8px 0 0 0;">על כל שינוי שעשוי להשפיע על הזכאות יש להודיע לסניף הביטוח הלאומי תוך <strong>${v('income_supplement_reporting_deadline_days')} יום</strong> ממועד השינוי.</p>
+          <p style="margin:8px 0 0 0;">על כל שינוי שעשוי להשפיע על הזכאות או על שיעור הגמלה יש להודיע בכתב לסניף הביטוח הלאומי תוך <strong>${v('income_supplement_reporting_deadline_days')} יום</strong> ממועד השינוי.</p>
           <p style="margin:4px 0 0 0;">אי-דיווח עלול לגרום לתשלום ביתר שיצור חוב שהביטוח הלאומי יתבע בחזרה.</p>
         </div>
 
