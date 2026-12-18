@@ -44,11 +44,17 @@
    נגזרים), מעדכנת את `_meta.source`/`last_updated`, כותבת `applied-YYYY-MM.json`, ו"מגלגלת" את המיפוי
    (`baseline` → החוזר החדש, `columns` → עמודות החוזר החדש), כך שבשנה הבאה ההשוואה תהיה מולו.
    השדה `updated` נלקח מכותרת העמודה האחרונה של הטבלה (למשל מענק חימום → `2027-10`).
+   באותה כתיבה נרשם לכל מפתח גם **המקור**: `source` (חוזר, טבלה, שורה ותווית — או "נגזר מהטבלאות: ..."),
+   `source_type: "btl"`, `source_file` (נתיב ה-PDF של החוזר בתיקייה הזו — **לשים את ה-PDF כאן לפני apply**),
+   ו-`source_checked` (תאריך ההחלה). כתובת אינטרנט שהייתה ב-`source` עוברת ל-`source_also`.
+   `circular_update.py sources circular-YYYY-MM.json` כותב רק את שדות המקור (בלי לשנות ערכים), ורק למפתחות
+   שהערך באתר שלהם זהה לחוזר.
 5. **עבודה ידנית שהחוזר לא מכסה** — ב-`applied-YYYY-MM.json`:
    - `manual_todo` — למשל `average_wage` (השכר הממוצע) כשהטווח המשתמע מהחוזר לא חד-משמעי.
    - `not_covered_by_circular` — כל המפתחות שהיו מעודכנים לפי החוזר הקודם (`updated` = חודש החוזר הקודם) אבל
      אינם בחוזר: קצבת נכות מלאה, טבלאות הכנסה מעבודה בנכות, שירותים מיוחדים, קצבת ילדים, אבות בית, ניצולי שואה וכו'.
-     לעדכן כל אחד ממקורו (אתר הביטוח הלאומי / הרשות לזכויות ניצולי השואה / ועידת התביעות), עם `source` ו-`note`.
+     לעדכן כל אחד ממקורו, עם `source`, `source_type` ו-`source_checked` (ראו "מקורות לנתונים" ב-CLAUDE.md):
+     `python BTL/support_files/senior_rights/scripts/nii_sources.py set KEY --source URL --type btl`.
 6. **שרשרת העדכון והסריקה**:
    ```
    python BTL/support_files/senior_rights/scripts/run_nii_pipeline.py

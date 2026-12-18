@@ -211,6 +211,9 @@ def main(args):
     else:
         hits = scan(vals)
 
+    print("\n6. מקורות לנתונים (nii_sources.py report)")
+    subprocess.run([sys.executable, "-X", "utf8", str(SCRIPTS / "nii_sources.py"), "report"], cwd=REPO_ROOT)
+
     failed = [l for l, ok in results if not ok]
     print("\n" + "=" * 60)
     if failed:

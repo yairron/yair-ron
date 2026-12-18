@@ -12,28 +12,44 @@
     "value": 1838,
     "type": "currency",
     "label": "קצבת זקנה בסיסית ליחיד/ה (גיל פרישה עד 80)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה א — קצבת אזרח ותיק בסיסית, שורה 1: קצבת יחיד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "pension_single_over80": {
     "id": "NII-002",
     "value": 1941,
     "type": "currency",
     "label": "קצבת זקנה ליחיד/ה מגיל 80 ומעלה (תוספת החיה)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה א — קצבת אזרח ותיק בסיסית, שורה 7: מבוטח בגיל 80",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "pension_couple_basic": {
     "id": "NII-003",
     "value": 2762,
     "type": "currency",
     "label": "קצבת זקנה ליחיד עם בן/בת זוג תלוי שאינו מקבל קצבה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה א — קצבת אזרח ותיק בסיסית, שורה 2: קצבה זוגית",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "pension_single_1child": {
     "id": "NII-004",
     "value": 2419,
     "type": "currency",
     "label": "קצבת זקנה ליחיד עם ילד אחד תלוי",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה א — קצבת אזרח ותיק בסיסית, שורה 3: יחיד + ילד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "pension_single_2children": {
     "id": "NII-005",
@@ -41,6 +57,10 @@
     "type": "currency",
     "label": "קצבת זקנה ליחיד עם 2 ילדים תלויים",
     "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה א — קצבת אזרח ותיק בסיסית, שורה 4: יחיד + 2 ילדים (בחוזר נדפס 2,874; תוקן ל-3,000 — טעות בחוזר)",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13",
     "note": "תוקן 11.12.2026: חוזר תשלומים 33 מציין 2,874 בטעות. הסכום הנכון לפי אתר ביטוח לאומי (Shum.aspx, החל ב-01.01.2026) הוא 3,000 = 2,419 + תוספת ילד 581 (NII-156)."
   },
   "pension_couple_1child": {
@@ -48,14 +68,22 @@
     "value": 3343,
     "type": "currency",
     "label": "קצבת זקנה לזוג עם ילד אחד תלוי",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה א — קצבת אזרח ותיק בסיסית, שורה 5: זוג + ילד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "pension_couple_2children": {
     "id": "NII-007",
     "value": 3924,
     "type": "currency",
     "label": "קצבת זקנה לזוג עם 2 ילדים תלויים",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה א — קצבת אזרח ותיק בסיסית, שורה 6: זוג + 2 ילדים",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
 
   "pension_spouse_supplement": {
@@ -63,42 +91,59 @@
     "value": 924,
     "type": "currency",
     "label": "תוספת בן/בת זוג לקצבת זקנה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), נגזר מהטבלאות: [א#2] - [א#1]",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "seniority_bonus_rate": {
     "id": "NII-009",
     "value": 2,
     "type": "percent",
     "label": "תוספת ותק — שיעור לכל שנת ביטוח מלאה",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/old_age/Shum/Pages/Tosafot.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "seniority_bonus_max": {
     "id": "NII-010",
     "value": 50,
     "type": "percent",
     "label": "תוספת ותק מקסימלית (25 שנות ביטוח ומעלה)",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/old_age/Shum/Pages/Tosafot.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "deferral_bonus_rate": {
     "id": "NII-011",
     "value": 5,
     "type": "percent",
     "label": "תוספת דחיית קצבה — שיעור לכל שנת דחייה",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/old_age/Pages/t-dchiyatkitsba.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "deferral_bonus_max_male": {
     "id": "NII-012",
     "value": 15,
     "type": "percent",
     "label": "תוספת דחייה מקסימלית לגבר (3 שנות דחייה)",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/old_age/Shum/Pages/Tosafot.aspx",
+    "source_type": "btl"
   },
   "deferral_bonus_max_female": {
     "id": "NII-013",
     "value": 40,
     "type": "percent",
     "label": "תוספת דחייה מקסימלית לאישה (עד 8 שנות דחייה)",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/old_age/Shum/Pages/Tosafot.aspx",
+    "source_type": "btl"
   },
 
   "survivors_widow_over50": {
@@ -106,35 +151,55 @@
     "value": 1838,
     "type": "currency",
     "label": "קצבת שאירים לאלמן/ה מגיל 50 ומעלה ללא ילדים",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ב — קצבת שאירים בסיסית, שורה 1: אלמן",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "survivors_widow_40_49": {
     "id": "NII-015",
     "value": 1381,
     "type": "currency",
     "label": "קצבת שאירים לאלמן/ה בגיל 40–49 ללא ילדים",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ב — קצבת שאירים בסיסית, שורה 4: אלמן/הצעיר/ה",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "survivors_orphan": {
     "id": "NII-016",
     "value": 862,
     "type": "currency",
     "label": "קצבת שאירים לילד שאיר (לא יתום מב' הוריו)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ב — קצבת שאירים בסיסית, שורה 2: ילד שאיר",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "survivors_orphan_single": {
     "id": "NII-017",
     "value": 1142,
     "type": "currency",
     "label": "קצבת שאירים לילד שאיר בודד (אין הורה מקבל קצבה)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ב — קצבת שאירים בסיסית, שורה 3: ילד שאיר בודד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "survivors_widow_over80": {
     "id": "NII-018",
     "value": 1941,
     "type": "currency",
     "label": "קצבת שאירים לאלמן/ה מגיל 80 ומעלה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ב — קצבת שאירים בסיסית, שורה 5: אלמן/ה בגיל 80",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
 
   "orphan_both_parents_first": {
@@ -142,21 +207,30 @@
     "value": 2284,
     "type": "currency",
     "label": "קצבת שאירים ליתום משני הוריו — לכל ילד",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Survivors_%20Insurance/shiuraihakizba/Pages/k.yatom.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "survivors_spouse_1child": {
     "id": "NII-020",
     "value": 2700,
     "type": "currency",
     "label": "קצבת שאירים לאלמן/ה עם ילד אחד",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Survivors_%20Insurance/shiuraihakizba/Pages/k.almanim.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "survivors_spouse_2children": {
     "id": "NII-021",
     "value": 3562,
     "type": "currency",
     "label": "קצבת שאירים לאלמן/ה עם שני ילדים",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Survivors_%20Insurance/shiuraihakizba/Pages/k.almanim.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
 
   "livelihood_allowance_6_5": {
@@ -164,28 +238,44 @@
     "value": 683,
     "type": "currency",
     "label": "דמי מחיה בשיעור 6.5%",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ג — דמי מחיה ליתומים, שורה 1: דמי מחיה – 6.5%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "livelihood_allowance_9": {
     "id": "NII-023",
     "value": 946,
     "type": "currency",
     "label": "דמי מחיה בשיעור 9% (תוספת החיה)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ג — דמי מחיה ליתומים, שורה 2: דמי מחיה – 9%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "livelihood_income_threshold_orphan": {
     "id": "NII-024",
     "value": 15696,
     "type": "currency",
     "label": "הכנסה מותרת לצורך דמי מחיה ליתום ראשון",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ד — הכנסה המותרת לצורך תשלום דמי מחיה ליתום, שורה 1: יתום אחד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "livelihood_child_addition": {
     "id": "NII-025",
     "value": 964,
     "type": "currency",
     "label": "תוספת לכל ילד נוסף — דמי מחיה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ד — הכנסה המותרת לצורך תשלום דמי מחיה ליתום, שורה 2: כל יתום נוסף",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
 
   "income_supplement_single_under70": {
@@ -193,133 +283,209 @@
     "value": 4375,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — יחיד עד גיל 70",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.1 — השלמת הכנסה (לפי חוק הבטחת הכנסה) – למבוטחים בגילאי פרישה ומקבלי שאירים | מבוטחים שטרם מלאו להם שבעים שנה, שורה 1: יחיד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_couple_under70": {
     "id": "NII-027",
     "value": 6912,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — זוג עד גיל 70",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.1 — השלמת הכנסה (לפי חוק הבטחת הכנסה) – למבוטחים בגילאי פרישה ומקבלי שאירים | מבוטחים שטרם מלאו להם שבעים שנה, שורה 2: זוג",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_couple_1child_under70": {
     "id": "NII-028",
     "value": 8035,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — זוג + ילד אחד עד גיל 70",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.1 — השלמת הכנסה (לפי חוק הבטחת הכנסה) – למבוטחים בגילאי פרישה ומקבלי שאירים | מבוטחים שטרם מלאו להם שבעים שנה, שורה 3: זוג + ילד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_couple_2children_under70": {
     "id": "NII-029",
     "value": 9156,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — זוג + 2 ילדים עד גיל 70",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.1 — השלמת הכנסה (לפי חוק הבטחת הכנסה) – למבוטחים בגילאי פרישה ומקבלי שאירים | מבוטחים שטרם מלאו להם שבעים שנה, שורה 4: זוג + 2",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_single_1child_under70": {
     "id": "NII-030",
     "value": 7305,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — יחיד + ילד אחד עד גיל 70",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.1 — השלמת הכנסה (לפי חוק הבטחת הכנסה) – למבוטחים בגילאי פרישה ומקבלי שאירים | מבוטחים שטרם מלאו להם שבעים שנה, שורה 5: יחיד + ילד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_single_2children_under70": {
     "id": "NII-031",
     "value": 8426,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — יחיד + 2 ילדים עד גיל 70",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.1 — השלמת הכנסה (לפי חוק הבטחת הכנסה) – למבוטחים בגילאי פרישה ומקבלי שאירים | מבוטחים שטרם מלאו להם שבעים שנה, שורה 6: יחיד + 2",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_single_70_80": {
     "id": "NII-032",
     "value": 4418,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — יחיד בגיל 70–80",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.2 — מבוטחים שמלאו להם שבעים שנה וטרם מלאו שמונים שנה, שורה 1: יחיד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_couple_70_80": {
     "id": "NII-033",
     "value": 6981,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — זוג בגיל 70–80",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.2 — מבוטחים שמלאו להם שבעים שנה וטרם מלאו שמונים שנה, שורה 2: זוג",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_single_1child_70_80": {
     "id": "NII-034",
     "value": 7374,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — יחיד + ילד אחד, גיל 70–80",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.2 — מבוטחים שמלאו להם שבעים שנה וטרם מלאו שמונים שנה, שורה 5: יחיד + ילד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_single_2children_70_80": {
     "id": "NII-035",
     "value": 8496,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — יחיד + 2 ילדים, גיל 70–80",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.2 — מבוטחים שמלאו להם שבעים שנה וטרם מלאו שמונים שנה, שורה 6: יחיד + 2",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_couple_1child_70_80": {
     "id": "NII-036",
     "value": 8102,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — זוג + ילד אחד, גיל 70–80",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.2 — מבוטחים שמלאו להם שבעים שנה וטרם מלאו שמונים שנה, שורה 3: זוג + ילד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_couple_2children_70_80": {
     "id": "NII-037",
     "value": 9226,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — זוג + 2 ילדים, גיל 70–80",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.2 — מבוטחים שמלאו להם שבעים שנה וטרם מלאו שמונים שנה, שורה 4: זוג + 2",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_single_over80": {
     "id": "NII-038",
     "value": 4460,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — יחיד מגיל 80 ומעלה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.3 — מבוטחים שמלאו להם שמונים שנה, שורה 1: יחיד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_couple_over80": {
     "id": "NII-039",
     "value": 7048,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — זוג מגיל 80 ומעלה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.3 — מבוטחים שמלאו להם שמונים שנה, שורה 2: זוג",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_single_1child_over80": {
     "id": "NII-040",
     "value": 7442,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — יחיד + ילד אחד, גיל 80+",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.3 — מבוטחים שמלאו להם שמונים שנה, שורה 5: יחיד + ילד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_single_2children_over80": {
     "id": "NII-041",
     "value": 8563,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — יחיד + 2 ילדים, גיל 80+",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.3 — מבוטחים שמלאו להם שמונים שנה, שורה 6: יחיד + 2",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_couple_1child_over80": {
     "id": "NII-042",
     "value": 8171,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — זוג + ילד אחד, גיל 80+",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.3 — מבוטחים שמלאו להם שמונים שנה, שורה 3: זוג + ילד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_couple_2children_over80": {
     "id": "NII-043",
     "value": 9292,
     "type": "currency",
     "label": "תקרת השלמת הכנסה — זוג + 2 ילדים, גיל 80+",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ה.3 — מבוטחים שמלאו להם שמונים שנה, שורה 4: זוג + 2",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_widow_no_children": {
     "id": "NII-044",
     "value": 5232,
     "type": "currency",
     "label": "הסכום הקובע להשלמת הכנסה — אלמן/ה ללא ילדים עד גיל פרישה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ח — הסכום הקובע לעניין השלמת הכנסה, שורה 1: הסכום הקובע לאלמן/ה ללא ילדים עד גיל פרישה",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
 
   "income_test_single_full": {
@@ -327,35 +493,53 @@
     "value": 10113,
     "type": "currency",
     "label": "מבחן הכנסות — יחיד, תקרה לזכאות מלאה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ט1 — לוח ט'1 הכנסה מרבית חודשית לאזרח ותיק, שורה 1: יחיד בגיל פרישה – פרט 1 ללוח ט'1",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_test_single_partial": {
     "id": "NII-046",
     "value": 14402,
     "type": "currency",
     "label": "מבחן הכנסות — יחיד, תקרה לזכאות חלקית",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/Pages/hachnasotMewavoda.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "income_test_married_full": {
     "id": "NII-047",
     "value": 13484,
     "type": "currency",
     "label": "מבחן הכנסות — נשוי, תקרה לזכאות מלאה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ט1 — לוח ט'1 הכנסה מרבית חודשית לאזרח ותיק, שורה 2: יחיד+1 פרישה – פרט 2 ללוח ט'1",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_test_married_partial": {
     "id": "NII-048",
     "value": 20082,
     "type": "currency",
     "label": "מבחן הכנסות — נשוי, תקרה לזכאות חלקית",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/Pages/hachnasotMewavoda.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "income_test_deduction_rate": {
     "id": "NII-049",
     "value": 60,
     "type": "percent",
     "label": "שיעור הפחתה ממבחן הכנסות (מההכנסה העודפת)",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/old_age/Pages/%d7%a7%d7%a6%d7%91%d7%aa%20%d7%96%d7%a7%d7%a0%d7%94%20%d7%99%d7%97%d7%a1%d7%99%d7%aa.aspx",
+    "source_type": "btl",
+    "source_also": "https://www.btl.gov.il/benefits/old_age/hashHachZ/Pages/HCNsOT.aspx",
+    "source_checked": "2026-12-13"
   },
 
   "income_test_single_asset_full": {
@@ -363,70 +547,102 @@
     "value": 30339,
     "type": "currency",
     "label": "מבחן הכנסות מנכסים — יחיד, תקרה לזכאות מלאה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/Pages/hachnasotLoMewavoda.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "income_test_single_asset_partial": {
     "id": "NII-197",
     "value": 34627,
     "type": "currency",
     "label": "מבחן הכנסות מנכסים — יחיד, תקרה לזכאות חלקית",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/Pages/hachnasotLoMewavoda.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "income_test_married_asset_full": {
     "id": "NII-198",
     "value": 40452,
     "type": "currency",
     "label": "מבחן הכנסות מנכסים — נשוי, תקרה לזכאות מלאה (לכל תרחיש)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/Pages/hachnasotLoMewavoda.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "income_test_married_asset_partial_no_pension": {
     "id": "NII-199",
     "value": 47050,
     "type": "currency",
     "label": "מבחן הכנסות מנכסים — נשוי, בן/זוג לא מקבל קצבה, תקרה לזכאות חלקית",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/Pages/hachnasotLoMewavoda.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "income_test_married_asset_partial_with_pension": {
     "id": "NII-200",
     "value": 44740,
     "type": "currency",
     "label": "מבחן הכנסות מנכסים — נשוי/שני זכאים, תקרה לזכאות חלקית",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/Pages/hachnasotLoMewavoda.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "income_test_single_asset_combined": {
     "id": "NII-201",
     "value": 20226,
     "type": "currency",
     "label": "מבחן הכנסות משולב (עבודה+נכסים) — יחיד, תקרת נכסים לקצבה מלאה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/Pages/hachnasotGamVegam.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "income_test_married_asset_combined": {
     "id": "NII-202",
     "value": 26968,
     "type": "currency",
     "label": "מבחן הכנסות משולב (עבודה+נכסים) — נשוי, תקרת נכסים לקצבה מלאה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/Pages/hachnasotGamVegam.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "average_wage": {
     "id": "NII-203",
     "value": 13769,
     "type": "currency",
     "label": "שכר ממוצע במשק — בסיס לחישוב תקרות הכנסה (ינואר 2026)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), נגזר מטבלאות ז, ט, ט1, י (שורות שהן אחוז מהשכר הממוצע) — שכר ממוצע משתמע 13,768–13,770 ₪",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "income_test_spouse_ceiling": {
     "id": "NII-204",
     "value": 7848,
     "type": "currency",
     "label": "מבחן הכנסות אזרח ותיק — תקרת הכנסת בן/ת הזוג (כל המקורות) להכרה כ'בן זוג'",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה י — לוח ט' הכנסה מרבית חודשית, שורה 1: ללא תלויים – פרט 1 ללוח ט",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "min_insurance_premium_abroad": {
     "id": "NII-205",
     "value": 266,
     "type": "currency",
     "label": "דמי ביטוח לאומי מינימליים לחודש — תושב ישראל השוהה בחו\"ל שאינו עובד",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/Insurance/Living_abroad/Pages/tashlumdmeibituah.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
 
   "men_insurance_age_r1": {
@@ -434,125 +650,172 @@
     "value": "60",
     "type": "text",
     "label": "גיל ביטוח זיקנה לגברים — נולד עד 06/1944",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/mevutach/Pages/geverMevuta.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18"
   },
   "men_insurance_age_r2": {
     "id": "NII-207",
     "value": "60 ו-4 חודשים",
     "type": "text",
     "label": "גיל ביטוח זיקנה לגברים — נולד 07/1944–08/1944",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/mevutach/Pages/geverMevuta.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18"
   },
   "men_insurance_age_r3": {
     "id": "NII-208",
     "value": "60 ו-8 חודשים",
     "type": "text",
     "label": "גיל ביטוח זיקנה לגברים — נולד 09/1944–04/1945",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/mevutach/Pages/geverMevuta.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18"
   },
   "men_insurance_age_r4": {
     "id": "NII-209",
     "value": "61",
     "type": "text",
     "label": "גיל ביטוח זיקנה לגברים — נולד 05/1945–12/1945",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/mevutach/Pages/geverMevuta.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18"
   },
   "men_insurance_age_r5": {
     "id": "NII-210",
     "value": "61 ו-4 חודשים",
     "type": "text",
     "label": "גיל ביטוח זיקנה לגברים — נולד 01/1946–08/1946",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/mevutach/Pages/geverMevuta.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18"
   },
   "men_insurance_age_r6": {
     "id": "NII-211",
     "value": "61 ו-8 חודשים",
     "type": "text",
     "label": "גיל ביטוח זיקנה לגברים — נולד 09/1946–04/1947",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/mevutach/Pages/geverMevuta.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18"
   },
   "men_insurance_age_r7": {
     "id": "NII-212",
     "value": "62",
     "type": "text",
     "label": "גיל ביטוח זיקנה לגברים — נולד מ-05/1947 ואילך",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/mevutach/Pages/geverMevuta.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18"
   },
 
-  "women_retirement_age_r1":  { "id": "NII-213", "value": "60",             "type": "text", "label": "גיל פרישה לנשים — נולדה עד 06/1944",          "updated": "2026-01" },
-  "women_retirement_age_r2":  { "id": "NII-214", "value": "60 ו-4 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 07/1944–08/1944",     "updated": "2026-01" },
-  "women_retirement_age_r3":  { "id": "NII-215", "value": "60 ו-8 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 09/1944–04/1945",     "updated": "2026-01" },
-  "women_retirement_age_r4":  { "id": "NII-216", "value": "61",             "type": "text", "label": "גיל פרישה לנשים — נולדה 05/1945–12/1945",     "updated": "2026-01" },
-  "women_retirement_age_r5":  { "id": "NII-217", "value": "61 ו-4 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1946–08/1946",     "updated": "2026-01" },
-  "women_retirement_age_r6":  { "id": "NII-218", "value": "61 ו-8 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 09/1946–04/1947",     "updated": "2026-01" },
-  "women_retirement_age_r7":  { "id": "NII-219", "value": "62",             "type": "text", "label": "גיל פרישה לנשים — נולדה 05/1947–12/1959",     "updated": "2026-01" },
-  "women_retirement_age_r8":  { "id": "NII-220", "value": "62 ו-4 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1960–12/1960",     "updated": "2026-01" },
-  "women_retirement_age_r9":  { "id": "NII-221", "value": "62 ו-8 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1961–12/1961",     "updated": "2026-01" },
-  "women_retirement_age_r10": { "id": "NII-222", "value": "63",             "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1962–12/1962",     "updated": "2026-01" },
-  "women_retirement_age_r11": { "id": "NII-223", "value": "63 ו-3 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1963–12/1963",     "updated": "2026-01" },
-  "women_retirement_age_r12": { "id": "NII-224", "value": "63 ו-6 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1964–12/1964",     "updated": "2026-01" },
-  "women_retirement_age_r13": { "id": "NII-225", "value": "63 ו-9 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1965–12/1965",     "updated": "2026-01" },
-  "women_retirement_age_r14": { "id": "NII-226", "value": "64",             "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1966–12/1966",     "updated": "2026-01" },
-  "women_retirement_age_r15": { "id": "NII-227", "value": "64 ו-3 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1967–12/1967",     "updated": "2026-01" },
-  "women_retirement_age_r16": { "id": "NII-228", "value": "64 ו-6 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1968–12/1968",     "updated": "2026-01" },
-  "women_retirement_age_r17": { "id": "NII-229", "value": "64 ו-9 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1969–12/1969",     "updated": "2026-01" },
-  "women_retirement_age_r18": { "id": "NII-230", "value": "65",             "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1970 ואילך",        "updated": "2026-01" },
+  "women_retirement_age_r1":  { "id": "NII-213", "value": "60",             "type": "text", "label": "גיל פרישה לנשים — נולדה עד 06/1944",          "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r2":  { "id": "NII-214", "value": "60 ו-4 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 07/1944–08/1944",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r3":  { "id": "NII-215", "value": "60 ו-8 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 09/1944–04/1945",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r4":  { "id": "NII-216", "value": "61",             "type": "text", "label": "גיל פרישה לנשים — נולדה 05/1945–12/1945",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r5":  { "id": "NII-217", "value": "61 ו-4 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1946–08/1946",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r6":  { "id": "NII-218", "value": "61 ו-8 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 09/1946–04/1947",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r7":  { "id": "NII-219", "value": "62",             "type": "text", "label": "גיל פרישה לנשים — נולדה 05/1947–12/1959",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r8":  { "id": "NII-220", "value": "62 ו-4 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1960–12/1960",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r9":  { "id": "NII-221", "value": "62 ו-8 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1961–12/1961",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r10": { "id": "NII-222", "value": "63",             "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1962–12/1962",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r11": { "id": "NII-223", "value": "63 ו-3 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1963–12/1963",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r12": { "id": "NII-224", "value": "63 ו-6 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1964–12/1964",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r13": { "id": "NII-225", "value": "63 ו-9 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1965–12/1965",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r14": { "id": "NII-226", "value": "64",             "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1966–12/1966",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r15": { "id": "NII-227", "value": "64 ו-3 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1967–12/1967",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r16": { "id": "NII-228", "value": "64 ו-6 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1968–12/1968",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r17": { "id": "NII-229", "value": "64 ו-9 חודשים",  "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1969–12/1969",     "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
+  "women_retirement_age_r18": { "id": "NII-230", "value": "65",             "type": "text", "label": "גיל פרישה לנשים — נולדה 01/1970 ואילך",        "updated": "2026-01", "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx", "source_type": "btl", "source_checked": "2026-12-13" },
 
   "qualification_period_old_age_months": {
     "id": "NII-231",
     "value": 144,
     "type": "number",
     "label": "תקופת אכשרה לקצבת זיקנה — חודשים (12 שנה)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/achshara/Pages/%d7%aa%d7%a7%d7%95%d7%a4%d7%aa%d7%90%d7%9b%d7%a9%d7%a8%d7%94%d7%9c%d7%92%d7%91%d7%a8.aspx",
+    "source_type": "btl",
+    "source_also": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/achshara/Pages/achsharaIsha.aspx",
+    "source_checked": "2026-12-13"
   },
   "abroad_stay_short_max_months": {
     "id": "NII-232",
     "value": 3,
     "type": "number",
     "label": "שהות זמנית בחו\"ל — מספר חודשים מקסימלי לתשלום קצבה אוטומטי",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/shehutBechul/Pages/default.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "abroad_stay_no_treaty_min_insurance_months": {
     "id": "NII-233",
     "value": 144,
     "type": "number",
     "label": "שהות ממושכת בחו\"ל ללא אמנה — מינימום חודשי ביטוח לקבלת קצבה (12 שנה)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/shehutBechul/Pages/lloHashlamatHachnasa.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "abroad_stay_no_treaty_recent_months": {
     "id": "NII-234",
     "value": 12,
     "type": "number",
     "label": "שהות ממושכת בחו\"ל ללא אמנה — חודשי ביטוח נדרשים סמוך לגיל הזכאות",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/shehutBechul/Pages/lloHashlamatHachnasa.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "posted_worker_abroad_max_months": {
     "id": "NII-235",
-    "value": 24,
+    "value": 60,
     "type": "number",
     "label": "עובד שנשלח לחו\"ל ע\"י מעסיק ישראלי — תקופת שהות מקסימלית תוך תשלום ביטוח בישראל (חודשים)",
-    "updated": "2026-01"
+    "updated": "2026-12",
+    "source": "https://www.btl.gov.il/Insurance/Living_abroad/Pages/MaasikIsraeli.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 24 חודשים (באתר: עד 5 שנים)"
   },
   "income_supplement_abroad_max_days": {
     "id": "NII-236",
     "value": 72,
     "type": "number",
     "label": "השלמת הכנסה — ימי שהייה בחו\"ל מקסימליים בשנה קלנדרית מבלי לאבד זכאות",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/shehutBechul/Pages/emHashlamatHachnasa.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_abroad_max_trips": {
     "id": "NII-237",
     "value": 3,
     "type": "number",
     "label": "השלמת הכנסה — מספר יציאות מקסימלי לחו\"ל בשנה קלנדרית",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/shehutBechul/Pages/emHashlamatHachnasa.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_abroad_retroactive_days": {
     "id": "NII-238",
     "value": 101,
     "type": "number",
     "label": "השלמת הכנסה — ימי שהייה בחו\"ל הגוררים שלילה רטרואקטיבית על כל השנה (מ-101 יום ומעלה)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/shehutBechul/Pages/emHashlamatHachnasa.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_abroad_medical_max_months": {
     "id": "NII-239",
@@ -566,7 +829,10 @@
     "value": 3,
     "type": "number",
     "label": "השלמת הכנסה — שהייה מקסימלית בחו\"ל לצורך אבל על קרוב משפחה מדרגה ראשונה (שבועות)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/shehutBechul/Pages/emHashlamatHachnasa.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_abroad_hajj_max_days": {
     "id": "NII-241",
@@ -580,7 +846,10 @@
     "value": 5,
     "type": "number",
     "label": "הגדרת תושב — מספר שנים שהביטוח הלאומי מכיר בתושבות ישראלית לאחר עזיבת הארץ",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/Insurance/Living_abroad/Pages/minehshavletoshavisrael.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "income_supplement_reporting_deadline_days": {
     "id": "NII-243",
@@ -595,28 +864,44 @@
     "value": 7848,
     "type": "currency",
     "label": "מבחן הכנסות שאירים — ללא תלויים (לוח י')",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה י — לוח ט' הכנסה מרבית חודשית, שורה 1: ללא תלויים – פרט 1 ללוח ט",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "survivors_income_test_with_dependents": {
     "id": "NII-051",
     "value": 10464,
     "type": "currency",
     "label": "מבחן הכנסות שאירים — עם תלויים (לוח י')",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה י — לוח ט' הכנסה מרבית חודשית, שורה 2: עם תלוי – פרט 2 ללוח ט",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "survivors_income_allowed_employed": {
     "id": "NII-052",
     "value": 2093,
     "type": "currency",
     "label": "סכום ההפחתה מהכנסה מעבודה/פנסיה/קופת גמל במבחן הכנסות לקצבת שאירים (נוסף על לוח י')",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה י — לוח ט' הכנסה מרבית חודשית, שורה 4: אלמן שכיר או בפרישה",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "survivors_pension_employed_ceiling": {
     "id": "NII-053",
     "value": 9430,
     "type": "currency",
     "label": "תקרת פנסיית שאירים לאלמן שכיר",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה י — לוח ט' הכנסה מרבית חודשית, שורה 5: פנסיית שאירים לאלמן שכיר",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
 
   "survivors_spouse_half_with_pension": {
@@ -624,7 +909,10 @@
     "value": 919,
     "type": "currency",
     "label": "קצבת שאירים (50%) לאלמן/ה המקבל/ת גם קצבת אזרח ותיק",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Survivors_%20Insurance/shiuraihakizba/Pages/k.almanim.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
 
   "health_deduction_with_supplement": {
@@ -632,7 +920,11 @@
     "value": 123,
     "type": "currency",
     "label": "ניכוי ביטוח בריאות מקצבה — עם השלמת הכנסה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ו — ניכויים לביטוח בריאות ממלכתי, שורה 1: אזרח ותיק/שאירים בתוספת ה\"ה",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
 
   "pension_income_exempt_single": {
@@ -640,35 +932,55 @@
     "value": 1790,
     "type": "currency",
     "label": "הכנסה מפנסיה פטורה במבחן הכנסות — יחיד (13% מהשכר הממוצע)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ז — מדדי זכאות להשלמת הכנסה, שורה 1: פנסיה | יחיד | 13%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "pension_income_exempt_couple": {
     "id": "NII-058",
     "value": 2823,
     "type": "currency",
     "label": "הכנסה מפנסיה פטורה במבחן הכנסות — זוג (20.5% מהשכר הממוצע)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ז — מדדי זכאות להשלמת הכנסה, שורה 2: פנסיה | זוג | 20.5%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "work_income_exempt_single": {
     "id": "NII-059",
     "value": 3236,
     "type": "currency",
     "label": "הכנסה מעבודה פטורה במבחן הכנסות — יחיד (21.5% מהשכר הממוצע)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ז — מדדי זכאות להשלמת הכנסה, שורה 3: מעבודה | יחיד | 21.5%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "work_income_exempt_couple": {
     "id": "NII-060",
     "value": 3786,
     "type": "currency",
     "label": "הכנסה מעבודה פטורה במבחן הכנסות — זוג (25.5% מהשכר הממוצע)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ז — מדדי זכאות להשלמת הכנסה, שורה 4: מעבודה | זוג | 25.5%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "work_income_exempt_self_employed": {
     "id": "NII-061",
     "value": 4655,
     "type": "currency",
     "label": "הכנסה מעבודה פטורה — עצמאי",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ז — מדדי זכאות להשלמת הכנסה, שורה 5: מעבודה הורה עצמאי",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
 
   "imputed_income_exempt_single": {
@@ -676,105 +988,165 @@
     "value": 41528,
     "type": "currency",
     "label": "סכום חסכונות פטורים מהכנסה רעיונית — יחיד",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ז — מדדי זכאות להשלמת הכנסה, שורה 6: הכנסה מסכום כסף שאינם מעבודה | יחיד | סכום בסיסי X 4",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "imputed_income_exempt_couple": {
     "id": "NII-063",
     "value": 62292,
     "type": "currency",
     "label": "סכום חסכונות פטורים מהכנסה רעיונית — זוג",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ז — מדדי זכאות להשלמת הכנסה, שורה 7: הכנסה מסכום כסף שאינם מעבודה | זוג | סכום בסיסי X 6",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "imputed_income_rate": {
     "id": "NII-064",
     "value": 4.17,
     "type": "percent",
     "label": "שיעור ריבית רעיונית שנתי על חסכונות",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ז — מדדי זכאות להשלמת הכנסה, שורה 8: אחוז ניכוי מחסכונות בנק",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "imputed_income_rate_decimal": {
     "id": "NII-064b",
     "value": 0.0417,
     "type": "rate",
     "label": "שיעור ריבית רעיונית שנתי על חסכונות (עשרוני לחישוב)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/hashHachZ/Pages/nechasim.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "imputed_income_bracket_threshold": {
     "id": "NII-065",
     "value": 117173,
     "type": "currency",
     "label": "סף מדרגות הכנסה רעיונית",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94#4._%D7%94%D7%9B%D7%A0%D7%A1%D7%95%D7%AA_%D7%95%D7%A0%D7%9B%D7%A1%D7%99%D7%9D",
+    "source_type": "kolzchut",
+    "source_also": "https://www.btl.gov.il/benefits/old_age/hashHachZ/Pages/nechasim.aspx",
+    "source_checked": "2026-12-18",
+    "note": "אומת 18.12.2026 מול כל זכות (נכון ל-2026, עודכן שם 14.09.2026). הסכום 103,327 בעמוד הנכסים של הביטוח הלאומי הוא גבול אחר (שיטת הערכת נכס), לא סף המדרגות."
   },
   "imputed_income_bracket_rate_1": {
     "id": "NII-066",
     "value": 1.5,
     "type": "percent",
     "label": "שיעור מדרגה 1 — הכנסה רעיונית",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94#4._%D7%94%D7%9B%D7%A0%D7%A1%D7%95%D7%AA_%D7%95%D7%A0%D7%9B%D7%A1%D7%99%D7%9D",
+    "source_type": "kolzchut",
+    "source_also": "https://www.btl.gov.il/Publications/more_publications/Documents/nechasim.pdf",
+    "source_checked": "2026-12-18"
   },
   "imputed_income_bracket_rate_2": {
     "id": "NII-067",
     "value": 3,
     "type": "percent",
     "label": "שיעור מדרגה 2 — הכנסה רעיונית",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94#4._%D7%94%D7%9B%D7%A0%D7%A1%D7%95%D7%AA_%D7%95%D7%A0%D7%9B%D7%A1%D7%99%D7%9D",
+    "source_type": "kolzchut",
+    "source_also": "https://www.btl.gov.il/Publications/more_publications/Documents/nechasim.pdf",
+    "source_checked": "2026-12-18"
   },
   "imputed_income_bracket_rate_3": {
     "id": "NII-068",
     "value": 5,
     "type": "percent",
     "label": "שיעור מדרגה 3 — הכנסה רעיונית",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94#4._%D7%94%D7%9B%D7%A0%D7%A1%D7%95%D7%AA_%D7%95%D7%A0%D7%9B%D7%A1%D7%99%D7%9D",
+    "source_type": "kolzchut",
+    "source_also": "https://www.btl.gov.il/Publications/more_publications/Documents/nechasim.pdf",
+    "source_checked": "2026-12-18"
   },
   "imputed_bracket_single_under55_upper": {
     "id": "NII-069",
     "value": 249168,
     "type": "currency",
     "label": "מדרגה 2 — יחיד מתחת 55, תקרה עליונה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94#4._%D7%94%D7%9B%D7%A0%D7%A1%D7%95%D7%AA_%D7%95%D7%A0%D7%9B%D7%A1%D7%99%D7%9D",
+    "source_type": "kolzchut",
+    "source_also": "https://www.btl.gov.il/Publications/more_publications/Documents/nechasim.pdf",
+    "source_checked": "2026-12-18"
   },
   "imputed_bracket_couple_under55_mid": {
     "id": "NII-070",
     "value": 311460,
     "type": "currency",
     "label": "מדרגה 1/2 — זוג מתחת 55, סף ביניים",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94#4._%D7%94%D7%9B%D7%A0%D7%A1%D7%95%D7%AA_%D7%95%D7%A0%D7%9B%D7%A1%D7%99%D7%9D",
+    "source_type": "kolzchut",
+    "source_also": "https://www.btl.gov.il/Publications/more_publications/Documents/nechasim.pdf",
+    "source_checked": "2026-12-18"
   },
   "imputed_bracket_couple_under55_upper": {
     "id": "NII-071",
     "value": 622920,
     "type": "currency",
     "label": "מדרגה 2 — זוג מתחת 55, תקרה עליונה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94#4._%D7%94%D7%9B%D7%A0%D7%A1%D7%95%D7%AA_%D7%95%D7%A0%D7%9B%D7%A1%D7%99%D7%9D",
+    "source_type": "kolzchut",
+    "source_also": "https://www.btl.gov.il/Publications/more_publications/Documents/nechasim.pdf",
+    "source_checked": "2026-12-18"
   },
   "imputed_bracket_single_over55_mid": {
     "id": "NII-072",
     "value": 166112,
     "type": "currency",
     "label": "מדרגה 1/2 — יחיד 55+, סף ביניים",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94#4._%D7%94%D7%9B%D7%A0%D7%A1%D7%95%D7%AA_%D7%95%D7%A0%D7%9B%D7%A1%D7%99%D7%9D",
+    "source_type": "kolzchut",
+    "source_also": "https://www.btl.gov.il/Publications/more_publications/Documents/nechasim.pdf",
+    "source_checked": "2026-12-18"
   },
   "imputed_bracket_single_over55_upper": {
     "id": "NII-073",
     "value": 332224,
     "type": "currency",
     "label": "מדרגה 2 — יחיד 55+, תקרה עליונה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94#4._%D7%94%D7%9B%D7%A0%D7%A1%D7%95%D7%AA_%D7%95%D7%A0%D7%9B%D7%A1%D7%99%D7%9D",
+    "source_type": "kolzchut",
+    "source_also": "https://www.btl.gov.il/Publications/more_publications/Documents/nechasim.pdf",
+    "source_checked": "2026-12-18"
   },
   "imputed_bracket_couple_over55_mid": {
     "id": "NII-074",
     "value": 373752,
     "type": "currency",
     "label": "מדרגה 1/2 — זוג 55+, סף ביניים",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94#4._%D7%94%D7%9B%D7%A0%D7%A1%D7%95%D7%AA_%D7%95%D7%A0%D7%9B%D7%A1%D7%99%D7%9D",
+    "source_type": "kolzchut",
+    "source_also": "https://www.btl.gov.il/Publications/more_publications/Documents/nechasim.pdf",
+    "source_checked": "2026-12-18"
   },
   "imputed_bracket_couple_over55_upper": {
     "id": "NII-075",
     "value": 747504,
     "type": "currency",
     "label": "מדרגה 2 — זוג 55+, תקרה עליונה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.kolzchut.org.il/he/%D7%96%D7%9B%D7%90%D7%95%D7%AA_%D7%9C%D7%92%D7%9E%D7%9C%D7%AA_%D7%94%D7%91%D7%98%D7%97%D7%AA_%D7%94%D7%9B%D7%A0%D7%A1%D7%94#4._%D7%94%D7%9B%D7%A0%D7%A1%D7%95%D7%AA_%D7%95%D7%A0%D7%9B%D7%A1%D7%99%D7%9D",
+    "source_type": "kolzchut",
+    "source_also": "https://www.btl.gov.il/Publications/more_publications/Documents/nechasim.pdf",
+    "source_checked": "2026-12-18"
   },
 
   "vehicle_threshold_extended": {
@@ -782,35 +1154,55 @@
     "value": 65343,
     "type": "currency",
     "label": "תקרת שווי רכב שוללת זכאות להשלמת הכנסה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ט — מודד רכב בה\"ה, שורה 1: שווי רכב שולל",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "vehicle_exempt_worker": {
     "id": "NII-078",
     "value": 19610,
     "type": "currency",
     "label": "קיזוז משווי רכב — נחשב כעובד (הכנסה מעבודה מעל הסף)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ט — מודד רכב בה\"ה, שורה 2: שווי רכב לא נחשב לעובד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "vehicle_exempt_non_worker": {
     "id": "NII-079",
     "value": 11227,
     "type": "currency",
     "label": "קיזוז משווי רכב — נחשב כלא עובד (הכנסה מעבודה עד הסף או ללא הכנסה)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ט — מודד רכב בה\"ה, שורה 3: שווי רכב לא נחשב ללא עובד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "housing_allowance_worker_before_retirement": {
     "id": "NII-080",
     "value": 3442,
     "type": "currency",
     "label": "מדור לצורך השלמת הכנסה — עובד לפני גיל פרישה (25% מהשכר הממוצע)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ט — מודד רכב בה\"ה, שורה 4: מודד עובד לפני גיל פרישה 25%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "housing_allowance_worker_after_retirement": {
     "id": "NII-081",
     "value": 2341,
     "type": "currency",
     "label": "מדור לצורך השלמת הכנסה — עובד מעל גיל פרישה (17% מהשכר הממוצע)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ט — מודד רכב בה\"ה, שורה 5: מודד עובד מעל גיל פרישה 17%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "vehicle_deduction_rate": {
     "id": "NII-082",
@@ -825,21 +1217,33 @@
     "value": 10120,
     "type": "currency",
     "label": "הכנסה מותרת לעניין מענק מעבר לנשים",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה טז — הכנסה מותרת לעניין מענק מעבר, שורה 1: הכנסה מותרת לעניין מענק מעבר",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "transition_grant_min": {
     "id": "NII-083",
     "value": 3000,
     "type": "currency",
     "label": "מענק מעבר — סכום מינימלי",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יז — מענק מעבר, שורה 1: סכום מענק מינימלי",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "transition_grant_max": {
     "id": "NII-084",
     "value": 4000,
     "type": "currency",
     "label": "מענק מעבר — סכום מקסימלי",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יז — מענק מעבר, שורה 2: סכום מענק מקסימלי",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
 
   "death_grant": {
@@ -847,7 +1251,11 @@
     "value": 10514,
     "type": "currency",
     "label": "מענק פטירה (תשלום חד-פעמי)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יג — מענק פטירה, שורה 1: מכוח חוק הביטוח הלאומי",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
 
   "pocket_money_with_supplement": {
@@ -855,14 +1263,22 @@
     "value": 607,
     "type": "currency",
     "label": "דמי כיס למאושפזים — עם השלמת הכנסה (20% מקצבת יחיד)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יד — דמי כיס למאושפזים, שורה 1: כולל ה\"ה 20% מקצבת יחיד מלאה",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "pocket_money_without_supplement": {
     "id": "NII-087",
     "value": 662,
     "type": "currency",
     "label": "דמי כיס למאושפזים — ללא השלמת הכנסה (36% מקצבה בסיסית)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יד — דמי כיס למאושפזים, שורה 2: ללא ה\"ה בזקנה 36% מקצבה בסיסית ע\"פ התקנות",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
 
   "heating_grant": {
@@ -871,7 +1287,10 @@
     "type": "currency",
     "label": "מענק חימום שנתי לאזרחים ותיקים עם השלמת הכנסה",
     "updated": "2026-01",
-    "source": "חוזר תשלומים 33 — קצבאות אזרח ותיק ושארים 01-2026",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה טו — מענק חימום, שורה 1: מענק חימום",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13",
     "note": "12.12.2026: הסכום אומת מול חוזר ינואר 2026 (ללא שינוי); תאריך העדכון היה 2024-10."
   },
 
@@ -880,7 +1299,11 @@
     "value": 7009,
     "type": "currency",
     "label": "מענק בר/בת מצווה (תשלום חד-פעמי)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יב — מענק בר מצווה, שורה 1: מענק בר מצווה",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
 
   "disability_full": {
@@ -888,232 +1311,349 @@
     "value": 4711,
     "type": "currency",
     "label": "קצבת נכות כללית — דרגה מלאה (100% / 75%)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_74": {
     "id": "NII-159",
     "value": 3211,
     "type": "currency",
     "label": "קצבת נכות כללית — דרגה חלקית 74%",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_65": {
     "id": "NII-160",
     "value": 2894,
     "type": "currency",
     "label": "קצבת נכות כללית — דרגה חלקית 65%",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_60": {
     "id": "NII-161",
     "value": 2718,
     "type": "currency",
     "label": "קצבת נכות כללית — דרגה חלקית 60%",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_spouse": {
     "id": "NII-091",
     "value": 1518,
     "type": "currency",
     "label": "קצבת נכות — תוספת בן/בת זוג (דרגה מלאה)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.1 — תעריף רכיבי נכות | נכות, שורה 2: בן זוג",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_spouse_74": {
     "id": "NII-162",
     "value": 1123,
     "type": "currency",
     "label": "קצבת נכות — תוספת בן/בת זוג (74%)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_spouse_65": {
     "id": "NII-163",
     "value": 987,
     "type": "currency",
     "label": "קצבת נכות — תוספת בן/בת זוג (65%)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_spouse_60": {
     "id": "NII-164",
     "value": 911,
     "type": "currency",
     "label": "קצבת נכות — תוספת בן/בת זוג (60%)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_spouse_income_ceiling": {
     "id": "NII-174",
     "value": 7848,
     "type": "currency",
     "label": "תקרת הכנסה לזכאות לתוספת בן/בת זוג (נכות כללית) ולקצבת שאירים לאלמן ללא ילדים",
-    "source": "https://www.btl.gov.il/benefits/Disability/Pages/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%94%D7%A7%D7%A6%D7%91%D7%94.aspx",
-    "updated": "2026-01"
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה י — לוח ט' הכנסה מרבית חודשית, שורה 1: ללא תלויים – פרט 1 ללוח ט",
+    "updated": "2026-01",
+    "source_also": "https://www.btl.gov.il/benefits/Disability/Pages/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%94%D7%A7%D7%A6%D7%91%D7%94.aspx",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "transition_grant_annual_income_limit": {
     "id": "NII-179",
     "value": 60000,
     "type": "currency",
     "label": "מגבלת הכנסה שנתית שלא מעבודה לזכאות למענק מעבר לנשים",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/old_age/MankMavrATR/Pages/MankMavrTnaim.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "transition_grant_1963": {
     "id": "NII-180",
     "value": 3750,
     "type": "currency",
     "label": "מענק מעבר לנשים שנולדו בשנת 1963",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/MankMavrATR/Pages/ScomMankMavr.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "transition_grant_1964": {
     "id": "NII-181",
     "value": 3500,
     "type": "currency",
     "label": "מענק מעבר לנשים שנולדו בשנת 1964",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/MankMavrATR/Pages/ScomMankMavr.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "transition_grant_1965": {
     "id": "NII-182",
     "value": 3250,
     "type": "currency",
     "label": "מענק מעבר לנשים שנולדו בשנת 1965",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/old_age/MankMavrATR/Pages/ScomMankMavr.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_child": {
     "id": "NII-092",
     "value": 1214,
     "type": "currency",
     "label": "קצבת נכות — תוספת ילד (דרגה מלאה)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.1 — תעריף רכיבי נכות | נכות, שורה 3: ילד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_child_74": {
     "id": "NII-165",
     "value": 898,
     "type": "currency",
     "label": "קצבת נכות — תוספת ילד (74%)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_child_65": {
     "id": "NII-166",
     "value": 789,
     "type": "currency",
     "label": "קצבת נכות — תוספת ילד (65%)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_child_60": {
     "id": "NII-167",
     "value": 728,
     "type": "currency",
     "label": "קצבת נכות — תוספת ילד (60%)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_addition_80": {
     "id": "NII-093",
     "value": 585,
     "type": "currency",
     "label": "תוספת נכות רפואית 80% ומעלה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.2 — רכיבים נוספים לפי דרגת אי כושר או נכות רפואית, שורה 1: נכות רפואית 80%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_addition_79_50": {
     "id": "NII-094",
     "value": 454,
     "type": "currency",
     "label": "תוספת נכות רפואית 50%–79%",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.2 — רכיבים נוספים לפי דרגת אי כושר או נכות רפואית, שורה 2: נכות רפואית 50% - 79%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_addition_49_40": {
     "id": "NII-095",
     "value": 196,
     "type": "currency",
     "label": "תוספת נכות רפואית 40%–49%",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.2 — רכיבים נוספים לפי דרגת אי כושר או נכות רפואית, שורה 3: נכות רפואית 40%-49%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_addition_40_before": {
     "id": "NII-096",
     "value": 454,
     "type": "currency",
     "label": "תוספת נכות 40%–49% לפי סעיפים 33/91/32",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.2 — רכיבים נוספים לפי דרגת אי כושר או נכות רפואית, שורה 4: נכות רפואית 40%-49% לפי סעיפים 33/91/32",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_sum_2": {
     "id": "NII-097",
     "value": 585,
     "type": "currency",
     "label": "סכום 2 — נכה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.2 — רכיבים נוספים לפי דרגת אי כושר או נכות רפואית, שורה 5: סכום 2 נכה",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_sum_3_current": {
     "id": "NII-098",
     "value": 607,
     "type": "currency",
     "label": "סכום 3 — נכה שוטף",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.2 — רכיבים נוספים לפי דרגת אי כושר או נכות רפואית, שורה 6: סכום 3 נכה שוטף",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_sum_3_full": {
     "id": "NII-099",
     "value": 304,
     "type": "currency",
     "label": "סכום 3 — נכה מלאי",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.2 — רכיבים נוספים לפי דרגת אי כושר או נכות רפואית, שורה 7: סכום 3 נכה מלאי",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_sum_4_full": {
     "id": "NII-100",
     "value": 362,
     "type": "currency",
     "label": "סכום 4 — נכה מלאי",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.2 — רכיבים נוספים לפי דרגת אי כושר או נכות רפואית, שורה 8: סכום 4 נכה מלאי",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_sum_4_current_75": {
     "id": "NII-101",
     "value": 482,
     "type": "currency",
     "label": "סכום 4 — נכה שוטף 75%",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.2 — רכיבים נוספים לפי דרגת אי כושר או נכות רפואית, שורה 9: סכום 4 נכה שוטף 75%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_sum_4_current_74": {
     "id": "NII-102",
     "value": 357,
     "type": "currency",
     "label": "סכום 4 — נכה שוטף 74%",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.2 — רכיבים נוספים לפי דרגת אי כושר או נכות רפואית, שורה 10: סכום 4 נכה שוטף 74%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_sum_4_current_65": {
     "id": "NII-103",
     "value": 313,
     "type": "currency",
     "label": "סכום 4 — נכה שוטף 65%",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.2 — רכיבים נוספים לפי דרגת אי כושר או נכות רפואית, שורה 11: סכום 4 נכה שוטף 65%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_sum_4_current_60": {
     "id": "NII-104",
     "value": 289,
     "type": "currency",
     "label": "סכום 4 — נכה שוטף 60%",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.2 — רכיבים נוספים לפי דרגת אי כושר או נכות רפואית, שורה 12: סכום 4 נכה שוטף 60%",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_sum_4_mobility": {
     "id": "NII-105",
     "value": 131,
     "type": "currency",
     "label": "סכום 4 — נכה במוסד",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.2 — רכיבים נוספים לפי דרגת אי כושר או נכות רפואית, שורה 13: סכום 4 נכה שוהה במוסד",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_linked_no_waiting": {
     "id": "NII-106",
     "value": 6919,
     "type": "currency",
     "label": "הכנסה מעבודה שלא ניתנת לניכוי — נכות",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.3 — מדדים לתוספת תלוי | הכנסה קובעת בנכות, שורה 1: מעבודה שלא ניתנת לניכוי",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_extra_work": {
     "id": "NII-107",
     "value": 1566,
     "type": "currency",
     "label": "הכנסה שלא מעבודה — תוספת תלוי בנכות",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה יא.3 — מדדים לתוספת תלוי | הכנסה קובעת בנכות, שורה 2: מודד להכנסה שלא מעבודה",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "disability_work_start_ceiling": {
     "id": "NII-246",
     "value": 8261,
     "type": "currency",
     "label": "תקרת הכנסה מעבודה לתחילת זכאות לקצבת נכות",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/laavod.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_cancellation_ceiling": {
     "id": "NII-247",
@@ -1121,6 +1661,9 @@
     "type": "currency",
     "label": "הכנסה מעבודה שממנה קצבת נכות ליחיד מתאפסת — בעלי 100%/75% אי-כושר (תוספות לבני משפחה ממשיכות להשתלם)",
     "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13",
     "note": "תוקן 11.12.2026: היה 16,500 עם תווית 'תקרת ביטול'. לפי טבלת ביטוח לאומי (100per.aspx, החל ב-01.01.2026) אין סכום ביטול: בשורת 16,500 היחיד עוד מקבל 383 ₪, ומשורת 17,000 קצבת היחיד היא 0 (שורה 21 בטבלה, NII-290)."
   },
   "disability_work_100_income_00": {
@@ -1129,6 +1672,9 @@
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 00 (עד). זו גם תקרת ההכנסה מעבודה שעד אליה קצבת נכות 100% לא מופחתת",
     "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13",
     "note": "12.12.2026: מחליף את NII-245 (disability_work_no_reduction_ceiling, 6,689 - ערך 2025), שנמחק כי היה כפילות של אותו נתון."
   },
   "disability_work_100_reduction_00": {
@@ -1136,483 +1682,690 @@
     "value": 0,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 00",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_01": {
     "id": "NII-250",
     "value": 7000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 01",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_01": {
     "id": "NII-251",
     "value": 25,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 01",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_02": {
     "id": "NII-252",
     "value": 7500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 02",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_02": {
     "id": "NII-253",
     "value": 175,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 02",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_03": {
     "id": "NII-254",
     "value": 8000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 03",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_03": {
     "id": "NII-255",
     "value": 325,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 03",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_04": {
     "id": "NII-256",
     "value": 8500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 04",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_04": {
     "id": "NII-257",
     "value": 475,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 04",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_05": {
     "id": "NII-258",
     "value": 9000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 05",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_05": {
     "id": "NII-259",
     "value": 625,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 05",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_06": {
     "id": "NII-260",
     "value": 9500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 06",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_06": {
     "id": "NII-261",
     "value": 789,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 06",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_07": {
     "id": "NII-262",
     "value": 10000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 07",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_07": {
     "id": "NII-263",
     "value": 989,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 07",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_08": {
     "id": "NII-264",
     "value": 10500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 08",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_08": {
     "id": "NII-265",
     "value": 1189,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 08",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_09": {
     "id": "NII-266",
     "value": 11000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 09",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_09": {
     "id": "NII-267",
     "value": 1389,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 09",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_10": {
     "id": "NII-268",
     "value": 11500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 10",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_10": {
     "id": "NII-269",
     "value": 1589,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 10",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_11": {
     "id": "NII-270",
     "value": 12000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 11",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_11": {
     "id": "NII-271",
     "value": 1789,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 11",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_12": {
     "id": "NII-272",
     "value": 12500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 12",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_12": {
     "id": "NII-273",
     "value": 1989,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 12",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_13": {
     "id": "NII-274",
     "value": 13000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 13",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_13": {
     "id": "NII-275",
     "value": 2228,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 13",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_14": {
     "id": "NII-276",
     "value": 13500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 14",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_14": {
     "id": "NII-277",
     "value": 2528,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 14",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_15": {
     "id": "NII-278",
     "value": 14000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 15",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_15": {
     "id": "NII-279",
     "value": 2828,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 15",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_16": {
     "id": "NII-280",
     "value": 14500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 16",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_16": {
     "id": "NII-281",
     "value": 3128,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 16",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_17": {
     "id": "NII-282",
     "value": 15000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 17",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_17": {
     "id": "NII-283",
     "value": 3428,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 17",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_18": {
     "id": "NII-284",
     "value": 15500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 18",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_18": {
     "id": "NII-285",
     "value": 3728,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 18",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_19": {
     "id": "NII-286",
     "value": 16000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 19",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_19": {
     "id": "NII-287",
     "value": 4028,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 19",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_20": {
     "id": "NII-288",
     "value": 16500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 20",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_20": {
     "id": "NII-289",
     "value": 4328,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 20",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_21": {
     "id": "NII-290",
     "value": 17000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 21",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_21": {
     "id": "NII-291",
     "value": 4628,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 21",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_22": {
     "id": "NII-292",
     "value": 17500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 22",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_22": {
     "id": "NII-293",
     "value": 4928,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 22",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_23": {
     "id": "NII-294",
     "value": 18000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 23",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_23": {
     "id": "NII-295",
     "value": 5228,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 23",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_24": {
     "id": "NII-296",
     "value": 18500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 24",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_24": {
     "id": "NII-297",
     "value": 5528,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 24",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_25": {
     "id": "NII-298",
     "value": 19000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 25",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_25": {
     "id": "NII-299",
     "value": 5828,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 25",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_26": {
     "id": "NII-300",
     "value": 19500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 26",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_26": {
     "id": "NII-301",
     "value": 6128,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 26",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_27": {
     "id": "NII-302",
     "value": 20000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 27",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_27": {
     "id": "NII-303",
     "value": 6428,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 27",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_28": {
     "id": "NII-304",
     "value": 20500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 28",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_28": {
     "id": "NII-305",
     "value": 6728,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 28",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_29": {
     "id": "NII-306",
     "value": 21000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 29",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_29": {
     "id": "NII-307",
     "value": 7028,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 29",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_30": {
     "id": "NII-308",
     "value": 21500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 30",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_30": {
     "id": "NII-309",
     "value": 7328,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 30",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_31": {
     "id": "NII-310",
     "value": 22000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 31",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_31": {
     "id": "NII-311",
     "value": 7628,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 31",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_32": {
     "id": "NII-312",
     "value": 22500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 32",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_32": {
     "id": "NII-313",
     "value": 7928,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 32",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_33": {
     "id": "NII-314",
     "value": 23000,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 33",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_33": {
     "id": "NII-315",
     "value": 8228,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 33",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_income_34": {
     "id": "NII-316",
     "value": 23500,
     "type": "currency",
     "label": "טבלת 100% נכות — שורת הכנסה 34",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disability_work_100_reduction_34": {
     "id": "NII-317",
     "value": 8528,
     "type": "currency",
     "label": "טבלת 100% נכות — הפחתה בשורה 34",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disability/Pages/100per.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
 
   "special_services_50": {
@@ -1620,218 +2373,297 @@
     "value": 1943,
     "type": "currency",
     "label": "קצבת שירותים מיוחדים (שר\"מ) — 50%",
-    "updated": "2026-01"
-  },
-  "special_services_65": {
-    "id": "NII-109",
-    "value": 3101,
-    "type": "currency",
-    "label": "קצבת שירותים מיוחדים (שר\"מ) — 65%",
-    "updated": "2026-01"
-  },
-  "special_services_75": {
-    "id": "NII-110",
-    "value": 3578,
-    "type": "currency",
-    "label": "קצבת שירותים מיוחדים (שר\"מ) — 75%",
-    "updated": "2026-01"
-  },
-  "special_services_100": {
-    "id": "NII-111",
-    "value": 4771,
-    "type": "currency",
-    "label": "קצבת שירותים מיוחדים (שר\"מ) — 100%",
-    "updated": "2026-01"
-  },
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/%d7%a9%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
+  },
   "special_services_112": {
     "id": "NII-112",
     "value": 4501,
     "type": "currency",
     "label": "קצבת שירותים מיוחדים (שר\"מ) — 112%",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/%d7%a9%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "special_services_188": {
     "id": "NII-113",
     "value": 7181,
     "type": "currency",
     "label": "קצבת שירותים מיוחדים (שר\"מ) — 188%",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/%d7%a9%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "special_services_235": {
     "id": "NII-114",
     "value": 9126,
     "type": "currency",
     "label": "קצבת שירותים מיוחדים (שר\"מ) — 235% (חדש 2026)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/%d7%a9%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "special_services_ventilated": {
     "id": "NII-115",
     "value": 10774,
     "type": "currency",
     "label": "קצבת שירותים מיוחדים — תוספת מונשם (חדש 2026)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/%d7%a9%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "special_services_188_2caregivers": {
     "id": "NII-116",
     "value": 7182,
     "type": "currency",
     "label": "קצבת שירותים מיוחדים — 188% + 2 מטפלים (חדש 2026)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Attendance_Allowance/Pages/%d7%a9%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "disabled_child_100": {
     "id": "NII-168",
     "value": 3820,
     "type": "currency",
     "label": "גמלת ילד נכה — 100% נכות",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disabled_Child/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%92%d7%9e%d7%9c%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
 
   "nursing_level_1_cash": {
     "id": "NII-117",
-    "value": 1705,
+    "value": 1708,
     "type": "currency",
     "label": "גמלת סיעוד — רמה 1 (שווי כספי)",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/benefit_level/Pages/Level1.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 1,705 ₪"
   },
   "nursing_level_2_cash": {
     "id": "NII-118",
-    "value": 2480,
+    "value": 2484,
     "type": "currency",
     "label": "גמלת סיעוד — רמה 2 (שווי כספי)",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/money.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 2,480 ₪"
   },
   "nursing_level_3_cash": {
     "id": "NII-119",
-    "value": 4216,
+    "value": 4223,
     "type": "currency",
     "label": "גמלת סיעוד — רמה 3 (שווי כספי)",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/money.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 4,216 ₪"
   },
   "nursing_level_4_cash": {
     "id": "NII-120",
-    "value": 5208,
+    "value": 5217,
     "type": "currency",
     "label": "גמלת סיעוד — רמה 4 (שווי כספי)",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/money.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 5,208 ₪"
   },
   "nursing_level_5_cash": {
     "id": "NII-121",
-    "value": 6448,
+    "value": 6458,
     "type": "currency",
     "label": "גמלת סיעוד — רמה 5 (שווי כספי)",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/money.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 6,448 ₪"
   },
   "nursing_level_6_cash": {
     "id": "NII-122",
-    "value": 7440,
+    "value": 7452,
     "type": "currency",
     "label": "גמלת סיעוד — רמה 6 (שווי כספי)",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/money.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 7,440 ₪"
   },
   "nursing_level_3_cash_foreign_worker": {
     "id": "NII-320",
-    "value": 3472,
+    "value": 3478,
     "type": "currency",
     "label": "גמלה מלאה בכסף — רמה 3, מטפל זר",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/money.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 3,472 ₪"
   },
   "nursing_level_4_cash_foreign_worker": {
     "id": "NII-321",
-    "value": 4464,
+    "value": 4471,
     "type": "currency",
     "label": "גמלה מלאה בכסף — רמה 4, מטפל זר",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/money.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 4,464 ₪"
   },
   "nursing_level_5_cash_foreign_worker": {
     "id": "NII-322",
-    "value": 5456,
+    "value": 5465,
     "type": "currency",
     "label": "גמלה מלאה בכסף — רמה 5, מטפל זר",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/money.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 5,456 ₪"
   },
   "nursing_level_6_cash_foreign_worker": {
     "id": "NII-323",
-    "value": 6448,
+    "value": 6458,
     "type": "currency",
     "label": "גמלה מלאה בכסף — רמה 6, מטפל זר",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/money.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 6,448 ₪"
   },
   "nursing_level_1_hour_value": {
     "id": "NII-178",
-    "value": 310,
+    "value": 311,
     "type": "currency",
     "label": "שווי שעת טיפול — רמה 1",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/money.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 310 ₪"
   },
   "nursing_levels_2_6_hour_value": {
     "id": "NII-134",
     "value": 248,
     "type": "currency",
     "label": "שווי שעת טיפול — רמות 2–6",
-    "updated": "01.04.2026"
+    "updated": "01.04.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/benefit_level/Pages/Level2.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "nursing_level_2_conversion": {
     "id": "NII-123",
-    "value": 992,
+    "value": 994,
     "type": "currency",
     "label": "גמלת סיעוד — רמה 2, המרה כספית מרבית",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/benefit_level/Pages/Level2.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 992 ₪"
   },
   "nursing_level_3_conversion": {
     "id": "NII-124",
-    "value": 992,
+    "value": 994,
     "type": "currency",
     "label": "גמלת סיעוד — רמה 3, המרה כספית מרבית",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/benefit_level/Pages/Level2.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 992 ₪"
   },
   "nursing_level_4_conversion": {
     "id": "NII-125",
-    "value": 992,
+    "value": 994,
     "type": "currency",
     "label": "גמלת סיעוד — רמה 4, המרה כספית מרבית (חדש 2026)",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/benefit_level/Pages/Level2.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 992 ₪"
   },
   "nursing_level_5_conversion": {
     "id": "NII-126",
-    "value": 992,
+    "value": 994,
     "type": "currency",
     "label": "גמלת סיעוד — רמה 5, המרה כספית מרבית (חדש 2026)",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/benefit_level/Pages/Level2.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 992 ₪"
   },
   "nursing_level_6_conversion": {
     "id": "NII-127",
-    "value": 992,
+    "value": 994,
     "type": "currency",
     "label": "גמלת סיעוד — רמה 6, המרה כספית מרבית (חדש 2026)",
-    "updated": "01.04.2026"
+    "updated": "01.08.2026",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/benefit_level/Pages/Level2.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 992 ₪"
   },
   "nursing_income_test_full_single": {
     "id": "NII-128",
     "value": 13769,
     "type": "currency",
     "label": "מבחן הכנסות לסיעוד — תקרה לגמלה מלאה, יחיד",
-    "updated": "2026-04"
+    "updated": "2026-04",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/income.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "nursing_income_test_full_couple": {
     "id": "NII-129",
     "value": 20654,
     "type": "currency",
     "label": "מבחן הכנסות לסיעוד — תקרה לגמלה מלאה, זוג",
-    "updated": "2026-04"
+    "updated": "2026-04",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/income.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "nursing_income_test_half_single": {
     "id": "NII-169",
     "value": 20654,
     "type": "currency",
     "label": "מבחן הכנסות לסיעוד — תקרה לגמלה בהיקף חצי, יחיד",
-    "updated": "2026-04"
+    "updated": "2026-04",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/income.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "nursing_income_test_half_couple": {
     "id": "NII-170",
     "value": 30980,
     "type": "currency",
     "label": "מבחן הכנסות לסיעוד — תקרה לגמלה בהיקף חצי, זוג",
-    "updated": "2026-04"
+    "updated": "2026-04",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/income.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
 
   "holocaust_annual_grant": {
@@ -1841,6 +2673,8 @@
     "label": "מענק שנתי לניצולי שואה ללא רנטה חודשית",
     "updated": "2026-01",
     "source": "הרשות לזכויות ניצולי השואה",
+    "source_type": "holocaust_authority",
+    "source_checked": "2026-12-12",
     "note": "תוקן 12.12.2026: היה 7,502 (סכום 2025). הסכום ל-2026 הוא 7,688 לפי אתר הרשות לזכויות ניצולי השואה."
   },
   "holocaust_nursing_hours_count": {
@@ -1848,7 +2682,10 @@
     "value": 9,
     "type": "number",
     "label": "מספר שעות סיעוד שבועיות לניצולי שואה",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/nitzoleShoaa.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "holocaust_nursing_hours_9_value": {
     "id": "NII-131",
@@ -1857,6 +2694,8 @@
     "label": "שווי כספי תוספת 9 שעות סיעוד שבועיות לניצולי שואה (6+ נקודות תלות)",
     "updated": "2026-08",
     "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/nitzoleShoaa.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "formula": "holocaust_nursing_hours_count × holocaust_nursing_hour_rate (9 × 248)",
     "note": "תוקן 12.12.2026: היה 2,169 (9 × 241)."
   },
@@ -1881,6 +2720,8 @@
     "label": "הכנסה מרבית לזכאות לסול\"ם (שירות סיעוד לאחר אשפוז)",
     "updated": "2026-07",
     "source": "ילקוט הפרסומים 14868, עמ' 9196, מיום 19.8.2026 (לא דף הקרן לרווחת נפגעי השואה)",
+    "source_type": "other",
+    "source_checked": "2026-12-12",
     "update_frequency": "semiannual",
     "update_dates": [
       "01-01",
@@ -1897,6 +2738,8 @@
     "label": "תוספת סיעוד חודשית לניצולי שואה עם 5–5.5 נקודות תלות (גמלת סיעוד מלאה ברמה 3)",
     "source": "נוהל 3.22 של הרשות לזכויות ניצולי השואה (תוספת שעות סיעוד), https://www.gov.il/BlobFolder/policy/regulations-chapter-3/he/Chapter_3-22.pdf",
     "updated": "2026-01",
+    "source_type": "holocaust_authority",
+    "source_checked": "2026-12-12",
     "update_frequency": "annual",
     "update_rule": "סכום קבוע שנקבע לפי הסכם עם ממשלת גרמניה ומותנה בתקציב מגרמניה לשנת הכספים - גם עצם הסיוע וגם היקפו עשויים להשתנות. לא נגזר משווי שעת טיפול ולא מגיע בחוזר ביטוח לאומי. לבדוק כל שנה בנוהל 3.22 המעודכן.",
     "note": "תוקן 12.12.2026: היה 1,500. לפי נוהל 3.22: 'זכאות לתשלום בסך 2,024 ₪ לחודש... ברמה 3 עם 5 או 5.5 נקודות תלות בלבד', ובהערת שוליים: 'סכום זה עודכן לשנת 2026, וקודם לכן עמד על 1,800 ₪'."
@@ -1908,6 +2751,8 @@
     "label": "תוספת סיעוד מופחתת לניצולי שואה עם 6+ נקודות תלות, המקבלים גמלה מופחתת והכנסתם אינה עולה על ₪2,000 בחודש",
     "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/nitzoleShoaa.aspx",
     "updated": "2026-08",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "formula": "4.5 × holocaust_nursing_hour_rate (4.5 × 248)",
     "note": "תוקן 12.12.2026: היה 963, ותווית שגויה ('שהכנסתם עולה על תקרה'). לפי ביטוח לאומי: 'בסכום השווה ל-4.5 שעות טיפול שבועיות', להכנסה שאינה עולה על 2,000 ש\"ח."
   },
@@ -1918,6 +2763,8 @@
     "label": "תוספת סיעוד חודשית לניצולי שואה עם 1.5–2 נקודות תלות (תלוי הכנסה)",
     "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/nitzoleShoaa.aspx",
     "updated": "2026-08",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "formula": "2 × holocaust_nursing_hour_rate (2 × 248)",
     "note": "תוקן 12.12.2026: היה 428. לפי ביטוח לאומי: 'בסכום השווה ל-2 שעות טיפול שבועיות'."
   },
@@ -1928,6 +2775,8 @@
     "label": "שווי שעת סיעוד שבועית אחת לניצולי שואה (בחודש)",
     "source": "https://www.btl.gov.il/benefits/Long_Term_Care/Pages/nitzoleShoaa.aspx",
     "updated": "2026-08",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "תוקן 12.12.2026: היה 241. לפי ביטוח לאומי: 'כל שעת טיפול שווה ל-248 ש\"ח (החל ב-01.08.2026) בחודש'. NII-131, NII-172, NII-173 נגזרים ממנו.",
     "rule_source": "לפי נוהל 3.22 (סעיף 4(ד)(4)): \"תעריף הגמלה בכסף נקבע על ידי המוסד לביטוח לאומי על בסיס 9 שעות שבועיות ומתעדכן מעת לעת\" - לכן הערך נלקח מאתר ביטוח לאומי ולא מהרשות."
   },
@@ -1937,7 +2786,10 @@
     "value": 10774,
     "type": "currency",
     "label": "גמלת ילד נכה — תוספת מונשם",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/Disabled_Child/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%92%d7%9e%d7%9c%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
 
   "retirement_age_male": {
@@ -1945,21 +2797,30 @@
     "value": 67,
     "type": "age",
     "label": "גיל פרישה לגברים",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/old_age/Conditions_of_eligibility/gilMezake/Pages/gilPrisha.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "retirement_age_unconditional": {
     "id": "NII-137",
     "value": 70,
     "type": "age",
     "label": "גיל הזכאות המוחלט לקצבה ללא מבחן הכנסות",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/old_age/Pages/default.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "child_disability_cutoff_age": {
     "id": "NII-244",
     "value": 18,
     "type": "age",
     "label": "גיל סיום קצבת ילד נכה / תחילת זכאות לדמי שיקום",
-    "updated": "fixed"
+    "updated": "fixed",
+    "source": "https://www.btl.gov.il/benefits/Disabled_Child/Pages/%d7%a9%d7%99%d7%a2%d7%95%d7%a8%d7%99%20%d7%94%d7%92%d7%9e%d7%9c%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
 
   "nursing_home_health_ministry_max": {
@@ -2049,31 +2910,46 @@
 
   "child_benefit_first": {
     "id": "NII-150",
-    "value": 169,
+    "value": 173,
     "type": "currency",
     "label": "קצבת ילדים — ילד ראשון",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/children/pages/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%94%D7%A7%D7%A6%D7%91%D7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 169 ₪"
   },
   "child_benefit_2_4": {
     "id": "NII-151",
-    "value": 214,
+    "value": 219,
     "type": "currency",
     "label": "קצבת ילדים — ילד 2 עד 4",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/children/pages/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%94%D7%A7%D7%A6%D7%91%D7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 214 ₪"
   },
   "child_benefit_fifth_plus": {
     "id": "NII-152",
-    "value": 169,
+    "value": 173,
     "type": "currency",
     "label": "קצבת ילדים — ילד חמישי ומעלה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/children/pages/%D7%A9%D7%99%D7%A2%D7%95%D7%A8%D7%99%20%D7%94%D7%A7%D7%A6%D7%91%D7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי אתר הביטוח הלאומי: היה 169 ₪"
   },
   "child_savings": {
     "id": "NII-153",
     "value": 58,
     "type": "currency",
     "label": "חיסכון לכל ילד (הפקדה חודשית)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "https://www.btl.gov.il/benefits/children/HisahoLayeled/Pages/sum.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-13"
   },
   "birth_grant_triplets": {
     "id": "NII-154",
@@ -2082,6 +2958,8 @@
     "label": "מענק לידה — שלישייה",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/maternity/Orim%20Meyuhadim/Pages/Mahank-Lehore-Myohad.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "תוקן 12.12.2026: היה 15,402. סכום המענק (החל מ-01.01.2026)."
   },
   "maternity_benefit_daily_max": {
@@ -2091,6 +2969,8 @@
     "label": "דמי לידה מירביים ליום",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/BENEFITS/MATERNITY/CHILDBIRTH_ALLOWANCE/Pages/ShiureyLeda.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "תוקן 12.12.2026: היה 1,711 (ינואר 2025). סכום הקצבה החל מ-01.01.2026."
   },
 
@@ -2099,31 +2979,47 @@
     "value": 581,
     "type": "currency",
     "label": "תוספת ילד לקצבת זקנה (עד 2 ילדים תלויים, לכל ילד)",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), נגזר מהטבלאות: [א#3] - [א#1]",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "health_insurance_deduction_single": {
     "id": "NII-157",
     "value": 237,
     "type": "currency",
     "label": "ניכוי דמי ביטוח בריאות מקצבת זקנה — יחיד/ה",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ו — ניכויים לביטוח בריאות ממלכתי, שורה 3: אזרח ותיק – יחיד ללא ה\"ה",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
   "health_insurance_deduction_couple": {
     "id": "NII-158",
     "value": 340,
     "type": "currency",
     "label": "ניכוי דמי ביטוח בריאות מקצבת זקנה — זוג",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source": "חוזר תשלומים 33 (ינואר 2026), טבלה ו — ניכויים לביטוח בריאות ממלכתי, שורה 5: אזרח ותיק – זוג ללא ה\"ה",
+    "source_type": "btl",
+    "source_file": "BTL/support_files/senior_rights/circulars/קצבאות אזרח ותיק ושארים 01-2026.pdf",
+    "source_checked": "2026-12-13"
   },
 
   "holocaust_persecution_enhanced_100": {
     "id": "NII-183",
-    "value": 13004.32,
+    "value": 13283.18,
     "type": "currency",
     "label": "תגמול מוגדל לפי הכנסה לנכי רדיפות הנאצים — נכות 100% (מקסימום)",
-    "source": "https://www.gov.il/he/pages/rights_subject3?chapterIndex=2",
-    "updated": "2026-12",
-    "note": "תוקן 12.12.2026: היה 13,141 (יולי 2025). לפי הרשות: תקרת התגמול נעה מסך 7,139.97 ₪ ל-25% נכות ועד 13,004.32 ₪ ל-100% נכות."
+    "source": "https://www.gov.il/he/pages/rights_subject1?chapterIndex=2",
+    "updated": "2026-11",
+    "source_type": "holocaust_authority",
+    "source_checked": "2026-12-18",
+    "source_updated": "2026-11-29",
+    "source_quote": "הרשות לזכויות ניצולי השואה, \"תגמולים חודשיים לניצולי שואה\" (תאריך עדכון בעמוד: 29.11.2026): \"תקרת התגמול נעה מסך 7,139.97 ₪ ל-25% נכות ועד 13,283.18 ₪ ל-100% נכות.\"",
+    "note": "תוקן 18.12.2026 לפי עמוד הרשות לחוק נכי רדיפות הנאצים, תשי\"ז-1957 (עודכן שם 29.11.2026): היה 13,004.32 — זה סכום חוק נכי המלחמה בנאצים, תשי\"ד-1954 (rights_subject3). לפני 12.12.2026 היה 13,141."
   },
 
   "cpi_rate_2026": {
@@ -2136,36 +3032,58 @@
 
   "holocaust_persecution_rate_per_pct": {
     "id": "NII-185",
-    "value": 71.83,
+    "value": 72.61,
     "type": "currency",
     "label": "תגמול חודשי לנכי רדיפות הנאצים — שווי כל אחוז נכות",
     "source": "https://www.gov.il/he/pages/rights_subject1?chapterIndex=2",
-    "updated": "2026-01"
+    "updated": "2026-11",
+    "source_type": "holocaust_authority",
+    "source_also": "https://www.kolzchut.org.il/he/%D7%AA%D7%92%D7%9E%D7%95%D7%9C_%D7%9C%D7%A0%D7%99%D7%A6%D7%95%D7%9C%D7%99_%D7%A9%D7%95%D7%90%D7%94_%D7%9E%D7%94%D7%A8%D7%A9%D7%95%D7%AA_%D7%9C%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA_%D7%A0%D7%99%D7%A6%D7%95%D7%9C%D7%99_%D7%A9%D7%95%D7%90%D7%94",
+    "source_checked": "2026-12-18",
+    "source_quote": "הרשות לזכויות ניצולי השואה, \"תגמולים חודשיים לניצולי שואה\" (תאריך עדכון בעמוד: 29.11.2026): \"כל אחוז נכות שווה 72.61 ₪. כך שהתגמול נע בין סך של 2,892 ₪ ל-25% נכות ועד 7,261.27 ₪ ל-100% נכות.\"",
+    "source_updated": "2026-11-29",
+    "note": "אומת 18.12.2026 מול עמוד הרשות (עודכן שם 29.11.2026, צמוד לשכר במגזר הציבורי). היה 71.83."
   },
   "holocaust_persecution_min_25pct": {
     "id": "NII-186",
-    "value": 2861,
+    "value": 2892,
     "type": "currency",
     "label": "תגמול חודשי לנכי רדיפות הנאצים — מינימום (25% נכות)",
     "source": "https://www.gov.il/he/pages/rights_subject1?chapterIndex=2",
-    "updated": "2026-01"
+    "updated": "2026-11",
+    "source_type": "holocaust_authority",
+    "source_also": "https://www.kolzchut.org.il/he/%D7%AA%D7%92%D7%9E%D7%95%D7%9C_%D7%9C%D7%A0%D7%99%D7%A6%D7%95%D7%9C%D7%99_%D7%A9%D7%95%D7%90%D7%94_%D7%9E%D7%94%D7%A8%D7%A9%D7%95%D7%AA_%D7%9C%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA_%D7%A0%D7%99%D7%A6%D7%95%D7%9C%D7%99_%D7%A9%D7%95%D7%90%D7%94",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי עמוד הרשות (עודכן שם 29.11.2026): היה 2,861.",
+    "source_quote": "הרשות לזכויות ניצולי השואה, \"תגמולים חודשיים לניצולי שואה\" (תאריך עדכון בעמוד: 29.11.2026): \"כל אחוז נכות שווה 72.61 ₪. כך שהתגמול נע בין סך של 2,892 ₪ ל-25% נכות ועד 7,261.27 ₪ ל-100% נכות.\"",
+    "source_updated": "2026-11-29"
   },
   "holocaust_persecution_max_100pct": {
     "id": "NII-187",
-    "value": 7184,
+    "value": 7261.27,
     "type": "currency",
     "label": "תגמול חודשי לנכי רדיפות הנאצים — מקסימום (100% נכות)",
     "source": "https://www.gov.il/he/pages/rights_subject1?chapterIndex=2",
-    "updated": "2026-01"
+    "updated": "2026-11",
+    "source_type": "holocaust_authority",
+    "source_also": "https://www.kolzchut.org.il/he/%D7%AA%D7%92%D7%9E%D7%95%D7%9C_%D7%9C%D7%A0%D7%99%D7%A6%D7%95%D7%9C%D7%99_%D7%A9%D7%95%D7%90%D7%94_%D7%9E%D7%94%D7%A8%D7%A9%D7%95%D7%AA_%D7%9C%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA_%D7%A0%D7%99%D7%A6%D7%95%D7%9C%D7%99_%D7%A9%D7%95%D7%90%D7%94",
+    "source_checked": "2026-12-18",
+    "note": "תוקן 18.12.2026 לפי עמוד הרשות (עודכן שם 29.11.2026): היה 7,184.",
+    "source_quote": "הרשות לזכויות ניצולי השואה, \"תגמולים חודשיים לניצולי שואה\" (תאריך עדכון בעמוד: 29.11.2026): \"כל אחוז נכות שווה 72.61 ₪. כך שהתגמול נע בין סך של 2,892 ₪ ל-25% נכות ועד 7,261.27 ₪ ל-100% נכות.\"",
+    "source_updated": "2026-11-29"
   },
   "holocaust_persecution_enhanced_min_25pct": {
     "id": "NII-188",
     "value": 7139.97,
     "type": "currency",
     "label": "תגמול מוגדל למעוטי הכנסה — מינימום (25% נכות)",
-    "source": "https://www.gov.il/he/pages/rights_subject3?chapterIndex=2",
-    "updated": "2026-12",
-    "note": "תוקן 12.12.2026: היה 7,064. לפי הרשות: תקרת התגמול נעה מסך 7,139.97 ₪ ל-25% נכות ועד 13,004.32 ₪ ל-100% נכות."
+    "source": "https://www.gov.il/he/pages/rights_subject1?chapterIndex=2",
+    "updated": "2026-11",
+    "source_type": "holocaust_authority",
+    "source_checked": "2026-12-18",
+    "source_updated": "2026-11-29",
+    "source_quote": "הרשות לזכויות ניצולי השואה, \"תגמולים חודשיים לניצולי שואה\" (תאריך עדכון בעמוד: 29.11.2026): \"תקרת התגמול נעה מסך 7,139.97 ₪ ל-25% נכות ועד 13,283.18 ₪ ל-100% נכות.\"",
+    "note": "תוקן 12.12.2026: היה 7,064. 18.12.2026: המקור הועבר לעמוד חוק 1957 (rights_subject1); הסכום זהה גם בחוק 1954."
   },
 
   "holocaust_recreation_grant": {
@@ -2174,7 +3092,11 @@
     "type": "currency",
     "label": "מענק הבראה כספי לנכי רדיפות הנאצים",
     "source": "https://www.gov.il/he/pages/rights_subject1?chapterIndex=2",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source_type": "holocaust_authority",
+    "source_also": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%94%D7%91%D7%A8%D7%90%D7%94_%D7%9C%D7%A0%D7%99%D7%A6%D7%95%D7%9C%D7%99_%D7%A9%D7%95%D7%90%D7%94",
+    "source_checked": "2026-12-18",
+    "note": "אושר ע\"י יאיר 18.12.2026."
   },
   "holocaust_recreation_travel": {
     "id": "NII-190",
@@ -2182,7 +3104,10 @@
     "type": "currency",
     "label": "דמי נסיעות להבראה כספית — נכי רדיפות הנאצים",
     "source": "https://www.gov.il/he/pages/rights_subject1?chapterIndex=2",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source_type": "holocaust_authority",
+    "source_also": "https://www.kolzchut.org.il/he/%D7%93%D7%9E%D7%99_%D7%94%D7%91%D7%A8%D7%90%D7%94_%D7%9C%D7%A0%D7%99%D7%A6%D7%95%D7%9C%D7%99_%D7%A9%D7%95%D7%90%D7%94",
+    "source_checked": "2026-12-13"
   },
   "holocaust_recreation_travel_treatment": {
     "id": "NII-191",
@@ -2190,7 +3115,8 @@
     "type": "currency",
     "label": "דמי נסיעות להבראה עם טיפולים — נכי רדיפות הנאצים",
     "source": "https://www.gov.il/he/pages/rights_subject1?chapterIndex=2",
-    "updated": "2026-01"
+    "updated": "2026-01",
+    "source_type": "holocaust_authority"
   },
 
   "holocaust_foreign_worker_aid": {
@@ -2215,7 +3141,9 @@
     "label": "קצבת קרן סעיף 2 (ועידת התביעות) — חודשי (באירו)",
     "note": "תוקן 12.12.2026: היה 667 (אפריל 2024). לפי ועידת התביעות: monthly payments of €705, paid in quarterly installments.",
     "updated": "2026-12",
-    "source": "https://www.claimscon.org/our-work/compensation/background/article2-article2/"
+    "source": "https://www.claimscon.org/our-work/compensation/background/article2-article2/",
+    "source_type": "other",
+    "source_checked": "2026-12-12"
   },
   "holocaust_section2_quarterly_euro": {
     "id": "NII-195",
@@ -2225,6 +3153,8 @@
     "note": "תוקן 12.12.2026: היה 2,001 (אפריל 2024). התשלום החודשי משולם בתשלומים רבעוניים; העמוד אינו מציין סכום רבעוני במפורש.",
     "updated": "2026-12",
     "source": "https://www.claimscon.org/our-work/compensation/background/article2-article2/",
+    "source_type": "other",
+    "source_checked": "2026-12-12",
     "formula": "3 × holocaust_section2_monthly_euro (3 × 705)"
   },
 
@@ -2235,6 +3165,8 @@
     "label": "קצבת ניידות לחסר רכב — הכנסה מעבודה מינימלית להגדרה כ'משתכר' (מסלול 80% מוגבלות לפחות)",
     "updated": "2026-01",
     "source": "https://www.kolzchut.org.il/he/קצבת_ניידות_חודשית_למי_שאין_ברשותם_רכב",
+    "source_type": "kolzchut",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. לפי כל זכות: 'משתכרים מעל 2,838 ₪ (נכון ל-2026)'. זהו סף מינימום (מעל), לא תקרה. עמודי הניידות באתר הביטוח הלאומי חסמו גישה אוטומטית — לאמת שם בעדכון הבא."
   },
   "income_support_25_54_single": {
@@ -2244,6 +3176,8 @@
     "label": "הבטחת הכנסה (גיל עבודה) — גיל 25–54 — יחיד (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'. בגיל 20–24 למי שפטור מהתייצבות — אותם סכומים."
   },
   "income_support_25_54_couple": {
@@ -2253,6 +3187,8 @@
     "label": "הבטחת הכנסה (גיל עבודה) — גיל 25–54 — בני זוג (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'. בגיל 20–24 למי שפטור מהתייצבות — אותם סכומים."
   },
   "income_support_25_54_couple_1child": {
@@ -2262,6 +3198,8 @@
     "label": "הבטחת הכנסה (גיל עבודה) — גיל 25–54 — זוג + ילד (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'. בגיל 20–24 למי שפטור מהתייצבות — אותם סכומים."
   },
   "income_support_25_54_couple_2children": {
@@ -2271,6 +3209,8 @@
     "label": "הבטחת הכנסה (גיל עבודה) — גיל 25–54 — זוג + 2 ילדים ויותר (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'. בגיל 20–24 למי שפטור מהתייצבות — אותם סכומים."
   },
   "income_support_25_54_single_parent_1child": {
@@ -2280,6 +3220,8 @@
     "label": "הבטחת הכנסה (גיל עבודה) — גיל 25–54 — הורה יחיד + ילד (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'. בגיל 20–24 למי שפטור מהתייצבות — אותם סכומים."
   },
   "income_support_25_54_single_parent_2children": {
@@ -2289,6 +3231,8 @@
     "label": "הבטחת הכנסה (גיל עבודה) — גיל 25–54 — הורה יחיד + 2 ילדים ויותר (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'. בגיל 20–24 למי שפטור מהתייצבות — אותם סכומים."
   },
   "income_support_55_retirement_single": {
@@ -2298,6 +3242,8 @@
     "label": "הבטחת הכנסה (גיל עבודה) — גיל 55 עד גיל פרישה — יחיד (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'."
   },
   "income_support_55_retirement_couple": {
@@ -2307,6 +3253,8 @@
     "label": "הבטחת הכנסה (גיל עבודה) — גיל 55 עד גיל פרישה — בני זוג (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'."
   },
   "income_support_55_retirement_couple_1child": {
@@ -2316,6 +3264,8 @@
     "label": "הבטחת הכנסה (גיל עבודה) — גיל 55 עד גיל פרישה — זוג + ילד (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'."
   },
   "income_support_55_retirement_couple_2children": {
@@ -2325,6 +3275,8 @@
     "label": "הבטחת הכנסה (גיל עבודה) — גיל 55 עד גיל פרישה — זוג + 2 ילדים ויותר (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'."
   },
   "income_support_55_retirement_single_parent_1child": {
@@ -2334,6 +3286,8 @@
     "label": "הבטחת הכנסה (גיל עבודה) — גיל 55 עד גיל פרישה — הורה יחיד + ילד (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'."
   },
   "income_support_55_retirement_single_parent_2children": {
@@ -2343,6 +3297,8 @@
     "label": "הבטחת הכנסה (גיל עבודה) — גיל 55 עד גיל פרישה — הורה יחיד + 2 ילדים ויותר (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. 'סכום הקצבה החל מ-01.01.2026'."
   },
   "income_support_20_24_jobseeker_single": {
@@ -2352,6 +3308,8 @@
     "label": "הבטחת הכנסה — גיל 20–24 שמתייצב בשירות התעסוקה — יחיד (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. עם ילדים — כמו גיל 25–54."
   },
   "income_support_20_24_jobseeker_couple": {
@@ -2361,6 +3319,8 @@
     "label": "הבטחת הכנסה — גיל 20–24 שמתייצב בשירות התעסוקה — בני זוג (סכום מרבי)",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/benefits/Income_support/Pages/%d7%a1%d7%9b%d7%95%d7%9e%d7%99%20%d7%94%d7%a7%d7%a6%d7%91%d7%94.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. עם ילדים — כמו גיל 25–54."
   },
   "unemployment_max_days_under25_upto2": {
@@ -2370,6 +3330,8 @@
     "label": "דמי אבטלה — מספר ימים מרבי — עד גיל 25, עד 2 תלויים",
     "updated": "fixed",
     "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
   },
   "unemployment_max_days_under25_3plus": {
@@ -2379,6 +3341,8 @@
     "label": "דמי אבטלה — מספר ימים מרבי — עד גיל 25, 3 תלויים ויותר",
     "updated": "fixed",
     "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
   },
   "unemployment_max_days_25_28_upto2": {
@@ -2388,6 +3352,8 @@
     "label": "דמי אבטלה — מספר ימים מרבי — גיל 25 עד 28, עד 2 תלויים",
     "updated": "fixed",
     "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
   },
   "unemployment_max_days_25_28_3plus": {
@@ -2397,6 +3363,8 @@
     "label": "דמי אבטלה — מספר ימים מרבי — גיל 25 עד 28, 3 תלויים ויותר",
     "updated": "fixed",
     "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
   },
   "unemployment_max_days_28_35_upto2": {
@@ -2406,6 +3374,8 @@
     "label": "דמי אבטלה — מספר ימים מרבי — גיל 28 עד 35, עד 2 תלויים",
     "updated": "fixed",
     "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
   },
   "unemployment_max_days_28_35_3plus": {
@@ -2415,6 +3385,8 @@
     "label": "דמי אבטלה — מספר ימים מרבי — גיל 28 עד 35, 3 תלויים ויותר",
     "updated": "fixed",
     "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
   },
   "unemployment_max_days_35_45_upto2": {
@@ -2424,6 +3396,8 @@
     "label": "דמי אבטלה — מספר ימים מרבי — גיל 35 עד 45, עד 2 תלויים",
     "updated": "fixed",
     "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
   },
   "unemployment_max_days_35_45_3plus": {
@@ -2433,6 +3407,8 @@
     "label": "דמי אבטלה — מספר ימים מרבי — גיל 35 עד 45, 3 תלויים ויותר",
     "updated": "fixed",
     "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
   },
   "unemployment_max_days_45plus": {
@@ -2442,6 +3418,8 @@
     "label": "דמי אבטלה — מספר ימים מרבי — גיל 45 ומעלה",
     "updated": "fixed",
     "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'."
   },
   "unemployment_max_days_women_57_67": {
@@ -2451,6 +3429,8 @@
     "label": "דמי אבטלה — מספר ימים מרבי — נשים בגיל 57–67 ילידות 1.1.1960 ואילך",
     "updated": "fixed",
     "source": "https://www.btl.gov.il/benefits/Unemployment/Pages/tkufat_zakaut.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026, מטבלת 'מספר ימי האבטלה המרביים המגיעים לך לפי גילך ומספר התלויים בך'. החל מינואר 2022, במקום 175 ימים."
   },
   "minimum_wage_monthly": {
@@ -2460,6 +3440,8 @@
     "label": "שכר מינימום חודשי (מגיל 18) — חל גם על עובד זר בסיעוד",
     "updated": "2026-04",
     "source": "https://www.btl.gov.il/MEDINIYUT/GENERALDATA/Pages/שכר%20מינימום.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. החל מ-01.04.2026 (שכר שעתי 35.40 ₪). מתעדכן באפריל, לא בחוזר ינואר."
   },
   "household_foreign_resident_employer_rate": {
@@ -2469,6 +3451,8 @@
     "label": "דמי ביטוח לאומי — עובד משק בית תושב חוץ (כולל עובד זר בסיעוד) — שיעור המעסיק בלבד",
     "updated": "2026-01",
     "source": "https://www.btl.gov.il/Insurance/Rates/Pages/%d7%a2%d7%95%d7%91%d7%93%20%d7%9e%d7%a9%d7%a7%20%d7%91%d7%99%d7%aa.aspx",
+    "source_type": "btl",
+    "source_checked": "2026-12-12",
     "note": "נוסף 12.12.2026. 'ישלם עבורם המעסיק בלבד דמי ביטוח בשיעור של 3.6% משכרם' — אין ניכוי משכר העובד."
   }
 }

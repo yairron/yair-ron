@@ -1131,9 +1131,6 @@ const PAGE_DATA = {
           </tr></thead>
           <tbody>
             <tr><td style="padding:9px;border:1px solid #ddd;">50%</td><td style="padding:9px;border:1px solid #ddd;">₪${NII.special_services_50.value.toLocaleString('he-IL')}</td></tr>
-            <tr><td style="padding:9px;border:1px solid #ddd;">65%</td><td style="padding:9px;border:1px solid #ddd;">₪${NII.special_services_65.value.toLocaleString('he-IL')}</td></tr>
-            <tr><td style="padding:9px;border:1px solid #ddd;">75%</td><td style="padding:9px;border:1px solid #ddd;">₪${NII.special_services_75.value.toLocaleString('he-IL')}</td></tr>
-            <tr><td style="padding:9px;border:1px solid #ddd;">100%</td><td style="padding:9px;border:1px solid #ddd;font-weight:bold;">₪${NII.special_services_100.value.toLocaleString('he-IL')}</td></tr>
             <tr><td style="padding:9px;border:1px solid #ddd;">112%</td><td style="padding:9px;border:1px solid #ddd;">₪${NII.special_services_112.value.toLocaleString('he-IL')}</td></tr>
             <tr><td style="padding:9px;border:1px solid #ddd;">188%</td><td style="padding:9px;border:1px solid #ddd;">₪${NII.special_services_188.value.toLocaleString('he-IL')}</td></tr>
             <tr><td style="padding:9px;border:1px solid #ddd;">235%</td><td style="padding:9px;border:1px solid #ddd;">₪${NII.special_services_235.value.toLocaleString('he-IL')}</td></tr>

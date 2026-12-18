@@ -44,6 +44,21 @@ python BTL/support_files/senior_rights/scripts/run_nii_pipeline.py
 
 **שינוי מבנה אמיתי בחוזר** (טבלה/שורה חדשה, שהוסרה, או שהשתנה ניסוחה) — מעדכנים את `circular-mapping.json` ידנית ומתעדים ב-README. **אסור למפות את ה.4 (יתום משני הורים, הבטחת הכנסה) ל-`orphan_both_parents_first` (NII-019)** — זו קצבת שאירים, נתון אחר. `circular_update.py selftest` חייב לעבור תמיד (ה-baseline מול המיפוי ומול האתר).
 
+### מקורות לנתונים (`source`) — נוסף 13.12.2026
+
+לכל מפתח ב-`nii-constants.json` אמור להיות מקור. שדות (טקסטואליים, באותו בלוק של המפתח):
+- `source` — כתובת העמוד שבו מופיע הערך, או תיאור מסמך (למשל "חוזר תשלומים 33 (ינואר 2026), טבלה ז — ..., שורה 3: ...").
+- `source_type` — לפי סדר העדיפות שקבע יאיר (לפי ההקשר): `btl` (אתר/חוזר הביטוח הלאומי) → `holocaust_authority` (הרשות לזכויות ניצולי השואה) → `welfare_ministry` → `health_ministry` → `kolzchut` → `holocaust_fund` (הקרן לרווחת ניצולי השואה) → `other`.
+- `source_checked` — תאריך (YYYY-MM-DD) שבו **הערך** אומת מול המקור. מקור בלי `source_checked` = נרשם אבל הערך לא תאם או לא אומת.
+- `source_file` — נתיב PDF בריפו (החוזר, `BTL/support_files/senior_rights/circulars/`). `source_also` — מקור נוסף/קודם.
+
+```
+python BTL/support_files/senior_rights/scripts/nii_sources.py report [--list]   # כיסוי: עם מקור / אומתו / בלי מקור
+python BTL/support_files/senior_rights/scripts/nii_sources.py check             # קוד 1 אם יש מפתח בלי מקור
+python BTL/support_files/senior_rights/scripts/nii_sources.py set KEY --source URL --type btl [--checked DATE] [--also URL]
+```
+מפתחות החוזר מקבלים מקור אוטומטית ב-`circular_update.py apply`/`sources` (ראו README החוזרים). `run_nii_pipeline.py` מדפיס את הדוח בסוף. **gov.il וכל זכות חוסמים לפעמים שליפה אוטומטית (403)** — מקור שלא נקרא בפועל לא מקבל `source_checked`.
+
 **קובצי ריכוז לכלי בינה מלאכותית:**
 ```
 python BTL/support_files/senior_rights/scripts/build_ai_summary.py

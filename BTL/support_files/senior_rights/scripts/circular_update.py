@@ -14,6 +14,10 @@ circular_update.py
     python circular_update.py check  circulars/circular-2027-01.json   # בדיקה בלבד, לא כותב כלום
     python circular_update.py apply  circulars/circular-2027-01.json   # בדיקה, ואם עברה — כתיבה
     python circular_update.py selftest                                  # בודק את ה-baseline מול המיפוי ומול האתר
+    python circular_update.py sources                                   # כותב מקור (source*) לכל מפתח שמגיע מה-baseline, בלי לשנות ערכים
+
+מקור לכל מפתח: apply ו-sources כותבים לכל מפתח שהחוזר מכסה source (חוזר, טבלה, שורה),
+source_type="btl", source_file (נתיב ה-PDF בריפו) ו-source_checked (תאריך הכתיבה).
 
     --no-corrections   מתעלם משדות "correction" בתמלול (כדי לראות מה החוזר עצמו אומר)
 
@@ -50,6 +54,20 @@ OUTLIER_PTS = 3.0  # סטייה (בנקודות אחוז) מחציון השינ�
 
 
 # ---------------------------------------------------------------- helpers
+def circ_label(cm):
+    y, mo = cm["effective"].split("-")
+    month_name = {v: k for k, v in MONTHS.items()}[mo]
+    return f"חוזר תשלומים {cm.get('number')} ({month_name} {y})"
+
+
+def circ_file(cm):
+    """נתיב ה-PDF של החוזר יחסית לשורש הריפו (או None אם לא נמצא)."""
+    f = cm.get("source_file")
+    if f and (CIRC_DIR / f).exists():
+        return (CIRC_DIR / f).resolve().relative_to(REPO_ROOT.resolve()).as_posix()
+    return None
+
+
 def norm(s):
     """נרמול להשוואת מבנה: רווחים, מרכאות, מקפים. לא משנה מילים."""
     s = unicodedata.normalize("NFC", str(s))
@@ -208,6 +226,14 @@ def check_average_wage(mapping, vals, nii, rep):
     return rng
 
 
+def aw_source(circ_meta, mapping, rng):
+    """מקור לשכר הממוצע: נגזר מטבלאות האחוזים בחוזר."""
+    codes = sorted({it["row"].split("#")[0] for it in mapping["average_wage"]["rows"]})
+    r = fmt(rng[0]) if rng[0] == rng[1] else f"{fmt(rng[0])}–{fmt(rng[1])}"
+    return (f"{circ_label(circ_meta)}, נגזר מטבלאות {', '.join(codes)} (שורות שהן אחוז מהשכר הממוצע) — "
+            f"שכר ממוצע משתמע {r} ₪")
+
+
 def check_history(base, circ, shift, rep, use_corr):
     """עמודות השנים הקודמות בחוזר החדש חייבות להתאים לחוזר הקודם."""
     bmap = {t["code"]: t for t in base["tables"]}
@@ -234,6 +260,7 @@ def build_updates(mapping, circ, vals, nii, rep, prev_col_check=True):
     updates = []
     ctables = {t["code"]: t for t in circ["tables"]}
     eff = circ["circular"].get("effective")
+    clabel = circ_label(circ["circular"])
     changes_pct = []
     rows_out = []
     for t in mapping["tables"]:
@@ -253,7 +280,10 @@ def build_updates(mapping, circ, vals, nii, rep, prev_col_check=True):
                 if k not in nii:
                     rep.err(f"[{ref}] המפתח {k} לא קיים ב-nii-constants.json")
                     continue
-                updates.append((k, new, upd, ref))
+                src = f"{clabel}, טבלה {t['code']} — {t['title']}, שורה {i + 1}: {cr['label']}"
+                if cr.get("correction"):
+                    src += f" (בחוזר נדפס {fmt(cr['values'][-1])}; תוקן ל-{fmt(cr['correction']['value'])} — טעות בחוזר)"
+                updates.append((k, new, upd, ref, src))
             pct = None
             if is_num(prev) and prev:
                 pct = (new / prev - 1) * 100
@@ -278,7 +308,7 @@ def build_updates(mapping, circ, vals, nii, rep, prev_col_check=True):
         except KeyError as e:
             rep.err(f"ערך נגזר {d['key']}: הפניה לשורה שלא קיימת {e}")
             continue
-        updates.append((d["key"], v, eff, f"נגזר: {d['expr']}"))
+        updates.append((d["key"], v, eff, f"נגזר: {d['expr']}", f"{clabel}, נגזר מהטבלאות: {d['expr']}"))
     return updates, rows_out
 
 
@@ -296,24 +326,71 @@ def uncovered_keys(mapping, nii, base_eff):
 
 
 # ---------------------------------------------------------------- writing
-def write_nii(updates, circ_meta):
+def locate_block(text, key):
+    """מחזיר (start, end) של תוכן הבלוק של מפתח (בין { ל-} הסוגר), גם לבלוק בשורה אחת."""
+    m = re.search(r'\n  "' + re.escape(key) + r'":\s*\{', text)
+    if not m:
+        return None, None
+    eol = text.find("\n", m.end())
+    line = text[m.end():eol]
+    if line.rstrip().rstrip(",").endswith("}"):
+        return m.end(), m.end() + line.rstrip().rstrip(",").rstrip().rfind("}")
+    return m.end(), text.index("\n  }", m.end())
+
+
+def set_field(block, name, value):
+    """מעדכן שדה מחרוזת בבלוק של מפתח, או מוסיף אותו מיד אחרי "updated"."""
+    enc = json.dumps(value, ensure_ascii=False)
+    pat = r'("' + name + r'":\s*)"(?:[^"\\]|\\.)*"'
+    if re.search(pat, block):
+        return re.sub(pat, lambda mm: mm.group(1) + enc, block, count=1)
+    # מוסיף אחרי השדה האחרון מבין updated/source* (כדי ששדות המקור יישארו בסדר הכתיבה)
+    ms = list(re.finditer(r'(\n(\s*)"(?:updated|source|source_also|source_type|source_file|source_checked)":\s*"(?:[^"\\]|\\.)*")(,?)', block))
+    if not ms and "\n" not in block:
+        # בלוק בשורה אחת: מוסיפים בסוף, לפני ה-}
+        body = block.rstrip()
+        return body + f', "{name}": {enc} ' + block[len(body):].lstrip()
+    if not ms:
+        raise SystemExit("לא נמצא updated בבלוק")
+    m = ms[-1]
+    ins = f'{m.group(1)},\n{m.group(2)}"{name}": {enc}{m.group(3)}'
+    return block[:m.start()] + ins + block[m.end():]
+
+
+def write_nii(updates, circ_meta, values=True):
+    """updates: (key, value, updated, source). values=False — כותב רק שדות מקור."""
     text = open(NII_PATH, encoding="utf-8", newline="").read()
+    sfile = circ_file(circ_meta)
+    today = f"{date.today():%Y-%m-%d}"
     # כותרת הקובץ (_meta): מקור ותאריך עדכון
-    y, mo = circ_meta["effective"].split("-")
-    month_name = {v: k for k, v in MONTHS.items()}[mo]
-    text = re.sub(r'(\n    "source":\s*)"[^"]*"', lambda m: f'{m.group(1)}"חוזר תשלומים {circ_meta.get("number")}, {month_name} {y}"', text, count=1)
-    text = re.sub(r'(\n    "last_updated":\s*)"[^"]*"', lambda m: f'{m.group(1)}"{date.today():%d.%m.%Y}"', text, count=1)
-    for key, value, upd in updates:
-        m = re.search(r'\n  "' + re.escape(key) + r'": \{', text)
-        if not m:
+    if values:
+        y, mo = circ_meta["effective"].split("-")
+        month_name = {v: k for k, v in MONTHS.items()}[mo]
+        text = re.sub(r'(\n    "source":\s*)"[^"]*"', lambda m: f'{m.group(1)}"חוזר תשלומים {circ_meta.get("number")}, {month_name} {y}"', text, count=1)
+        text = re.sub(r'(\n    "last_updated":\s*)"[^"]*"', lambda m: f'{m.group(1)}"{date.today():%d.%m.%Y}"', text, count=1)
+    for key, value, upd, source in updates:
+        start, end = locate_block(text, key)
+        if start is None:
             raise SystemExit(f"לא נמצא בלוק למפתח {key}")
-        end = text.index("\n  }", m.end())
-        block = text[m.end():end]
-        nb, n = re.subn(r'("value":\s*)[^,\r\n]+', lambda mm: mm.group(1) + json_num(value), block, count=1)
-        if n != 1:
-            raise SystemExit(f"לא נמצא value למפתח {key}")
-        nb, n = re.subn(r'("updated":\s*)"[^"]*"', lambda mm: f'{mm.group(1)}"{upd}"', nb, count=1)
-        text = text[:m.end()] + nb + text[end:]
+        block = text[start:end]
+        nb = block
+        if values:
+            nb, n = re.subn(r'("value":\s*)[^,\r\n]+', lambda mm: mm.group(1) + json_num(value), nb, count=1)
+            if n != 1:
+                raise SystemExit(f"לא נמצא value למפתח {key}")
+            nb, n = re.subn(r'("updated":\s*)"[^"]*"', lambda mm: f'{mm.group(1)}"{upd}"', nb, count=1)
+        if source:
+            old = re.search(r'"source":\s*"((?:[^"\\]|\\.)*)"', nb)
+            if old and old.group(1).startswith("http"):
+                nb = set_field(nb, "source_also", json.loads('"' + old.group(1) + '"'))  # קישור ציבורי קודם נשמר
+            nb = set_field(nb, "source", source)
+            nb = set_field(nb, "source_type", "btl")
+            if sfile:
+                nb = set_field(nb, "source_file", sfile)
+            else:  # אין PDF לחוזר הזה — לא להשאיר נתיב של חוזר קודם
+                nb = re.sub(r'\n\s*"source_file":\s*"(?:[^"\\]|\\.)*",?', '', nb)
+            nb = set_field(nb, "source_checked", today)
+        text = text[:start] + nb + text[end:]
     json.loads(text)  # וידוא שהקובץ עדיין JSON תקין
     open(NII_PATH, "w", encoding="utf-8", newline="").write(text)
 
@@ -352,7 +429,7 @@ def print_report(rep, rows_out=None):
 
 
 def main(argv):
-    if len(argv) < 1 or argv[0] not in ("check", "apply", "selftest"):
+    if len(argv) < 1 or argv[0] not in ("check", "apply", "selftest", "sources"):
         print(__doc__); return 1
     cmd = argv[0]
     use_corr = "--no-corrections" not in argv
@@ -368,7 +445,7 @@ def main(argv):
     base_path = CIRC_DIR / mapping["baseline"]
     base = load_json(base_path)
 
-    if cmd == "selftest":
+    if cmd in ("selftest", "sources"):
         circ_path, circ, shift = base_path, base, 0
     else:
         args = [a for a in argv[1:] if not a.startswith("--")]
@@ -400,8 +477,8 @@ def main(argv):
     if shift:
         check_history(base, circ, shift, rep, use_corr)
     updates, rows_out = build_updates(mapping, circ, vals, nii, rep, prev_col_check=bool(shift))
-    if cmd == "selftest":
-        for k, v, eff, src in updates:
+    if cmd in ("selftest", "sources"):
+        for k, v, eff, src, _s in updates:
             if nii[k]["value"] != v:
                 rep.warn(f"[{src}] {k}: באתר {fmt(nii[k]['value'])}, ב-baseline {fmt(v)}")
     unc = uncovered_keys(mapping, nii, base["circular"].get("effective"))
@@ -417,6 +494,26 @@ def main(argv):
     if rep.errors:
         print("\n❌ נמצאו שגיאות עקביות. לא נכתב דבר. טעות מוכחת בחוזר — לתקן בתמלול עם שדה correction (value + reason).")
         return 3
+    if cmd == "sources":
+        if not circ_file(circ["circular"]):
+            print(f"\n⚠️  קובץ ה-PDF של החוזר ({circ['circular'].get('source_file')}) לא נמצא ב-{CIRC_DIR} — source_file לא ייכתב.")
+        final, seen, skipped = [], set(), []
+        for k, v, upd, ref, s in updates:
+            if k in seen:
+                continue
+            seen.add(k)
+            if nii[k]["value"] != v:
+                skipped.append(f"{k} (באתר {fmt(nii[k]['value'])}, בחוזר {fmt(v)})")
+                continue
+            final.append((k, v, upd, s))
+        aw = mapping.get("average_wage")
+        if aw and aw_range and aw_range[0] <= nii[aw["key"]]["value"] <= aw_range[1]:
+            final.append((aw["key"], nii[aw["key"]]["value"], None, aw_source(circ["circular"], mapping, aw_range)))
+        write_nii(final, circ["circular"], values=False)
+        print(f"\n✅ נכתב מקור ל-{len(final)} מפתחות.")
+        if skipped:
+            print("   לא נכתב (הערך באתר שונה מהחוזר — לבדוק ידנית): " + ", ".join(skipped))
+        return 0
     if cmd != "apply":
         print("\n✅ הבדיקה עברה." + (" להחלה: python circular_update.py apply " + circ_path.name if cmd == "check" else ""))
         return 0
@@ -426,27 +523,34 @@ def main(argv):
     aw = mapping.get("average_wage")
     if aw and aw_range:
         site = nii[aw["key"]]["value"]
-        if not (aw_range[0] <= site <= aw_range[1]):
+        if aw_range[0] <= site <= aw_range[1]:
+            updates.append((aw["key"], site, nii[aw["key"]].get("updated") or circ["circular"]["effective"], "שכר ממוצע משתמע",
+                            aw_source(circ["circular"], mapping, aw_range)))
+        else:
             if aw_range[0] == aw_range[1]:
-                updates.append((aw["key"], aw_range[0], circ["circular"]["effective"], "שכר ממוצע משתמע"))
+                updates.append((aw["key"], aw_range[0], circ["circular"]["effective"], "שכר ממוצע משתמע",
+                                aw_source(circ["circular"], mapping, aw_range)))
             else:
                 msg = f"{aw['key']} ({fmt(site)}) מחוץ לטווח המשתמע {fmt(aw_range[0])}–{fmt(aw_range[1])} — לא עודכן אוטומטית; לעדכן ידנית לפי השכר הממוצע שפרסם הביטוח הלאומי."
                 todo.append(msg)
                 print(f"\n⚠️  {msg}")
     final, seen = [], set()
-    for k, v, upd, src in updates:
+    for k, v, upd, src, s in updates:
         if k in seen:
             continue
         seen.add(k)
-        final.append((k, v, upd))
+        final.append((k, v, upd, s))
     changed = [{"key": k, "id": nii[k].get("id"), "old": nii[k]["value"], "new": v}
-               for k, v, upd in final if nii[k]["value"] != v]
+               for k, v, upd, _s in final if nii[k]["value"] != v]
+    if not circ_file(circ["circular"]):
+        print(f"\n⚠️  קובץ ה-PDF של החוזר ({circ['circular'].get('source_file')}) לא נמצא ב-{CIRC_DIR} — source_file לא נכתב. "
+              "לשים את ה-PDF בתיקייה ולהריץ: python circular_update.py sources")
     write_nii(final, circ["circular"])
     eff = circ["circular"]["effective"]
     applied_path = CIRC_DIR / f"applied-{eff}.json"
     with open(applied_path, "w", encoding="utf-8", newline="\n") as f:
         json.dump({"circular": circ_path.name, "previous": base_path.name, "changes": changed,
-                   "updated_keys": [k for k, _, _ in final],
+                   "updated_keys": [k for k, _, _, _ in final],
                    "manual_todo": todo,
                    "not_covered_by_circular": [f"{v.get('id')} {k}" for k, v in unc]}, f, ensure_ascii=False, indent=2)
         f.write("\n")
