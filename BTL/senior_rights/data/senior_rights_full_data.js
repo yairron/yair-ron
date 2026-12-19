@@ -731,6 +731,7 @@ const PAGE_DATA = {
         </div>
 
         <div style="background:#fff3e0;padding:15px;border-radius:8px;margin:10px 0;border-right:4px solid #ff5722;">
+          <!-- מקור לכלל חודשי היציאה והחזרה: עמוד הבטחת הכנסה בגיל העבודה בביטוח הלאומי (btl.gov.il/benefits/Income_support/Pages/שהות בחול.aspx). בעמוד השלמת ההכנסה לאזרחים ותיקים (emHashlamatHachnasa.aspx) הכלל לא מופיע. נבדק 19.12.2026. -->
           <strong>⚠️ יציאה שנייה ושלישית — ללא קשר לסה"כ הימים</strong>
           <p style="margin:8px 0 0 0;">לא תשולם תוספת עבור החודש שיצאת בו ועבור החודש שחזרת בו — גם אם סך ימי השהייה עדיין נמוך מ-${v('income_supplement_abroad_max_days')} ימים.</p>
         </div>
@@ -804,7 +805,8 @@ const PAGE_DATA = {
 
         <div style="background:#e8f5e9;padding:15px;border-radius:8px;margin:10px 0;border-right:4px solid #43a047;">
           <strong>🏥 טיפול רפואי בחו"ל</strong>
-          <p style="margin:8px 0 0 0;">מי שיצא לחו"ל לצורך קבלת טיפול רפואי ממשיך לקבל את התוספת עד <strong>${v('income_supplement_abroad_medical_max_months')} חודשי שהייה</strong> בחו"ל.</p>
+          <p style="margin:8px 0 0 0;">מי שיצא לחו"ל לצורך קבלת טיפול רפואי <strong>שאין אפשרות לקבלו בארץ</strong> ממשיך לקבל את התוספת עד <strong>${v('income_supplement_abroad_medical_max_months')} חודשי שהייה</strong> בחו"ל, בתנאי שיש <strong>אישור מקופת החולים</strong>.</p>
+          <p style="margin:4px 0 0 0;">הכלל חל גם על מי שמלווה לטיפול רפואי בן משפחה חולה שגר איתו בארץ (הורה, ילד או בן/בת זוג).</p>
           <p style="margin:4px 0 0 0;">יש לפנות לסניף לפני היציאה (או בהקדם האפשרי) ולהגיש אסמכתאות רפואיות.</p>
         </div>
 
@@ -816,7 +818,8 @@ const PAGE_DATA = {
         <h4 id="is-abroad-couple">👫 בני זוג</h4>
 
         <ul>
-          <li>כאשר שני בני הזוג מקבלים גמלה ביחד — <strong>כל אחד נספר בנפרד</strong>, אם יצאו בנפרד וחזרו בנפרד (ללא ימים חופפים).</li>
+          <li>בני זוג שיצאו וחזרו <strong>ביחד</strong> — ימי השהייה ומספר היציאות שלהם <strong>נספרים פעם אחת</strong>, כמו יציאה של אדם אחד.</li>
+          <li>בני זוג שיצאו בנפרד וחזרו בנפרד (ללא ימים שבהם שהו יחד בחו"ל) — <strong>כל אחד נספר בנפרד</strong>, וכל יציאה של אחד מהם נחשבת יציאה אחת.</li>
           <li>אם אחד מבני הזוג שהה בחו"ל וגרר שלילת תוספת לזוג — נבדקת זכאות בן/בת הזוג שנשאר/ה בארץ <strong>כ"יחיד/ה"</strong> לאותה תקופה.</li>
         </ul>
 
