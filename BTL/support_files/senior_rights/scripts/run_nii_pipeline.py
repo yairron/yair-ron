@@ -45,7 +45,7 @@ NII_PATH = BTL / "senior_rights" / "data" / "nii-constants.json"
 # עמודי "מנוע הליבה" — תוכן מוטמע בריצת דפדפן (נתיב יחסי ל-BTL)
 BAKE_PAGES = [
     "senior_rights/nechut_vs_shairim.html",
-    "senior_rights/senior_citizens_rights_2026.html",
+    "senior_rights/senior_citizens_rights.html",
     "senior_rights/nursing_home_guide.html",
     "senior_rights/senior_rights_full.html",
     "senior_rights/financial-tables-and-definitions.html",
@@ -57,7 +57,7 @@ BAKE_PAGES = [
 SYNC_PAGES = [
     "senior_rights/imputed_income_guide.html",
     "senior_rights/old_pension_income_test_full_guide.html",
-    "senior_rights/survivors_benefits_guide_2026.html",
+    "senior_rights/survivors_benefits_guide.html",
     "senior_rights/women_transition_benefit_guide.html",
     "senior_rights/sherutim_meiuchadim.html",
     "additional_guides/html/amnot_binleumiot.html",

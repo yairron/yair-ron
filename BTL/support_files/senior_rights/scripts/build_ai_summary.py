@@ -70,7 +70,7 @@ TOPICS = {
     "btl-pension-overview": (
         "קצבת זקנה - סקירה כללית",
         "מדריכים מקיפים לכלל זכויות האזרח הוותיק וקצבת הזקנה: תנאי זכאות, סכומים, תהליכים.",
-        ["senior_rights/senior_rights_full.html", "senior_rights/senior_citizens_rights_2026.html"],
+        ["senior_rights/senior_rights_full.html", "senior_rights/senior_citizens_rights.html"],
     ),
     "btl-income-test": (
         "מבחני הכנסה וטבלאות סכומים",
@@ -86,7 +86,7 @@ TOPICS = {
         "קצבת שאירים ונכות",
         "קצבת שאירים, השוואה מול קצבת נכות כללית, נכות מעבודה, והגדרת תלויים לצורך זכאות.",
         [
-            "senior_rights/survivors_benefits_guide_2026.html",
+            "senior_rights/survivors_benefits_guide.html",
             "senior_rights/nechut_vs_shairim.html",
             "senior_rights/sherutim_meiuchadim.html",
             "additional_guides/html/nechut_mul_shairim.html",
@@ -139,7 +139,7 @@ TOPICS = {
 KNOWN_FILES = {
     # מנוע ליבה - הוטמע בפועל ואומת מול הגרסה הקודמת (verify_render_parity.py)
     "senior_rights/nechut_vs_shairim.html": ("include", "מנוע ליבה - הוטמע ואומת"),
-    "senior_rights/senior_citizens_rights_2026.html": ("include", "מנוע ליבה - הוטמע ואומת"),
+    "senior_rights/senior_citizens_rights.html": ("include", "מנוע ליבה - הוטמע ואומת"),
     "senior_rights/nursing_home_guide.html": ("include", "מנוע ליבה - הוטמע ואומת"),
     "senior_rights/nursing_care_benefit_guide.html": ("include", "מנוע ליבה - תמלול PDF, הוטמע ואומת (12.08.2026)"),
     "senior_rights/hospital_supervision_guide.html": ("include", "מנוע ליבה - תמלול PDF, הוטמע ואומת (18.08.2026)"),
@@ -153,7 +153,7 @@ KNOWN_FILES = {
     "senior_rights/imputed_income_guide.html": ("include", "קבוצה ד' - אומת"),
     "senior_rights/old_pension_income_test_full_guide.html": ("include", "קבוצה ד' - אומת"),
     "senior_rights/sherutim_meiuchadim.html": ("include", "קבוצה ד' - תמלול PDF, תוייג נגד nii-constants.json (28.07.2026)"),
-    "senior_rights/survivors_benefits_guide_2026.html": ("include", "קבוצה ד' - אומת"),
+    "senior_rights/survivors_benefits_guide.html": ("include", "קבוצה ד' - אומת"),
     "senior_rights/women_transition_benefit_guide.html": ("include", "קבוצה ד' - אומת"),
 
     # קבצים סטטיים אחרים - קיימים, אך לא נבדקו/אומתו בסבב הנוכחי - לא נכללים כרגע

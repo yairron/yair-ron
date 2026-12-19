@@ -1,4 +1,4 @@
-# דוח בדיקת זהות רינדור — senior_rights/senior_citizens_rights_2026.html
+# דוח בדיקת זהות רינדור — senior_rights/senior_citizens_rights.html
 
 גרסת ייחוס: `HEAD` | מספר אקורדיונים: 7 | מספר תתי-אקורדיונים (בבדיקה): 71
 

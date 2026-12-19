@@ -34,7 +34,7 @@ var SEARCH_CONCEPTS = [
   ]},
 
   { term: 'קצבת שאירים', links: [
-    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html' },
+    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html' },
     { label: 'מדריך מקיף זכויות ותיקים',         ctx: 'קצבת שאירים ומענק פטירה', path: ['פרק א׳ — תנאי הזכאות המלאים'], url: SEARCH_BASE + 'senior_rights/senior_rights_full.html#survivors' },
     { label: 'ריכוז קצבאות ותשלומים',            ctx: '',                          url: SEARCH_BASE + 'senior_rights/benefits-index.html' },
     { label: 'נכות כללית מול שאירים',            ctx: '',                          url: SEARCH_BASE + 'senior_rights/nechut_vs_shairim.html' },
@@ -72,7 +72,7 @@ var SEARCH_CONCEPTS = [
   { term: 'מענק פטירה', links: [
     { label: 'מדריך מקיף זכויות ותיקים',         ctx: 'קצבת שאירים ומענק פטירה', path: ['פרק ט׳ — מענק פטירה'],        url: SEARCH_BASE + 'senior_rights/senior_rights_full.html#survivors' },
     { label: 'ריכוז קצבאות ותשלומים',            ctx: '',                          url: SEARCH_BASE + 'senior_rights/benefits-index.html' },
-    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html' },
+    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html' },
     { label: 'טבלאות סכומים והגדרות',            ctx: 'מענק שאירים',              url: SEARCH_BASE + 'senior_rights/financial-tables-and-definitions.html' },
   ]},
 
@@ -99,7 +99,7 @@ var SEARCH_CONCEPTS = [
 
   { term: 'תקופת אכשרה', links: [
     { label: 'מדריך מקיף זכויות ותיקים',         ctx: 'קצבת אזרח ותיק',          url: SEARCH_BASE + 'senior_rights/senior_rights_full.html#old_age_pension' },
-    { label: 'מדריך קצבת שאירים',                ctx: 'תנאי 2: הנפטר השלים תקופת אכשרה', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html#eligibility' },
+    { label: 'מדריך קצבת שאירים',                ctx: 'תנאי 2: הנפטר השלים תקופת אכשרה', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html#eligibility' },
     { label: 'טבלאות סכומים והגדרות',            ctx: 'קצבת אזרח ותיק',          url: SEARCH_BASE + 'senior_rights/financial-tables-and-definitions.html' },
     { label: 'גמלת זיקנה מיוחדת לעולים',         ctx: '',                          url: SEARCH_BASE + 'new_immigrants/gimlat_zikna_meyuchedet.html' },
   ]},
@@ -144,13 +144,13 @@ var SEARCH_CONCEPTS = [
 
   { term: 'הגדרת אלמנה', links: [
     { label: 'הגדרת תלויים בקצבת זיקנה ושאירים', ctx: 'הגדרת "אלמנה"',           url: SEARCH_BASE + 'senior_rights/dependents_definition_old_age_survivors.html#almana' },
-    { label: 'מדריך קצבת שאירים',                ctx: 'מי הם "שאירים" לפי החוק?', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html#sharim' },
+    { label: 'מדריך קצבת שאירים',                ctx: 'מי הם "שאירים" לפי החוק?', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html#sharim' },
     { label: 'טבלאות סכומים והגדרות',            ctx: 'מענק שאירים',              url: SEARCH_BASE + 'senior_rights/financial-tables-and-definitions.html' },
   ]},
 
   { term: 'הגדרת אלמן', links: [
     { label: 'הגדרת תלויים בקצבת זיקנה ושאירים', ctx: 'הגדרת "אלמן"',            url: SEARCH_BASE + 'senior_rights/dependents_definition_old_age_survivors.html#alman' },
-    { label: 'מדריך קצבת שאירים',                ctx: 'מי הם "שאירים" לפי החוק?', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html#sharim' },
+    { label: 'מדריך קצבת שאירים',                ctx: 'מי הם "שאירים" לפי החוק?', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html#sharim' },
     { label: 'טבלאות סכומים והגדרות',            ctx: 'מענק שאירים',              url: SEARCH_BASE + 'senior_rights/financial-tables-and-definitions.html' },
   ]},
 
@@ -161,7 +161,7 @@ var SEARCH_CONCEPTS = [
 
   { term: 'הגדרת בן זוג', links: [
     { label: 'הגדרת תלויים בקצבת זיקנה ושאירים', ctx: '',                         url: SEARCH_BASE + 'senior_rights/dependents_definition_old_age_survivors.html' },
-    { label: 'מדריך קצבת שאירים',                ctx: 'מי הם "שאירים" לפי החוק?', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html#sharim' },
+    { label: 'מדריך קצבת שאירים',                ctx: 'מי הם "שאירים" לפי החוק?', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html#sharim' },
   ]},
 
   { term: 'הגדרת בת זוג', links: [
@@ -183,17 +183,17 @@ var SEARCH_CONCEPTS = [
   { term: 'הגדרת ילד תלוי', links: [
     { label: 'הגדרת תלויים בקצבת זיקנה ושאירים', ctx: 'הגדרת "ילד"',               url: SEARCH_BASE + 'senior_rights/dependents_definition_old_age_survivors.html#yeled' },
     { label: 'טבלאות סכומים והגדרות',            ctx: 'קצבת אזרח ותיק › הגדרות', url: SEARCH_BASE + 'senior_rights/financial-tables-and-definitions.html#old_age||הגדרות' },
-    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html' },
+    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html' },
   ]},
 
   { term: 'הגדרת ילד שאיר', links: [
     { label: 'הגדרת תלויים בקצבת זיקנה ושאירים', ctx: 'הגדרת "ילד"',     url: SEARCH_BASE + 'senior_rights/dependents_definition_old_age_survivors.html#yeled' },
-    { label: 'מדריך קצבת שאירים',                ctx: 'מי הם "שאירים" לפי החוק?', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html#sharim' },
+    { label: 'מדריך קצבת שאירים',                ctx: 'מי הם "שאירים" לפי החוק?', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html#sharim' },
   ]},
 
   { term: 'הגדרת יתום', links: [
-    { label: 'מדריך קצבת שאירים',                ctx: 'מי הם "שאירים" לפי החוק? › הגדרת יתום', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html#sharim' },
-    { label: 'מדריך קצבת שאירים',                ctx: 'תנאי הזכאות › הגדרת יתום מפורטת',        url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html#eligibility' },
+    { label: 'מדריך קצבת שאירים',                ctx: 'מי הם "שאירים" לפי החוק? › הגדרת יתום', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html#sharim' },
+    { label: 'מדריך קצבת שאירים',                ctx: 'תנאי הזכאות › הגדרת יתום מפורטת',        url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html#eligibility' },
     { label: 'טבלאות סכומים והגדרות',            ctx: 'מענק שאירים › הגדרות › הגדרת יתום',           url: SEARCH_BASE + 'senior_rights/financial-tables-and-definitions.html#survivors||הגדרות' },
   ]},
 
@@ -336,7 +336,7 @@ var SEARCH_CONCEPTS = [
 
   { term: 'תוספת תלויים', links: [
     { label: 'הגדרת תלויים בקצבת זיקנה ושאירים', ctx: '',                         url: SEARCH_BASE + 'senior_rights/dependents_definition_old_age_survivors.html' },
-    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html' },
+    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html' },
     { label: 'מדריך מקיף זכויות ותיקים',         ctx: 'קצבת אזרח ותיק',          url: SEARCH_BASE + 'senior_rights/senior_rights_full.html#old_age_pension' },
   ]},
 
@@ -381,7 +381,7 @@ var SEARCH_CONCEPTS = [
 
   { term: 'סכומי קצבת שאירים', links: [
     { label: 'טבלאות סכומים והגדרות',            ctx: 'מענק שאירים',              url: SEARCH_BASE + 'senior_rights/financial-tables-and-definitions.html' },
-    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html' },
+    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html' },
     { label: 'ריכוז קצבאות ותשלומים',            ctx: '',                          url: SEARCH_BASE + 'senior_rights/benefits-index.html' },
   ]},
 
@@ -439,7 +439,7 @@ var SEARCH_CONCEPTS = [
   ]},
 
   { term: 'תשלום רטרואקטיבי', links: [
-    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html' },
+    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html' },
     { label: 'מדריך מקיף זכויות ותיקים',         ctx: '',                          url: SEARCH_BASE + 'senior_rights/senior_rights_full.html' },
     { label: 'טבלאות סכומים והגדרות',            ctx: '',                          url: SEARCH_BASE + 'senior_rights/financial-tables-and-definitions.html' },
   ]},
@@ -482,7 +482,7 @@ var SEARCH_CONCEPTS = [
 
   { term: 'אלמנה שאינה זכאית לקצבת שאירים', links: [
     { label: 'מדריך מקיף זכויות ותיקים',         ctx: 'קצבת אזרח ותיק',          url: SEARCH_BASE + 'senior_rights/senior_rights_full.html#old_age_pension' },
-    { label: 'מדריך קצבת שאירים',                ctx: 'מי הם "שאירים" לפי החוק?', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html#sharim' },
+    { label: 'מדריך קצבת שאירים',                ctx: 'מי הם "שאירים" לפי החוק?', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html#sharim' },
   ]},
 
   { term: 'עגונה', links: [
@@ -527,17 +527,17 @@ var SEARCH_CONCEPTS = [
   // ── תביעות וזכויות ─────────────────────────────────────────────────────
 
   { term: 'הגשת תביעה', links: [
-    { label: 'מדריך קצבת שאירים',                ctx: 'תנאי הזכאות',               url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html#eligibility' },
+    { label: 'מדריך קצבת שאירים',                ctx: 'תנאי הזכאות',               url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html#eligibility' },
     { label: 'מדריך מקיף זכויות ותיקים',         ctx: '',                          url: SEARCH_BASE + 'senior_rights/senior_rights_full.html' },
     { label: 'ריכוז קצבאות ותשלומים',            ctx: '',                          url: SEARCH_BASE + 'senior_rights/benefits-index.html' },
   ]},
 
   { term: 'מבוטח פעיל', links: [
-    { label: 'מדריך קצבת שאירים',                ctx: 'ביטוח בפרק הזמן לפני הפטירה', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html#eligibility' },
+    { label: 'מדריך קצבת שאירים',                ctx: 'ביטוח בפרק הזמן לפני הפטירה', url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html#eligibility' },
   ]},
 
   { term: 'בית דין לעבודה', links: [
-    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide_2026.html' },
+    { label: 'מדריך קצבת שאירים',                ctx: '',                          url: SEARCH_BASE + 'senior_rights/survivors_benefits_guide.html' },
     { label: 'קישורים חשובים',                   ctx: '',                          url: SEARCH_BASE + 'senior_rights/important-links.html' },
   ]},
 
@@ -616,7 +616,7 @@ var SEARCH_CONCEPTS = [
   ]},
 
   { term: 'זכויות אזרחים ותיקים 2026', links: [
-    { label: 'זכויות אזרחים ותיקים 2026',        ctx: '',                          url: SEARCH_BASE + 'senior_rights/senior_citizens_rights_2026.html' },
+    { label: 'זכויות אזרחים ותיקים 2026',        ctx: '',                          url: SEARCH_BASE + 'senior_rights/senior_citizens_rights.html' },
     { label: 'מדריך מקיף זכויות ותיקים',         ctx: '',                          url: SEARCH_BASE + 'senior_rights/senior_rights_full.html' },
   ]},
 

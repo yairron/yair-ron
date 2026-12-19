@@ -10,10 +10,10 @@
 | סיכום קצבאות ותקרות | senior_rights/financial-tables-and-definitions.html |
 | קישורים חשובים | senior_rights/important-links.html |
 | טפסי ביטוח לאומי | senior_rights/forms.html |
-| זכויות אזרחים ותיקים 2026 - מדריך מקיף | senior_rights/senior_citizens_rights_2026.html |
+| זכויות אזרחים ותיקים 2026 - מדריך מקיף | senior_rights/senior_citizens_rights.html |
 | בחירה בין קצבת נכות כללית לקצבת שאירים 2026 | senior_rights/nechut_vs_shairim.html |
 | מדריך מפורט - מבחן הכנסות לקצבת אזרח ותיק | senior_rights/old_pension_income_test_full_guide.html |
-| מדריך מקיף לקצבת שאירים 2026 | senior_rights/survivors_benefits_guide_2026.html |
+| מדריך מקיף לקצבת שאירים 2026 | senior_rights/survivors_benefits_guide.html |
 | מדריך מקיף למענק מעבר לנשים | senior_rights/women_transition_benefit_guide.html |
 | מדריך מפורט בנושא מוסד אישפוז | senior_rights/nursing_home_guide.html |
 | מדריך מקיף לזכויות ניצולי שואה בישראל | senior_rights/holocaust_survivors_rights.html |
@@ -57,7 +57,7 @@
 | כותרת | קובץ |
 |-------|------|
 | זכויות אזרחים ותיקים - מדריך מקיף 2026 | senior_rights/senior_rights_full.html |
-| מדריך מקיף לקצבת שאירים 2026 | senior_rights/survivors_benefits_guide_2026.html |
+| מדריך מקיף לקצבת שאירים 2026 | senior_rights/survivors_benefits_guide.html |
 | מדריך מקיף למענק מעבר לנשים | senior_rights/women_transition_benefit_guide.html |
 | מדריך מפורט - מבחן הכנסות לקצבת אזרח ותיק | senior_rights/old_pension_income_test_full_guide.html |
 | הגדרת תלויים בקצבת זיקנה וקצבת שאירים | senior_rights/dependents_definition_old_age_survivors.html |
@@ -238,7 +238,7 @@
 
 ---
 
-#### עץ אקורדיונים: `senior_rights/survivors_benefits_guide_2026.html`
+#### עץ אקורדיונים: `senior_rights/survivors_benefits_guide.html`
 
 > סטטי — 4 רמות: `.accordion` › `.sub-accordion` › `.sub-sub-accordion` › רמה 4
 
@@ -454,7 +454,7 @@
 
 | כותרת | קובץ | קובץ נתונים |
 |-------|------|-------------|
-| זכויות אזרחים ותיקים 2026 - מדריך מקיף | senior_rights/senior_citizens_rights_2026.html | senior-citizens-rights-2026-data.js |
+| זכויות אזרחים ותיקים 2026 - מדריך מקיף | senior_rights/senior_citizens_rights.html | senior-citizens-rights-data.js |
 | בחירה בין קצבת נכות כללית לקצבת שאירים 2026 | senior_rights/nechut_vs_shairim.html | nechut-vs-shairim-data.js |
 | מדריך מפורט בנושא מוסד אישפוז | senior_rights/nursing_home_guide.html | nursing-home-data.js |
 | דוגמאות - קצבת זיקנה והשלמת הכנסה | senior_rights/sampels.html | sampels_app.js + sampels_questions.json |
@@ -660,7 +660,7 @@ document.querySelectorAll('.accordion.active').forEach(a => a.classList.remove('
 ### קבצים שטופלו בשלב זה
 
 1. `BTL/senior_rights/old_pension_income_test_full_guide.html`
-2. `BTL/senior_rights/survivors_benefits_guide_2026.html`
+2. `BTL/senior_rights/survivors_benefits_guide.html`
 3. `BTL/senior_rights/women_transition_benefit_guide.html`
 4. `BTL/senior_rights/dependents_definition_old_age_survivors.html`
 5. `BTL/senior_rights/data/data_202601.html`
@@ -722,7 +722,7 @@ window.addEventListener('hashchange', openFromHash);
 
 ---
 
-### 2. `survivors_benefits_guide_2026.html`
+### 2. `survivors_benefits_guide.html`
 
 #### מנגנון accordion
 
@@ -862,22 +862,22 @@ window.addEventListener('hashchange', openFromHash);
 
 **לפני:**
 ```javascript
-{ label: 'מדריך קצבת שאירים', href: 'survivors_benefits_guide_2026.html' }
+{ label: 'מדריך קצבת שאירים', href: 'survivors_benefits_guide.html' }
 ```
 
 **אחרי:**
 ```javascript
 {
     label: 'מדריך קצבת שאירים',
-    href: 'survivors_benefits_guide_2026.html',
+    href: 'survivors_benefits_guide.html',
     children: [
-        { label: 'מהי קצבת שאירים', href: 'survivors_benefits_guide_2026.html#sv-what' },
-        { label: 'מי הם שאירים', href: 'survivors_benefits_guide_2026.html#sv-who' },
+        { label: 'מהי קצבת שאירים', href: 'survivors_benefits_guide.html#sv-what' },
+        { label: 'מי הם שאירים', href: 'survivors_benefits_guide.html#sv-who' },
         {
             label: 'תנאי הזכאות',
-            href: 'survivors_benefits_guide_2026.html#sv-conditions',
+            href: 'survivors_benefits_guide.html#sv-conditions',
             children: [
-                { label: 'תנאי 1 — ביטוח המנוח', href: 'survivors_benefits_guide_2026.html#sv-cond1' },
+                { label: 'תנאי 1 — ביטוח המנוח', href: 'survivors_benefits_guide.html#sv-cond1' },
                 // ...
             ]
         },
@@ -891,7 +891,7 @@ window.addEventListener('hashchange', openFromHash);
 | קובץ | מספר קישורי anchor בתפריט |
 |------|--------------------------|
 | `old_pension_income_test_full_guide.html` | 8 ראשיים + תת-קישורים |
-| `survivors_benefits_guide_2026.html` | 13 ראשיים + תת-קישורים עמוקים |
+| `survivors_benefits_guide.html` | 13 ראשיים + תת-קישורים עמוקים |
 | `women_transition_benefit_guide.html` | 8 ראשיים + תת-קישורים |
 | `dependents_definition_old_age_survivors.html` | 4 ראשיים + תת-קישורים |
 | `data/data_202601.html` | 19 קישורים flat |
@@ -986,7 +986,7 @@ window.hnavCollapseAll = function () {
 
 | קובץ HTML | קובץ נתונים |
 |-----------|-------------|
-| `senior_citizens_rights_2026.html` | `senior-citizens-rights-2026-data.js` |
+| `senior_citizens_rights.html` | `senior-citizens-rights-data.js` |
 | `nechut_vs_shairim.html` | `nechut-vs-shairim-data.js` |
 | `nursing_home_guide.html` | `nursing-home-data.js` |
 
@@ -1072,7 +1072,7 @@ window.hnavCollapseAll = function () {
 
 ### רקע
 
-לאחר בניית ה-`senior_citizens_rights_2026.html` ותפריטו, התברר שחלק מהפריטים בתפריט ה-hamburger היו **parent nodes** עם תתי-תפריט (children). הבעיה: כשיש תת-אקורדיון עם 5–8 ילדים, הצגתם בתפריט יוצרת עומס. עדיף להפוך אותם לקישורים ישירים ("עלים") שפותחים את ה-accordion הראשי — והמשתמש רואה בתוכו את כל הסעיפים באופן טבעי.
+לאחר בניית ה-`senior_citizens_rights.html` ותפריטו, התברר שחלק מהפריטים בתפריט ה-hamburger היו **parent nodes** עם תתי-תפריט (children). הבעיה: כשיש תת-אקורדיון עם 5–8 ילדים, הצגתם בתפריט יוצרת עומס. עדיף להפוך אותם לקישורים ישירים ("עלים") שפותחים את ה-accordion הראשי — והמשתמש רואה בתוכו את כל הסעיפים באופן טבעי.
 
 **עיקרון:** פריט שה-accordion שלו מכיל מספר תת-סעיפים שהמשתמש אמור לגלוש בהם בסדר — יהיה עלה ישיר. פריטים שצריך ניווט ישיר לסעיף ספציפי (עמוק יותר) — ישארו עם children.
 
@@ -1080,7 +1080,7 @@ window.hnavCollapseAll = function () {
 
 ### שינויים שבוצעו
 
-#### 1. `senior_citizens_rights_2026.html` — קטע "קצבת אזרח ותיק" בתפריט
+#### 1. `senior_citizens_rights.html` — קטע "קצבת אזרח ותיק" בתפריט
 
 **קובץ HTML שנגע:** `data/hamburger-nav.js`
 
@@ -1092,7 +1092,7 @@ window.hnavCollapseAll = function () {
 | תקופת אכשרה | `children: [ הגדרת מבוטח, תקופות, חלופות, פטור, עקרת בית, רווקה, קצבה מיוחדת, נקודות בדיקה ]` | `href: ...#sc-p-achshara` |
 | מבחן הכנסות | `children: [ תקרות הכנסה 2026 ]` | `href: ...#sc-p-income-test` |
 
-**IDs שהיו קיימים כבר** (הוגדרו בשלב 3 — `senior-citizens-rights-2026-data.js`): `sc-p-ages`, `sc-p-achshara`, `sc-p-income-test`
+**IDs שהיו קיימים כבר** (הוגדרו בשלב 3 — `senior-citizens-rights-data.js`): `sc-p-ages`, `sc-p-achshara`, `sc-p-income-test`
 
 לא נדרשו שינויים ב-HTML — ה-IDs כבר קיימים.
 
@@ -1128,7 +1128,7 @@ window.hnavCollapseAll = function () {
 
 ---
 
-#### 3. `survivors_benefits_guide_2026.html` — 4 אקורדיונים ראשיים
+#### 3. `survivors_benefits_guide.html` — 4 אקורדיונים ראשיים
 
 **קובץ שנגע:** `data/hamburger-nav.js` בלבד — ה-IDs כבר קיימים על האקורדיון divs מהשלב הקודם.
 
@@ -1158,9 +1158,9 @@ window.hnavCollapseAll = function () {
 
 | קובץ | שינוי ב-HTML | שינוי ב-nav |
 |------|-------------|-------------|
-| `senior_citizens_rights_2026.html` | לא נדרש | 3 פריטים הומרו לעלים |
+| `senior_citizens_rights.html` | לא נדרש | 3 פריטים הומרו לעלים |
 | `old_pension_income_test_full_guide.html` | 5 `id` נוספו לאקורדיונים ראשיים | 5 פריטים הומרו לעלים |
-| `survivors_benefits_guide_2026.html` | לא נדרש | 4 פריטים הומרו לעלים |
+| `survivors_benefits_guide.html` | לא נדרש | 4 פריטים הומרו לעלים |
 | `women_transition_benefit_guide.html` | לא נדרש | 4 פריטים הומרו לעלים |
 
 ---
@@ -1849,7 +1849,7 @@ window.HNAV_MENU = MENU;
 | `nursing_home_guide.html` | 7 | כותרות ראשיות — כבר בתפריט ✓ |
 | `gimlat_zikna_meyuchedet.html` | 7 | כותרות ב-data |
 | `international_treaties.html` | 7 | כותרות ב-data |
-| `senior_citizens_rights_2026.html` | 6 | כותרות ב-data |
+| `senior_citizens_rights.html` | 6 | כותרות ב-data |
 | `nechut_vs_shairim.html` | 6 | h3 בתוך אקורדיונים — ב-`nechut-vs-shairim-data.js` |
 | `senior_rights_full.html` | 5 | CSS בלבד |
 | `financial-tables-and-definitions.html` | 1 | JS skip בלבד |

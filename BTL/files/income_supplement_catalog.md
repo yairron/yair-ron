@@ -37,7 +37,7 @@
 - `nii-constants.json`: הוסר `vehicle_threshold_base` (46,138); עודכנו התיאורים של NII-076/078/079.
 - `questionnaire-engine.js`: פונקציה אחת `computeVehicleDeduction()` לשני המסלולים (ישיר / דרך שאלון הזכאות); שאלון הזכאות משתמש בתוצאה שחוזרת משאלון הרכב; נוסח קטגוריה "נחשב כעובד / כלא עובד"; שאלת גיל פרישה מוצגת למי שבחר "עד גיל 70" (מעל 70 — ממולא אוטומטית).
 - שאלונים: הוסר `baseThreshold`; ב-`income-supplement-eligibility.json` נשארו רק `high_income_worker`/`other` + `niiMapping` לכל ערכי הרכב.
-- טקסטים: `senior-citizens-rights-2026-data.js`, `senior_rights_full_data.js`, `faq-data.js` + `faq.html`, טבלת `financial-tables-and-definitions.html`, קישור ב-`index.html`.
+- טקסטים: `senior-citizens-rights-data.js`, `senior_rights_full_data.js`, `faq-data.js` + `faq.html`, טבלת `financial-tables-and-definitions.html`, קישור ב-`index.html`.
 - לא שונה: השאלה על קצבת שאירים/תלויים (אין לה עוד השפעה על חישוב הרכב — ממתין להחלטה); `search-widget_temp.js`; קובצי תיעוד/ארכיון.
 
 > **הערה על שמות מפתחות מטעים:** `housing_allowance_worker_before_retirement` / `..._after_retirement` (3,442 / 2,341) מתוייגים ב-`nii-constants.json` כ"מדור לצורך השלמת הכנסה", אבל בפועל משמשים כספי ההכנסה מעבודה שקובעים איזה שווי רכב פטור חל (כך גם ב-`vehicle-income-supplement.json`: `vehicleRules.workIncomeThreshold`). כדאי לזכור בעת התיקון.
@@ -73,8 +73,8 @@
 | [senior_rights/questionnaire-engine.js:1663](../senior_rights/questionnaire-engine.js#L1663) | קשיח (hard-coded) |  | const baseThreshold = vehicleRules.baseThreshold; // 46,138 |
 | [senior_rights/questionnaires/income-supplement-eligibility.json:228](../senior_rights/questionnaires/income-supplement-eligibility.json#L228) | קשיח בשאלון – ללא niiMapping | יתכן ולחברים בקיבוץ/מושב שיתופי זכאות להשלמת הכנסה | "baseThreshold": 46138, |
 | [senior_rights/questionnaires/vehicle-income-supplement.json:216](../senior_rights/questionnaires/vehicle-income-supplement.json#L216) | fallback בשאלון – נדרס מ-nii (niiMapping) | חישוב השפעת הרכב על תוספת הבטחת הכנסה | "baseThreshold": 46138, |
-| [senior_rights/senior_citizens_rights_2026.html:812](../senior_rights/senior_citizens_rights_2026.html#L812) | תוכן מוטמע (bake) – נגזר מ-data.js | 1. תנאי זכאות בסיסיים › גמלת השלמת הכנסה | …סים ורכב: בבעלות המבקש אין נכסים (מלבד דירת מגורים שבה גר המבוטח) או רכב מעל שווי מסוים (₪46,138). |
-| [senior_rights/senior_citizens_rights_2026.html:904](../senior_rights/senior_citizens_rights_2026.html#L904) | תוכן מוטמע (bake) – נגזר מ-data.js | 6. בעלות על רכב | שווי הרכב נמוך מ-₪46,138 (והוא הרכב היחיד). |
+| [senior_rights/senior_citizens_rights.html:812](../senior_rights/senior_citizens_rights.html#L812) | תוכן מוטמע (bake) – נגזר מ-data.js | 1. תנאי זכאות בסיסיים › גמלת השלמת הכנסה | …סים ורכב: בבעלות המבקש אין נכסים (מלבד דירת מגורים שבה גר המבוטח) או רכב מעל שווי מסוים (₪46,138). |
+| [senior_rights/senior_citizens_rights.html:904](../senior_rights/senior_citizens_rights.html#L904) | תוכן מוטמע (bake) – נגזר מ-data.js | 6. בעלות על רכב | שווי הרכב נמוך מ-₪46,138 (והוא הרכב היחיד). |
 | [senior_rights/senior_rights_full.html:1024](../senior_rights/senior_rights_full.html#L1024) | תוכן מוטמע (bake) – נגזר מ-data.js | א. קצבת זיקנה (אזרח ותיק) › 💰 גמלת השלמת הכנסה — זיקנה ושאירים | מבחן נכסים ורכב: בבעלות המבקש אין נכסים (מלבד דירת מגורים) או רכב מעל שווי (₪46,138). |
 | [senior_rights/senior_rights_full.html:1029](../senior_rights/senior_rights_full.html#L1029) | תוכן מוטמע (bake) – נגזר מ-data.js | ב. גמלת שאירים › 💰 גמלת השלמת הכנסה — זיקנה ושאירים | מבחן נכסים ורכב: אין נכסים (מלבד דירת מגורים) או רכב מעל שווי (₪46,138). |
 | [senior_rights/senior_rights_full.html:1218](../senior_rights/senior_rights_full.html#L1218) | תוכן מוטמע (bake) – נגזר מ-data.js | בעלות על רכב | שווי הרכב נמוך מ-₪46,138 (והוא הרכב היחיד). |
@@ -82,7 +82,7 @@
 **תובנות:**
 
 - **מקור האמת יחיד:** `nii-constants.json` שורה 788 (`vehicle_threshold_base`). שינוי שם + הרצת התהליכים לפי CLAUDE.md יעדכן את כל המופעים הדינמיים/המוטמעים.
-- **מופעים דינמיים** (`${c('vehicle_threshold_base')}`) ב-`senior-citizens-rights-2026-data.js` ו-`senior_rights_full_data.js` ובטבלת `financial-tables-and-definitions.html` — יתעדכנו אוטומטית, והעותקים המוטמעים ב-HTML יתעדכנו בהרצת `bake_static_content.py`.
+- **מופעים דינמיים** (`${c('vehicle_threshold_base')}`) ב-`senior-citizens-rights-data.js` ו-`senior_rights_full_data.js` ובטבלת `financial-tables-and-definitions.html` — יתעדכנו אוטומטית, והעותקים המוטמעים ב-HTML יתעדכנו בהרצת `bake_static_content.py`.
 - **קשיח — דורש תיקון ידני:** `faq-data.js` (שאלות "האם חסכונות או פיקדונות משפיעים על הזכאות?" ו"איך יודעים אם כדאי להגיש גם השלמת הכנסה...") — הסכום כתוב כמספר קבוע, ומשתקף גם ב-`faq.html` (שאינו ברשימת עמודי ה-bake).
 - **שאלונים:** `income-supplement-eligibility.json` ו-`vehicle-income-supplement.json` (`baseThreshold: 46138`) — ב-`vehicle-income-supplement.json` הערכים נדרסים בזמן ריצה מ-nii דרך `niiMapping` (שורות 229–235) — מספיק לעדכן ליתר ביטחון. **ב-`income-supplement-eligibility.json` ה-`niiMapping` (שורה 290) ממפה רק את `assetRules.baseRate` — כל ערכי הרכב שם (46,138 / 65,343 / 19,610 / 11,227 / 3,442 / 2,341) קשיחים ודורשים תיקון ידני** (או הוספת מיפוי). ב-`questionnaire-engine.js` המספר מופיע רק בהערות קוד; הלוגיקה עצמה קוראת `vehicleRules.baseThreshold`.
 - **שאלה מהותית לשלב הבא:** האם בטבלה החדשה עדיין קיימות שתי תקרות (מלאה/חלקית)? אם תקרת "גימלה מלאה" בוטלה לגמרי (ולא רק שונה סכומה), הניסוח "רכב מעל שווי (46,138)" בעמודים צריך שכתוב, ולא רק החלפת מספר — וגם הלוגיקה ב-`questionnaire-engine.js` (שורות ~1653–1663: עד 46,138 אין הפחתה; 46,138–65,343 הפחתה) תצטרך שינוי.
@@ -97,8 +97,8 @@
 | A | [senior_rights/faq.html:1886](../senior_rights/faq.html#L1886) | קשיח (hard-coded) | האם חסכונות או פיקדונות משפיעים על הזכאות? › איך זה עובד: | …: יש להבחין בין תקרת פטור זו לנכסים פיננסיים (41,528 ₪ ליחיד) לבין תקרת שווי הרכב הנפרדת (46,138 ₪) — ראו שאלה "איך יודעים אם כדאי להגיש גם השלמת הכנסה ולא רק קצבת זקנה". |
 | A | [senior_rights/faq.html:2140](../senior_rights/faq.html#L2140) | קשיח (hard-coded) | איך יודעים אם כדאי להגיש גם השלמת הכנסה ולא רק קצבת זקנה? › תנאי זכאות בסיסיים להשלמת הכנסה | … (מכל המקורות) אינן עולות על תקרה מסוימת מבחן נכסים ורכב - לא בבעלותו רכב ששוויו עולה על ₪46,138 (תקרת שווי רכב, נכון ל-2026), ולא נכסים פיננסיים העולים על תקרת הפטור (ראו "האם חסכונות א… |
 | A | [senior_rights/financial-tables-and-definitions.html:443](../senior_rights/financial-tables-and-definitions.html#L443) | תוכן מוטמע (bake) – נגזר מ-data.js | מבחן נכסים ורכב | תקרת שווי רכב לגימלה מלאה 46,138 |
-| A | [senior_rights/senior_citizens_rights_2026.html:812](../senior_rights/senior_citizens_rights_2026.html#L812) | תוכן מוטמע (bake) – נגזר מ-data.js | 1. תנאי זכאות בסיסיים › גמלת השלמת הכנסה | …סים ורכב: בבעלות המבקש אין נכסים (מלבד דירת מגורים שבה גר המבוטח) או רכב מעל שווי מסוים (₪46,138). |
-| A | [senior_rights/senior_citizens_rights_2026.html:904](../senior_rights/senior_citizens_rights_2026.html#L904) | תוכן מוטמע (bake) – נגזר מ-data.js | 6. בעלות על רכב | שווי הרכב נמוך מ-₪46,138 (והוא הרכב היחיד). |
+| A | [senior_rights/senior_citizens_rights.html:812](../senior_rights/senior_citizens_rights.html#L812) | תוכן מוטמע (bake) – נגזר מ-data.js | 1. תנאי זכאות בסיסיים › גמלת השלמת הכנסה | …סים ורכב: בבעלות המבקש אין נכסים (מלבד דירת מגורים שבה גר המבוטח) או רכב מעל שווי מסוים (₪46,138). |
+| A | [senior_rights/senior_citizens_rights.html:904](../senior_rights/senior_citizens_rights.html#L904) | תוכן מוטמע (bake) – נגזר מ-data.js | 6. בעלות על רכב | שווי הרכב נמוך מ-₪46,138 (והוא הרכב היחיד). |
 | A | [senior_rights/senior_rights_full.html:1024](../senior_rights/senior_rights_full.html#L1024) | תוכן מוטמע (bake) – נגזר מ-data.js | א. קצבת זיקנה (אזרח ותיק) › 💰 גמלת השלמת הכנסה — זיקנה ושאירים | מבחן נכסים ורכב: בבעלות המבקש אין נכסים (מלבד דירת מגורים) או רכב מעל שווי (₪46,138). |
 | A | [senior_rights/senior_rights_full.html:1029](../senior_rights/senior_rights_full.html#L1029) | תוכן מוטמע (bake) – נגזר מ-data.js | ב. גמלת שאירים › 💰 גמלת השלמת הכנסה — זיקנה ושאירים | מבחן נכסים ורכב: אין נכסים (מלבד דירת מגורים) או רכב מעל שווי (₪46,138). |
 | A | [senior_rights/senior_rights_full.html:1218](../senior_rights/senior_rights_full.html#L1218) | תוכן מוטמע (bake) – נגזר מ-data.js | בעלות על רכב | שווי הרכב נמוך מ-₪46,138 (והוא הרכב היחיד). |
@@ -303,10 +303,10 @@
 | [senior_rights/forms.html](../senior_rights/forms.html) | 2 |  |
 | [senior_rights/imputed_income_guide.html](../senior_rights/imputed_income_guide.html) | 3 | קבוצה ד׳ |
 | [senior_rights/nechut_vs_shairim.html](../senior_rights/nechut_vs_shairim.html) | 3 | מנוע הליבה (bake) |
-| [senior_rights/senior_citizens_rights_2026.html](../senior_rights/senior_citizens_rights_2026.html) | 14 | מנוע הליבה (bake) |
+| [senior_rights/senior_citizens_rights.html](../senior_rights/senior_citizens_rights.html) | 14 | מנוע הליבה (bake) |
 | [senior_rights/senior_rights_full.html](../senior_rights/senior_rights_full.html) | 32 | מנוע הליבה (bake) |
 | [senior_rights/sherutim_meiuchadim.html](../senior_rights/sherutim_meiuchadim.html) | 1 |  |
-| [senior_rights/survivors_benefits_guide_2026.html](../senior_rights/survivors_benefits_guide_2026.html) | 4 | קבוצה ד׳ |
+| [senior_rights/survivors_benefits_guide.html](../senior_rights/survivors_benefits_guide.html) | 4 | קבוצה ד׳ |
 
 #### `additional_guides/html/additional_guides_index.html` (3)
 
@@ -642,24 +642,24 @@
 | [688](../senior_rights/nechut_vs_shairim.html#L688) | השוואת יתרונות › ד. מענקים נלווים | ה. השלמת הכנסה |
 | [689](../senior_rights/nechut_vs_shairim.html#L689) | השוואת יתרונות › ה. השלמת הכנסה | ניתן לבחון תוספת השלמת הכנסה כאשר ההכנסה הכוללת נמוכה מהספים הקבועים. |
 
-#### `senior_rights/senior_citizens_rights_2026.html` (14)
+#### `senior_rights/senior_citizens_rights.html` (14)
 
 | שורה | הקשר | קטע |
 |---|---|---|
-| [6](../senior_rights/senior_citizens_rights_2026.html#L6) |  | (בתוך תג/מאפיין) …name="description" content="מדריך מקיף לזכויות אזרחים ותיקים בישראל לשנת 2026: קצבת זקנה, השלמת הכנסה, סיעוד, נכות, מענקים וקישורים למקורות רשמיים."> |
-| [721](../senior_rights/senior_citizens_rights_2026.html#L721) | מסמכים נדרשים לתביעה | … תעודת זהות, אישורים על תשלומי דמי ביטוח לאומי לאורך השנים, ותלושי שכר רלוונטיים. מסמכים להשלמת הכנסה תוספת השלמת הכנסה ניתנת למי שאין להם הכנסות נוספות מלבד הקצבה, או שהכנסתם נמוכה מסכום מסו… |
-| [725](../senior_rights/senior_citizens_rights_2026.html#L725) | מסמכים להשלמת הכנסה | ניתן להגיש את תביעת השלמת ההכנסה יחד עם תביעת קצבת אזרח ותיק, או בכל שלב מאוחר יותר כשההכנסה יורדת מתחת לסף הזכאות. גם כאן… |
-| [726](../senior_rights/senior_citizens_rights_2026.html#L726) | מסמכים להשלמת הכנסה | 💡 טיפ: ניתן להעלות את כל המסמכים הנ"ל - הן לתביעה הראשית והן לתביעת השלמת ההכנסה - דרך שירות שליחת המסמכים באתר האישי, במקום פקס או דואר, גם לאחר הגשת התביעה עצמה, כדי לא… |
-| [798](../senior_rights/senior_citizens_rights_2026.html#L798) | בדיקת זכאות אישית באתר | גמלת השלמת הכנסה |
-| [804](../senior_rights/senior_citizens_rights_2026.html#L804) | גמלת השלמת הכנסה | חוברת זו מרכזת את המידע העדכני ביותר (נכון לשנת 2026) בנושא תוספת השלמת הכנסה לקצבת אזרח ותיק. התוספת נועדה להבטיח הכנסה מינימלית לקיום בכבוד עבור מי שקצבת הזקנה שלו ו… |
-| [808](../senior_rights/senior_citizens_rights_2026.html#L808) | 1. תנאי זכאות בסיסיים › גמלת השלמת הכנסה | 1. תנאי זכאות בסיסיים כדי להיות זכאי להשלמת הכנסה, על המבקש לעמוד בארבעה תנאים מצטברים: |
-| [813](../senior_rights/senior_citizens_rights_2026.html#L813) | 1. תנאי זכאות בסיסיים › גמלת השלמת הכנסה | הערה: הכנסות או נכסים מעל התקרה, יתכן ויאפשרו קבלת השלמת הכנסה חלקית. |
-| [818](../senior_rights/senior_citizens_rights_2026.html#L818) | א. שני בני הזוג זכאים לקצבת אזרח ותיק › גמלת השלמת הכנסה | …י הזוג זכאים לקצבת אזרח ותיק כאשר שני בני הזוג מקבלים קצבה אישית, הם נחשבים כ"זוג" לעניין השלמת ההכנסה. |
-| [824](../senior_rights/senior_citizens_rights_2026.html#L824) | ב. רק אחד מבני הזוג זכאי לקצבת אזרח ותיק (והשני "בן זוג") › גמלת השלמת הכנסה | השלמת הכנסה: הזכאות תחושב לפי תעריף של זוג . |
-| [835](../senior_rights/senior_citizens_rights_2026.html#L835) | ב. רק אחד מבני הזוג זכאי לקצבת אזרח ותיק (והשני "בן זוג") › גמלת השלמת הכנסה | 3. סכומי הקצבה (קצבת אזרח ותיק + השלמת הכנסה) הסכומים להלן הם הסכומים הכוללים שהמבוטח יקבל (הקצבה הבסיסית + התוספת): |
-| [922](../senior_rights/senior_citizens_rights_2026.html#L922) | 8. הטבות נלוות לזכאים | 8. הטבות נלוות לזכאים קבלת השלמת הכנסה מקנה זכאות אוטומטית למגוון הטבות: |
-| [1134](../senior_rights/senior_citizens_rights_2026.html#L1134) | שירותי בריאות › הטבות נוספות | פטור מתשלום השתתפות עצמית (למקבלי השלמת הכנסה) |
-| [1168](../senior_rights/senior_citizens_rights_2026.html#L1168) | מוקדים ייעודיים › כתובות ומידע ליצירת קשר | מוקד השלמת הכנסה: *6050 שלוחה 4 |
+| [6](../senior_rights/senior_citizens_rights.html#L6) |  | (בתוך תג/מאפיין) …name="description" content="מדריך מקיף לזכויות אזרחים ותיקים בישראל לשנת 2026: קצבת זקנה, השלמת הכנסה, סיעוד, נכות, מענקים וקישורים למקורות רשמיים."> |
+| [721](../senior_rights/senior_citizens_rights.html#L721) | מסמכים נדרשים לתביעה | … תעודת זהות, אישורים על תשלומי דמי ביטוח לאומי לאורך השנים, ותלושי שכר רלוונטיים. מסמכים להשלמת הכנסה תוספת השלמת הכנסה ניתנת למי שאין להם הכנסות נוספות מלבד הקצבה, או שהכנסתם נמוכה מסכום מסו… |
+| [725](../senior_rights/senior_citizens_rights.html#L725) | מסמכים להשלמת הכנסה | ניתן להגיש את תביעת השלמת ההכנסה יחד עם תביעת קצבת אזרח ותיק, או בכל שלב מאוחר יותר כשההכנסה יורדת מתחת לסף הזכאות. גם כאן… |
+| [726](../senior_rights/senior_citizens_rights.html#L726) | מסמכים להשלמת הכנסה | 💡 טיפ: ניתן להעלות את כל המסמכים הנ"ל - הן לתביעה הראשית והן לתביעת השלמת ההכנסה - דרך שירות שליחת המסמכים באתר האישי, במקום פקס או דואר, גם לאחר הגשת התביעה עצמה, כדי לא… |
+| [798](../senior_rights/senior_citizens_rights.html#L798) | בדיקת זכאות אישית באתר | גמלת השלמת הכנסה |
+| [804](../senior_rights/senior_citizens_rights.html#L804) | גמלת השלמת הכנסה | חוברת זו מרכזת את המידע העדכני ביותר (נכון לשנת 2026) בנושא תוספת השלמת הכנסה לקצבת אזרח ותיק. התוספת נועדה להבטיח הכנסה מינימלית לקיום בכבוד עבור מי שקצבת הזקנה שלו ו… |
+| [808](../senior_rights/senior_citizens_rights.html#L808) | 1. תנאי זכאות בסיסיים › גמלת השלמת הכנסה | 1. תנאי זכאות בסיסיים כדי להיות זכאי להשלמת הכנסה, על המבקש לעמוד בארבעה תנאים מצטברים: |
+| [813](../senior_rights/senior_citizens_rights.html#L813) | 1. תנאי זכאות בסיסיים › גמלת השלמת הכנסה | הערה: הכנסות או נכסים מעל התקרה, יתכן ויאפשרו קבלת השלמת הכנסה חלקית. |
+| [818](../senior_rights/senior_citizens_rights.html#L818) | א. שני בני הזוג זכאים לקצבת אזרח ותיק › גמלת השלמת הכנסה | …י הזוג זכאים לקצבת אזרח ותיק כאשר שני בני הזוג מקבלים קצבה אישית, הם נחשבים כ"זוג" לעניין השלמת ההכנסה. |
+| [824](../senior_rights/senior_citizens_rights.html#L824) | ב. רק אחד מבני הזוג זכאי לקצבת אזרח ותיק (והשני "בן זוג") › גמלת השלמת הכנסה | השלמת הכנסה: הזכאות תחושב לפי תעריף של זוג . |
+| [835](../senior_rights/senior_citizens_rights.html#L835) | ב. רק אחד מבני הזוג זכאי לקצבת אזרח ותיק (והשני "בן זוג") › גמלת השלמת הכנסה | 3. סכומי הקצבה (קצבת אזרח ותיק + השלמת הכנסה) הסכומים להלן הם הסכומים הכוללים שהמבוטח יקבל (הקצבה הבסיסית + התוספת): |
+| [922](../senior_rights/senior_citizens_rights.html#L922) | 8. הטבות נלוות לזכאים | 8. הטבות נלוות לזכאים קבלת השלמת הכנסה מקנה זכאות אוטומטית למגוון הטבות: |
+| [1134](../senior_rights/senior_citizens_rights.html#L1134) | שירותי בריאות › הטבות נוספות | פטור מתשלום השתתפות עצמית (למקבלי השלמת הכנסה) |
+| [1168](../senior_rights/senior_citizens_rights.html#L1168) | מוקדים ייעודיים › כתובות ומידע ליצירת קשר | מוקד השלמת הכנסה: *6050 שלוחה 4 |
 
 #### `senior_rights/senior_rights_full.html` (32)
 
@@ -704,14 +704,14 @@
 |---|---|---|
 | [647](../senior_rights/sherutim_meiuchadim.html#L647) | 6. השפעת קצבת שירותים מיוחדים על הבטחת הכנסה | …סה (חוק הבטחת הכנסה). לעומת זאת, יש להיזהר מבלבול מול תוכניות אחרות (כגון קצבת אזרח ותיק והשלמת הכנסה לגיל השלישי) — שם כללי ההכנסה עשויים להיות שונים, ומומלץ לבדוק לגופו של כל מקרה. |
 
-#### `senior_rights/survivors_benefits_guide_2026.html` (4)
+#### `senior_rights/survivors_benefits_guide.html` (4)
 
 | שורה | הקשר | קטע |
 |---|---|---|
-| [1106](../senior_rights/survivors_benefits_guide_2026.html#L1106) | תוספת ותק | תוספת השלמת הכנסה ומענק חימום |
-| [1111](../senior_rights/survivors_benefits_guide_2026.html#L1111) | תוספת השלמת הכנסה ומענק חימום | אלמן/ה שהכנסתם נמוכה עשויים לקבל תוספת השלמת הכנסה על פי חוק הבטחת הכנסה, שנועדה להבטיח הכנסה מינימלית. |
-| [1113](../senior_rights/survivors_benefits_guide_2026.html#L1113) | תוספת השלמת הכנסה ומענק חימום | אלמן/ה שיש עמם ילד עד גיל 20 הלומד במוסד חינוכי – אינם זכאים לתוספת השלמת הכנסה בעד אותו ילד. |
-| [1126](../senior_rights/survivors_benefits_guide_2026.html#L1126) | תוספת השלמת הכנסה ומענק חימום | מקבל תוספת השלמת הכנסה לקצבה באחד החודשים: אוקטובר, נובמבר או דצמבר |
+| [1106](../senior_rights/survivors_benefits_guide.html#L1106) | תוספת ותק | תוספת השלמת הכנסה ומענק חימום |
+| [1111](../senior_rights/survivors_benefits_guide.html#L1111) | תוספת השלמת הכנסה ומענק חימום | אלמן/ה שהכנסתם נמוכה עשויים לקבל תוספת השלמת הכנסה על פי חוק הבטחת הכנסה, שנועדה להבטיח הכנסה מינימלית. |
+| [1113](../senior_rights/survivors_benefits_guide.html#L1113) | תוספת השלמת הכנסה ומענק חימום | אלמן/ה שיש עמם ילד עד גיל 20 הלומד במוסד חינוכי – אינם זכאים לתוספת השלמת הכנסה בעד אותו ילד. |
+| [1126](../senior_rights/survivors_benefits_guide.html#L1126) | תוספת השלמת הכנסה ומענק חימום | מקבל תוספת השלמת הכנסה לקצבה באחד החודשים: אוקטובר, נובמבר או דצמבר |
 
 ### ב. קובצי נתונים / JS / שאלונים שמזינים את העמודים
 
@@ -724,7 +724,7 @@
 | [senior_rights/data/important-links.json](../senior_rights/data/important-links.json) | 1 |  |
 | [senior_rights/data/nechut-vs-shairim-data.js](../senior_rights/data/nechut-vs-shairim-data.js) | 3 |  |
 | [senior_rights/data/nii-constants.json](../senior_rights/data/nii-constants.json) | 35 |  |
-| [senior_rights/data/senior-citizens-rights-2026-data.js](../senior_rights/data/senior-citizens-rights-2026-data.js) | 14 |  |
+| [senior_rights/data/senior-citizens-rights-data.js](../senior_rights/data/senior-citizens-rights-data.js) | 14 |  |
 | [senior_rights/data/senior_rights_full_data.js](../senior_rights/data/senior_rights_full_data.js) | 33 |  |
 | [senior_rights/questionnaire-engine.js](../senior_rights/questionnaire-engine.js) | 3 |  |
 | [senior_rights/questionnaires/child-definition.json](../senior_rights/questionnaires/child-definition.json) | 4 |  |
@@ -1010,24 +1010,24 @@
 | [870](../senior_rights/data/nii-constants.json#L870) | דמי כיס למאושפזים — ללא השלמת הכנסה (36% מקצבה בסיסית) | "label": "דמי כיס למאושפזים — ללא השלמת הכנסה (36% מקצבה בסיסית)", |
 | [878](../senior_rights/data/nii-constants.json#L878) | מענק חימום שנתי לאזרחים ותיקים עם השלמת הכנסה | "label": "מענק חימום שנתי לאזרחים ותיקים עם השלמת הכנסה", |
 
-#### `senior_rights/data/senior-citizens-rights-2026-data.js` (14)
+#### `senior_rights/data/senior-citizens-rights-data.js` (14)
 
 | שורה | הקשר | קטע |
 |---|---|---|
-| [226](../senior_rights/data/senior-citizens-rights-2026-data.js#L226) | מסמכים נדרשים לתביעה | מסמכים להשלמת הכנסה |
-| [227](../senior_rights/data/senior-citizens-rights-2026-data.js#L227) | מסמכים להשלמת הכנסה | תוספת השלמת הכנסה ניתנת למי שאין להם הכנסות נוספות מלבד הקצבה, או שהכנסתם נמוכה מסכום מסוים. יש למלא טופס ת… |
-| [233](../senior_rights/data/senior-citizens-rights-2026-data.js#L233) | מסמכים להשלמת הכנסה | ניתן להגיש את תביעת השלמת ההכנסה יחד עם תביעת קצבת אזרח ותיק, או בכל שלב מאוחר יותר כשההכנסה יורדת מתחת לסף הזכאות. גם כאן… |
-| [235](../senior_rights/data/senior-citizens-rights-2026-data.js#L235) | מסמכים להשלמת הכנסה | 💡 טיפ: ניתן להעלות את כל המסמכים הנ"ל - הן לתביעה הראשית והן לתביעת השלמת ההכנסה - דרך שירות שליחת המסמכים באתר האישי, במקום פקס או דואר, גם לאחר הגשת התביעה עצמה, כדי לא… |
-| [286](../senior_rights/data/senior-citizens-rights-2026-data.js#L286) | בדיקת זכאות אישית באתר | title: "גמלת השלמת הכנסה", |
-| [292](../senior_rights/data/senior-citizens-rights-2026-data.js#L292) | בדיקת זכאות אישית באתר | חוברת זו מרכזת את המידע העדכני ביותר (נכון לשנת 2026) בנושא תוספת השלמת הכנסה לקצבת אזרח ותיק. התוספת נועדה להבטיח הכנסה מינימלית לקיום בכבוד עבור מי שקצבת הזקנה שלו ו… |
-| [297](../senior_rights/data/senior-citizens-rights-2026-data.js#L297) | 1. תנאי זכאות בסיסיים | כדי להיות זכאי להשלמת הכנסה, על המבקש לעמוד בארבעה תנאים מצטברים: |
-| [303](../senior_rights/data/senior-citizens-rights-2026-data.js#L303) | 1. תנאי זכאות בסיסיים | הערה: הכנסות או נכסים מעל התקרה, יתכן ויאפשרו קבלת השלמת הכנסה חלקית. |
-| [309](../senior_rights/data/senior-citizens-rights-2026-data.js#L309) | א. שני בני הזוג זכאים לקצבת אזרח ותיק | כאשר שני בני הזוג מקבלים קצבה אישית, הם נחשבים כ"זוג" לעניין השלמת ההכנסה. |
-| [320](../senior_rights/data/senior-citizens-rights-2026-data.js#L320) | ב. רק אחד מבני הזוג זכאי לקצבת אזרח ותיק (והשני "בן זוג") | השלמת הכנסה: הזכאות תחושב לפי תעריף של זוג . |
-| [323](../senior_rights/data/senior-citizens-rights-2026-data.js#L323) | ב. רק אחד מבני הזוג זכאי לקצבת אזרח ותיק (והשני "בן זוג") | 3. סכומי הקצבה (קצבת אזרח ותיק + השלמת הכנסה) |
-| [411](../senior_rights/data/senior-citizens-rights-2026-data.js#L411) | 8. הטבות נלוות לזכאים | קבלת השלמת הכנסה מקנה זכאות אוטומטית למגוון הטבות: |
-| [607](../senior_rights/data/senior-citizens-rights-2026-data.js#L607) | שירותי בריאות | פטור מתשלום השתתפות עצמית (למקבלי השלמת הכנסה) |
-| [637](../senior_rights/data/senior-citizens-rights-2026-data.js#L637) | מוקדים ייעודיים | מוקד השלמת הכנסה: *6050 שלוחה 4 |
+| [226](../senior_rights/data/senior-citizens-rights-data.js#L226) | מסמכים נדרשים לתביעה | מסמכים להשלמת הכנסה |
+| [227](../senior_rights/data/senior-citizens-rights-data.js#L227) | מסמכים להשלמת הכנסה | תוספת השלמת הכנסה ניתנת למי שאין להם הכנסות נוספות מלבד הקצבה, או שהכנסתם נמוכה מסכום מסוים. יש למלא טופס ת… |
+| [233](../senior_rights/data/senior-citizens-rights-data.js#L233) | מסמכים להשלמת הכנסה | ניתן להגיש את תביעת השלמת ההכנסה יחד עם תביעת קצבת אזרח ותיק, או בכל שלב מאוחר יותר כשההכנסה יורדת מתחת לסף הזכאות. גם כאן… |
+| [235](../senior_rights/data/senior-citizens-rights-data.js#L235) | מסמכים להשלמת הכנסה | 💡 טיפ: ניתן להעלות את כל המסמכים הנ"ל - הן לתביעה הראשית והן לתביעת השלמת ההכנסה - דרך שירות שליחת המסמכים באתר האישי, במקום פקס או דואר, גם לאחר הגשת התביעה עצמה, כדי לא… |
+| [286](../senior_rights/data/senior-citizens-rights-data.js#L286) | בדיקת זכאות אישית באתר | title: "גמלת השלמת הכנסה", |
+| [292](../senior_rights/data/senior-citizens-rights-data.js#L292) | בדיקת זכאות אישית באתר | חוברת זו מרכזת את המידע העדכני ביותר (נכון לשנת 2026) בנושא תוספת השלמת הכנסה לקצבת אזרח ותיק. התוספת נועדה להבטיח הכנסה מינימלית לקיום בכבוד עבור מי שקצבת הזקנה שלו ו… |
+| [297](../senior_rights/data/senior-citizens-rights-data.js#L297) | 1. תנאי זכאות בסיסיים | כדי להיות זכאי להשלמת הכנסה, על המבקש לעמוד בארבעה תנאים מצטברים: |
+| [303](../senior_rights/data/senior-citizens-rights-data.js#L303) | 1. תנאי זכאות בסיסיים | הערה: הכנסות או נכסים מעל התקרה, יתכן ויאפשרו קבלת השלמת הכנסה חלקית. |
+| [309](../senior_rights/data/senior-citizens-rights-data.js#L309) | א. שני בני הזוג זכאים לקצבת אזרח ותיק | כאשר שני בני הזוג מקבלים קצבה אישית, הם נחשבים כ"זוג" לעניין השלמת ההכנסה. |
+| [320](../senior_rights/data/senior-citizens-rights-data.js#L320) | ב. רק אחד מבני הזוג זכאי לקצבת אזרח ותיק (והשני "בן זוג") | השלמת הכנסה: הזכאות תחושב לפי תעריף של זוג . |
+| [323](../senior_rights/data/senior-citizens-rights-data.js#L323) | ב. רק אחד מבני הזוג זכאי לקצבת אזרח ותיק (והשני "בן זוג") | 3. סכומי הקצבה (קצבת אזרח ותיק + השלמת הכנסה) |
+| [411](../senior_rights/data/senior-citizens-rights-data.js#L411) | 8. הטבות נלוות לזכאים | קבלת השלמת הכנסה מקנה זכאות אוטומטית למגוון הטבות: |
+| [607](../senior_rights/data/senior-citizens-rights-data.js#L607) | שירותי בריאות | פטור מתשלום השתתפות עצמית (למקבלי השלמת הכנסה) |
+| [637](../senior_rights/data/senior-citizens-rights-data.js#L637) | מוקדים ייעודיים | מוקד השלמת הכנסה: *6050 שלוחה 4 |
 
 #### `senior_rights/data/senior_rights_full_data.js` (33)
 
@@ -1344,14 +1344,14 @@
 | [142](../support_files/files/hamburger_accordion_improvment_documentation.md#L142) | עץ אקורדיונים: `senior_rights/senior_rights_full.html` | │ ▸ הטבות נלוות להשלמת הכנסה [is-benefits] |
 | [166](../support_files/files/hamburger_accordion_improvment_documentation.md#L166) | עץ אקורדיונים: `senior_rights/senior_rights_full.html` | │ │ ▸ ב.5 — תוספת השלמת הכנסה [su-b5] |
 | [198](../support_files/files/hamburger_accordion_improvment_documentation.md#L198) | עץ אקורדיונים: `senior_rights/senior_rights_full.html` | │ │ │ ▸ ב. קצבת זיקנה עם השלמת הכנסה [su-i4b] |
-| [280](../support_files/files/hamburger_accordion_improvment_documentation.md#L280) | עץ אקורדיונים: `senior_rights/survivors_benefits_guide_2026.html` | │ ▸ תוספת השלמת הכנסה ומענק חימום |
+| [280](../support_files/files/hamburger_accordion_improvment_documentation.md#L280) | עץ אקורדיונים: `senior_rights/survivors_benefits_guide.html` | │ ▸ תוספת השלמת הכנסה ומענק חימום |
 | [432](../support_files/files/hamburger_accordion_improvment_documentation.md#L432) | עץ אקורדיונים: `senior_rights/data/data_202601.html` | ▸ ה. השלמת הכנסה ליתומים משני הורים או לילד נטוש [עלה] |
 | [433](../support_files/files/hamburger_accordion_improvment_documentation.md#L433) | עץ אקורדיונים: `senior_rights/data/data_202601.html` | ▸ ו. השלמת הכנסה — מבוטחים בגילאי פרישה [עלה] |
 | [435](../support_files/files/hamburger_accordion_improvment_documentation.md#L435) | עץ אקורדיונים: `senior_rights/data/data_202601.html` | ▸ ח. מדדי זכאות להשלמת הכנסה [עלה] |
 | [436](../support_files/files/hamburger_accordion_improvment_documentation.md#L436) | עץ אקורדיונים: `senior_rights/data/data_202601.html` | ▸ ט. הסכום הקובע לעניין השלמת הכנסה [עלה] |
 | [460](../support_files/files/hamburger_accordion_improvment_documentation.md#L460) | סוג 2 — אקורדיונים נטענים דינמית מ-JS (אין ID סטטי ב-HTML) | ¦ דוגמאות - קצבת זיקנה והשלמת הכנסה ¦ senior_rights/sampels.html ¦ sampels_app.js + sampels_questions.json ¦ |
 | [516](../support_files/files/hamburger_accordion_improvment_documentation.md#L516) | 1. `senior_rights_full_data.js` — הוספת ~80 מזהי `id` לכותרות עלים | ¦ גמלת השלמת הכנסה ¦ `is-` ¦ is-cond-a, is-cond-b, is-couple-a, is-couple-b, is-max-oldage, is-max-survivors… |
-| [1138](../support_files/files/hamburger_accordion_improvment_documentation.md#L1138) | 3. `survivors_benefits_guide_2026.html` — 4 אקורדיונים ראשיים | ¦ סכומי הקצבה 2026 ¦ `children: [ קצבה לאלמן/ה, קצבה ליתומים, תוספת ותק, תוספת השלמת הכנסה ]` ¦ `href: ...#sv-amounts` ¦ |
+| [1138](../support_files/files/hamburger_accordion_improvment_documentation.md#L1138) | 3. `survivors_benefits_guide.html` — 4 אקורדיונים ראשיים | ¦ סכומי הקצבה 2026 ¦ `children: [ קצבה לאלמן/ה, קצבה ליתומים, תוספת ותק, תוספת השלמת הכנסה ]` ¦ `href: ...#sv-amounts` ¦ |
 | [1324](../support_files/files/hamburger_accordion_improvment_documentation.md#L1324) | 1. `financial-tables-and-definitions.html` | income_supplement: { title: 'השלמת הכנסה', icon: '💰' }, |
 | [1368](../support_files/files/hamburger_accordion_improvment_documentation.md#L1368) | 1. `financial-tables-and-definitions.html` | { text: 'השלמת הכנסה', href: bp + 'senior_rights/financial-tables-and-definitions.html#income_supplement' }, |
 | [1663](../support_files/files/hamburger_accordion_improvment_documentation.md#L1663) | 8א — הוספת אקורדיון "מחשבונים וכלים" | ¦ בדיקת זכאות להשלמת הכנסה ¦ `questionnaire.html?id=income-supplement-eligibility` ¦ |

@@ -32,6 +32,10 @@ python BTL/support_files/senior_rights/scripts/run_nii_pipeline.py
 
 **שאלוני `questionnaires/*.json` — `niiMapping` (עודכן 12.12.2026):** המנוע (`applyNiiMapping()` ב-`questionnaire-engine.js`) דורס בזמן טעינה כל שדה ב-`calculationRules` לפי `niiMapping` — הערך הקשיח ב-JSON הוא רק גיבוי אם `nii-constants.json` לא נטען. ערך במיפוי הוא שם מפתח, **או** `{"expr": "key_a - key_b"}` — נוסחה חשבונית פשוטה על מפתחות (`evalNiiExpr()`; רק שמות מפתחות, מספרים ו-`+ - * / ( )`). ב-`income-supplement-eligibility.json` מחוברים כעת כל הסכומים: 18 תקרות השלמת ההכנסה (NII-026–043), הפטורים מפנסיה/עבודה, פטורי החסכונות, ומדרגות ההכנסה הרעיונית (`tier1 = סף ביניים − 117,173`, `tier2 = תקרה עליונה − סף ביניים`, שיעורים = NII-066–068 ÷ 100). אותן מדרגות ושיעורים מחוברים גם ב-`imputed-income-calculator.json`. **לא מחוברים במכוון:** שיעור הקיזוז 60% — לפי החלטת יאיר (12.12.2026) **לא להוסיף אותו ל-`nii-constants.json`**; וטקסטי `description` שבתוך `calculationRules` (לא מוצגים למשתמש).
 
+### שמות קבצים בלי שנה — 19.12.2026
+
+עמודים ומסמכים ציבוריים **לא** מקבלים שנה בשם הקובץ (השם נשאר קבוע משנה לשנה; השנה שאליה המידע מעודכן נכתבת בתוכן). ב-19.12.2026 שונו: `senior_citizens_rights_2026.html` → `senior_citizens_rights.html`, `survivors_benefits_guide_2026.html` → `survivors_benefits_guide.html`, `data/senior-citizens-rights-2026-data.js` → `data/senior-citizens-rights-data.js`, ושני קובצי PDF ב-`additional_guides/data/` (`נכות מול שאירים.pdf`, `זכויות_אזרחים_ותיקים_לאחר אשפוז.pdf`). הכתובות הישנות מופנות ב-301 ב-`_redirects`. **חריגים במכוון:** `data/data_YYYYMM.html` (העתק של חוזר מסוים — לכל שנה עמוד חדש), קובצי החוזרים תחת `circulars/`, ותיקיית הארכיון `support_files/files/`. מפתח `cpi_rate_2026` ושם הקבוע `SENIOR_RIGHTS_2026_DATA` לא שונו (שמות פנימיים, לא כתובות).
+
 ### עדכון שנתי מחוזר שיעורי התשלום (ינואר) — נוסף 12.12.2026
 
 עד לתאריך זה לא היה תהליך מתועד לעדכון מהחוזר — הערכים הוקלדו ידנית ל-`nii-constants.json` (כך נכנסה טעות ההקלדה של החוזר עצמו, 2,874 במקום 3,000 ליחיד + 2 ילדים, NII-005). התהליך החדש, עם הוראות מלאות ב-`BTL/support_files/senior_rights/circulars/README.md`:
@@ -120,7 +124,7 @@ python BTL/support_files/senior_rights/scripts/add_canonical_links.py
 - **שאלון הרכב נפתח משני מקומות:** כניסה ישירה (`questionnaire.html?id=vehicle-income-supplement`) או כתת-שאלון מתוך `?id=income-supplement-eligibility`. בכניסה דרך שאלון הזכאות, כפתור החזרה מעביר את כל תוצאת החישוב כתשובה מוסתרת `q7_vehicle_calc` (פרמטר שלישי חדש `extraAnswers` ב-`returnFromSubQuestionnaire()`), וסיכום הזכאות מציג אותה כמו שהיא.
 - **גיל פרישה בכניסה דרך שאלון הזכאות:** ה-transform `retirement_age` ממלא "כן" אוטומטית רק ל"70-80"/"מעל 80"; למי שבחר "עד גיל 70" השאלה "האם אתה או בן/בת זוגך הגעתם לגיל פרישה?" מוצגת (קודם מולא "לא" — שגוי לבני 67-69 ולנשים מגיל 62-65).
 - שאלונים: נמחק `baseThreshold` משניהם; ב-`income-supplement-eligibility.json` נשארו רק `deductions.high_income_worker`/`other`, ונוסף `niiMapping` לכל ערכי הרכב (קודם היו קשיחים שם).
-- טקסטים: `senior-citizens-rights-2026-data.js`, `senior_rights_full_data.js` (נבנו מחדש ב-bake), `faq-data.js` + `faq.html` (**65,343 כתוב שם כמספר קשיח** — לעדכן ידנית אם ישתנה), טבלת "מבחן נכסים ורכב" ב-`financial-tables-and-definitions.html` (נמחקה שורת 46,138, "שווי רכב פטור" → "קיזוז משווי רכב"), קישור השאלון ב-`BTL/index.html`.
+- טקסטים: `senior-citizens-rights-data.js`, `senior_rights_full_data.js` (נבנו מחדש ב-bake), `faq-data.js` + `faq.html` (**65,343 כתוב שם כמספר קשיח** — לעדכן ידנית אם ישתנה), טבלת "מבחן נכסים ורכב" ב-`financial-tables-and-definitions.html` (נמחקה שורת 46,138, "שווי רכב פטור" → "קיזוז משווי רכב"), קישור השאלון ב-`BTL/index.html`.
 - קטלוג המופעים המלא (לפני התיקון) + סעיף סטטוס: `BTL/files/income_supplement_catalog.md`.
 
 **בדיקה:** 8 תרחישים בדפדפן (Playwright) — שני מסלולי הכניסה, עובד/לא עובד, לפני/מגיל פרישה, רכב מתחת לקיזוז, בין הקיזוז ל-65,343, ומעל 65,343 — כולם עברו, בלי שגיאות JS, ושני המסכים זהים. הורצו כל תהליכי העדכון מסעיף NII (bake ל-7 עמודים, sync+check לקבוצה ד׳, `build_ai_summary.py`, `build_search_index.py`).
@@ -238,7 +242,7 @@ python BTL/support_files/senior_rights/scripts/bake_static_content.py <page.html
 **8 עמודים ידועים עם תוכן מוטמע בשיטה הזו — יש להריץ על כולם אחרי כל עדכון** (`nursing_care_benefit_guide.html` נוסף לרשימה ב-12.12.2026 — עמוד פיילוט שמשתמש בערכי NII ולא היה ברשימה):
 ```
 nechut_vs_shairim.html
-senior_citizens_rights_2026.html
+senior_citizens_rights.html
 nursing_home_guide.html
 senior_rights_full.html
 financial-tables-and-definitions.html
@@ -267,7 +271,7 @@ python BTL/support_files/senior_rights/scripts/check_nii_values_sync.py <page.ht
 ```
 imputed_income_guide.html
 old_pension_income_test_full_guide.html
-survivors_benefits_guide_2026.html
+survivors_benefits_guide.html
 women_transition_benefit_guide.html
 sherutim_meiuchadim.html
 ```
@@ -326,7 +330,7 @@ additional_guides/html/oved_zar_bituach_leumi.html
 
 באתר קיימות כרגע שלוש צורות בנייה שונות לעמודי מדריך (התגלה בבדיקת מבנה מפורטת). כדי לא להוסיף צורה רביעית בכל פעם, יש לפעול לפי הכללים הבאים:
 
-1. **ברירת המחדל היא תבנית הפיילוט, תמיד.** עמוד חדש נבנה לפי המבנה של `BTL/senior_rights/nechut_vs_shairim.html` / `BTL/senior_rights/senior_citizens_rights_2026.html`, אלא אם יש סיבה טכנית מפורשת שלא (ראו סעיף 5).
+1. **ברירת המחדל היא תבנית הפיילוט, תמיד.** עמוד חדש נבנה לפי המבנה של `BTL/senior_rights/nechut_vs_shairim.html` / `BTL/senior_rights/senior_citizens_rights.html`, אלא אם יש סיבה טכנית מפורשת שלא (ראו סעיף 5).
 
 2. **מבנה קובץ הנתונים:** קובץ נפרד `BTL/senior_rights/data/<שם-עמוד>-data.js` בצורה:
    ```
@@ -365,7 +369,7 @@ python BTL/support_files/senior_rights/scripts/build_search_index.py
 
 **חובה לטעון את `accordion-search-nav.js` בכל עמוד שרוצים שתוצאת-תוכן תוביל אליו בפועל (לא רק תיאונדקס):**
 - משפחת `additional_guides` (16 עמודים עם אקורדיונים): כבר טוענים אותו כברירת מחדל (ראו הסעיף הבא, `accordion-widget.js`) — פועל אוטומטית, כי התוכן שם סטטי וכבר קיים ב-DOM כשהתג נטען.
-- משפחות הפיילוט / config+embedded: תוכן נבנה דינמית ב-JS, אז טעינת הקובץ לבד לא מספיקה — צריך גם קריאה מפורשת ל-`openFromPath();` מיד אחרי `openFromHash();` הקיים בקוד הבנייה של העמוד עצמו (בדיוק כמו שמוסיפים `window.addEventListener('hashchange', openFromHash)`). **מחובר כך בכל 13 העמודים המאונדקסים משתי המשפחות** (לא רק 2 עמודי בדיקה כמו בגרסה הראשונה — תוקן 28.07.2026 אחרי שמשתמש דיווח בפועל שקליק על תוצאת-תוכן מ-`faq.html` פתח רק את העמוד, בלי לפתוח את האקורדיון, כי `faq.html` (וכל שאר עמודי שתי המשפחות חוץ מ-2 עמודי הבדיקה המקוריים) עדיין לא היו מחוברים): `nechut_vs_shairim.html`, `senior_citizens_rights_2026.html`, `nursing_home_guide.html`, `senior_rights_full.html`, `financial-tables-and-definitions.html`, `faq.html`, `old_pension_income_test_full_guide.html`, `survivors_benefits_guide_2026.html`, `women_transition_benefit_guide.html`, `nursing_care_benefit_guide.html` (נוסף 12.08.2026, לא תועד ברשימה הזו עד עכשיו — תוקן 18.08.2026), `hospital_supervision_guide.html` (נוסף 18.08.2026) — כולם תחת `senior_rights/`, ו-`new_immigrants/gimlat_zikna_meyuchedet.html`, `new_immigrants/international_treaties.html`. `imputed_income_guide.html` לא כלול ברשימה — אין לו אקורדיונים בכלל (מבנה `.content-section` שטוח), אז גם לא נכנס לאינדקס. **כדי להוסיף עמוד חדש לאחת משתי המשפחות** — להוסיף `<script src="data/accordion-search-nav.js"></script>` (נתיב יחסי בהתאם לעומק התיקייה, כמו `nii-constants.json`) ואת שורת הקריאה ל-`openFromPath()` ליד `openFromHash()` הקיים, בדיוק לפי התבנית בכל 13 העמודים למעלה.
+- משפחות הפיילוט / config+embedded: תוכן נבנה דינמית ב-JS, אז טעינת הקובץ לבד לא מספיקה — צריך גם קריאה מפורשת ל-`openFromPath();` מיד אחרי `openFromHash();` הקיים בקוד הבנייה של העמוד עצמו (בדיוק כמו שמוסיפים `window.addEventListener('hashchange', openFromHash)`). **מחובר כך בכל 13 העמודים המאונדקסים משתי המשפחות** (לא רק 2 עמודי בדיקה כמו בגרסה הראשונה — תוקן 28.07.2026 אחרי שמשתמש דיווח בפועל שקליק על תוצאת-תוכן מ-`faq.html` פתח רק את העמוד, בלי לפתוח את האקורדיון, כי `faq.html` (וכל שאר עמודי שתי המשפחות חוץ מ-2 עמודי הבדיקה המקוריים) עדיין לא היו מחוברים): `nechut_vs_shairim.html`, `senior_citizens_rights.html`, `nursing_home_guide.html`, `senior_rights_full.html`, `financial-tables-and-definitions.html`, `faq.html`, `old_pension_income_test_full_guide.html`, `survivors_benefits_guide.html`, `women_transition_benefit_guide.html`, `nursing_care_benefit_guide.html` (נוסף 12.08.2026, לא תועד ברשימה הזו עד עכשיו — תוקן 18.08.2026), `hospital_supervision_guide.html` (נוסף 18.08.2026) — כולם תחת `senior_rights/`, ו-`new_immigrants/gimlat_zikna_meyuchedet.html`, `new_immigrants/international_treaties.html`. `imputed_income_guide.html` לא כלול ברשימה — אין לו אקורדיונים בכלל (מבנה `.content-section` שטוח), אז גם לא נכנס לאינדקס. **כדי להוסיף עמוד חדש לאחת משתי המשפחות** — להוסיף `<script src="data/accordion-search-nav.js"></script>` (נתיב יחסי בהתאם לעומק התיקייה, כמו `nii-constants.json`) ואת שורת הקריאה ל-`openFromPath()` ליד `openFromHash()` הקיים, בדיוק לפי התבנית בכל 13 העמודים למעלה.
 
 **`accordion-widget.js` — חולץ מ-16 עמודי `additional_guides` (28.07.2026):** עד לתאריך זה כל אחד מ-16 עמודי המשפחה הכיל עותק מודבק בנפרד (byte-identical) של `toggleAcc()` + מאזין קליק גלובלי לתתי-אקורדיונים + `openMenu()`/`closeMenu()` לתפריט הצד. חולץ לקובץ משותף יחיד, `BTL/senior_rights/data/accordion-widget.js` — כל 16 העמודים טוענים אותו עכשיו (`<script src="../../senior_rights/data/accordion-widget.js">`) במקום את הבלוק המודבק. **בכוונה לא נטען במשפחות הפיילוט/config+embedded** — הן כבר מצרפות מאזין קליק נפרד לכל כותרת תת-אקורדיון בעצמן (`initAccordions()`/`processNestedHeadings()`); טעינת מאזין-קליק גלובלי נוסף מ-`accordion-widget.js` שם הייתה גורמת לטריגר כפול (פתיחה-וסגירה מיידית באותה לחיצה). זה הסיכון שבגללו `accordion-search-nav.js` (הקובץ שכן משותף לכל שלוש המשפחות) **לא** נוגע בכלל בטיפול קליקים — רק בחילוץ אינדקס ובניווט `openFromPath()`.
 

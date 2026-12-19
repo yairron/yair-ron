@@ -99,7 +99,7 @@
 
 #### מסלול 1: מדריכי HTML (guides)
 
-כל דף HTML (`nursing_home_guide.html`, `survivors_benefits_guide_2026.html` וכו') טוען את הקובץ בעצמו עם `fetch`:
+כל דף HTML (`nursing_home_guide.html`, `survivors_benefits_guide.html` וכו') טוען את הקובץ בעצמו עם `fetch`:
 
 ```javascript
 const response = await fetch('../data/nii-constants.json');

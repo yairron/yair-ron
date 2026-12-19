@@ -92,13 +92,13 @@ const PATH_DESCRIPTIONS = {
     'מדריך מפורט לסיוע במימון בית אבות לאזרחים ותיקים: גופים מממנים, תנאי זכאות והליך הגשת בקשה.',
   'senior_rights/old_pension_income_test_full_guide.html':
     'מדריך מלא לחישוב זכאות וסכום קצבת זקנה חלקית לפי מבחן הכנסות (עבודה ונכסים), כולל דוגמאות חישוב ותקרות הכנסה מדויקות.',
-  'senior_rights/senior_citizens_rights_2026.html':
+  'senior_rights/senior_citizens_rights.html':
     'מדריך מקיף לזכויות אזרחים ותיקים בישראל לשנת 2026: קצבת זקנה, השלמת הכנסה, סיעוד, נכות, מענקים וקישורים למקורות רשמיים.',
   'senior_rights/senior_rights_full.html':
     'מדריך מקיף לכל זכויות האזרח הוותיק בביטוח הלאומי: קצבת זקנה, השלמת הכנסה, שאירים, נכות, סיעוד וניצולי שואה במקום אחד.',
   'senior_rights/sherutim_meiuchadim.html':
     'מדריך מקצועי מקיף לקצבת שירותים מיוחדים (שר"מ): תנאי הזכאות, רמות הקצבה והסכומים, האינטראקציה עם קצבת נכות כללית והבטחת הכנסה, תהליך התביעה והערעור, ומה קורה בהגיע גיל הפרישה.',
-  'senior_rights/survivors_benefits_guide_2026.html':
+  'senior_rights/survivors_benefits_guide.html':
     'מדריך מקיף לקצבת שאירים בביטוח הלאומי לשנת 2026: תנאי זכאות, סכומים, מבחן הכנסות ושאלות נפוצות.',
   'senior_rights/women_transition_benefit_guide.html':
     'מדריך למענק מעבר לנשים בגיל 62 שאינן זכאיות עדיין לקצבת זקנה: תנאי זכאות וסכום המענק.',
@@ -136,10 +136,10 @@ const PATH_TITLES = {
   'senior_rights/hospital_supervision_guide.html': '🛏️ מדריך מפורט להשגחה אישית למאושפז בבית החולים',
   'senior_rights/nursing_home_guide.html': '🏥 מדריך מפורט בנושא מוסד אישפוז',
   'senior_rights/old_pension_income_test_full_guide.html': '📊 מדריך לחישוב זכאות וסכום קצבת זיקנה חלקית',
-  'senior_rights/senior_citizens_rights_2026.html': '📘 זכויות אזרחים ותיקים 2026 - מדריך מקיף',
+  'senior_rights/senior_citizens_rights.html': '📘 זכויות אזרחים ותיקים 2026 - מדריך מקיף',
   'senior_rights/senior_rights_full.html': '🌟 זכויות אזרחים ותיקים',
   'senior_rights/sherutim_meiuchadim.html': '🧾 קצבת שירותים מיוחדים - שר"מ',
-  'senior_rights/survivors_benefits_guide_2026.html': '👨‍👩‍👧 מדריך מקיף לקצבת שאירים 2026',
+  'senior_rights/survivors_benefits_guide.html': '👨‍👩‍👧 מדריך מקיף לקצבת שאירים 2026',
   'senior_rights/women_transition_benefit_guide.html': '👩 מדריך מפורט למענק מעבר לנשים',
 };
 
@@ -162,9 +162,9 @@ const ADDITIONAL_GUIDES_PDF_URLS = {
   'additional_guides/html/chovaat_hitatzbut.html': 'https://yairron.com/btl/additional_guides/data/%D7%97%D7%95%D7%91%D7%AA%20%D7%94%D7%AA%D7%99%D7%99%D7%A6%D7%91%D7%95%D7%AA%20%D7%91%D7%9C%D7%A9%D7%9B%D7%AA%20%D7%94%D7%AA%D7%A2%D7%A1%D7%95%D7%A7%D7%94%20%D7%9C%D7%94%D7%A9%D7%9C%D7%9E%D7%AA%20%D7%94%D7%9B%D7%A0%D7%A1%D7%94%20%D7%91%D7%A7%D7%A6%D7%91%D7%AA%20%D7%96%D7%99%D7%A7%D7%A0%D7%94%20%D7%95%D7%A7%D7%A6%D7%91%D7%AA%20%D7%A9%D7%90%D7%99%D7%A8%D7%99%D7%9D.pdf',
   'additional_guides/html/yetzia_lachul.html': 'https://yairron.com/btl/additional_guides/data/%D7%99%D7%A6%D7%99%D7%90%D7%94%20%D7%9C%D7%97%D7%95%D7%9C%20%D7%95%D7%A7%D7%A6%D7%91%D7%AA%20%D7%96%D7%99%D7%A7%D7%A0%D7%94%20%D7%95%D7%94%D7%A9%D7%9C%D7%9E%20%D7%94%D7%9B%D7%A0%D7%A1%D7%94.pdf',
   'additional_guides/html/tkufat_achshara.html': 'https://yairron.com/btl/additional_guides/data/%D7%9E%D7%93%D7%A8%D7%99%D7%9A%20%D7%94%D7%92%D7%93%D7%A8%D7%AA%20%D7%AA%D7%A7%D7%95%D7%A4%D7%AA%20%D7%90%D7%9B%D7%A9%D7%A8%D7%94%20%D7%9C%D7%90%D7%96%D7%A8%D7%97%20%D7%95%D7%AA%D7%99%D7%A7.pdf',
-  'additional_guides/html/nechut_mul_shairim.html': 'https://yairron.com/btl/additional_guides/data/%D7%A0%D7%9B%D7%95%D7%AA%20%D7%9E%D7%95%D7%9C%20%D7%A9%D7%90%D7%99%D7%A8%D7%99%D7%9D_2026.pdf',
+  'additional_guides/html/nechut_mul_shairim.html': 'https://yairron.com/btl/additional_guides/data/%D7%A0%D7%9B%D7%95%D7%AA%20%D7%9E%D7%95%D7%9C%20%D7%A9%D7%90%D7%99%D7%A8%D7%99%D7%9D.pdf',
   'additional_guides/html/takrut_hachnasa.html': 'https://yairron.com/btl/additional_guides/data/%D7%A7%D7%A6%D7%91%D7%AA%20%D7%96%D7%99%D7%A7%D7%A0%D7%94%20-%20%D7%AA%D7%A7%D7%A8%D7%95%D7%AA%20%D7%94%D7%9B%D7%A0%D7%A1%D7%94.pdf',
-  'additional_guides/html/zchuyot_achrei_ishpuz.html': 'https://yairron.com/btl/additional_guides/data/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA_%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%90%D7%97%D7%A8%20%D7%90%D7%A9%D7%A4%D7%95%D7%96_2026.pdf',
+  'additional_guides/html/zchuyot_achrei_ishpuz.html': 'https://yairron.com/btl/additional_guides/data/%D7%96%D7%9B%D7%95%D7%99%D7%95%D7%AA_%D7%90%D7%96%D7%A8%D7%97%D7%99%D7%9D_%D7%95%D7%AA%D7%99%D7%A7%D7%99%D7%9D_%D7%9C%D7%90%D7%97%D7%A8%20%D7%90%D7%A9%D7%A4%D7%95%D7%96.pdf',
   'additional_guides/html/nechut_klalit_mul_avoda.html': 'https://yairron.com/btl/additional_guides/data/%D7%A0%D7%9B%D7%95%D7%AA_%D7%9B%D7%9C%D7%9C%D7%99%D7%AA_%D7%9C%D7%A2%D7%95%D7%9E%D7%AA_%D7%A0%D7%9B%D7%95%D7%AA_%D7%9E%D7%A2%D7%91%D7%95%D7%93%D7%94.pdf',
   'additional_guides/html/chanaya_shmura_ezrach_vatik.html': 'https://yairron.com/btl/data/%D7%97%D7%A0%D7%99%D7%94_%D7%A9%D7%9E%D7%95%D7%A8%D7%94_%D7%9C%D7%90%D7%96%D7%A8%D7%97_%D7%95%D7%AA%D7%99%D7%A7_%D7%9C%D7%9C%D7%90_%D7%AA%D7%A2%D7%95%D7%93%D7%AA_%D7%A0%D7%9B%D7%94.pdf',
   'additional_guides/html/oved_zar_bituach_leumi.html': 'https://yairron.com/btl/additional_guides/data/%D7%94%D7%A2%D7%A1%D7%A7%D7%AA%20%D7%A2%D7%95%D7%91%D7%93%20%D7%96%D7%A8.pdf',

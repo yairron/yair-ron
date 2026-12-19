@@ -86,10 +86,10 @@ FILE_SPECIFIC_CALC_RULES = {
 }
 
 # אותו רעיון בדיוק, עבור data-nii-derived. הנוסחאות הועתקו ואומתו ידנית
-# מקוד ה-JS בפועל (survivors_benefits_guide_2026.html, שורות ~1842-1854),
+# מקוד ה-JS בפועל (survivors_benefits_guide.html, שורות ~1842-1854),
 # כולל fmt() החיצוני שמעגל תמיד את התוצאה הסופית (Math.round) לפני עיצוב.
 FILE_SPECIFIC_DERIVED_RULES = {
-    "senior_rights/survivors_benefits_guide_2026.html": {
+    "senior_rights/survivors_benefits_guide.html": {
         "widow_with_1child": lambda c: format_currency(round(
             c["survivors_widow_over50"]["value"] + c["survivors_orphan"]["value"]
         )),

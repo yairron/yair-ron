@@ -6,7 +6,7 @@
 ## רשימת קבצים שנסרקו
 
 - `BTL/senior_rights/data/benefits-index.json` — אינדקס זכויות (עודכן 2026-02-18)
-- `BTL/senior_rights/data/senior-citizens-rights-2026-data.js` — נתוני JS לדף זכויות 2026
+- `BTL/senior_rights/data/senior-citizens-rights-data.js` — נתוני JS לדף זכויות 2026
 - `BTL/senior_rights/data/nursing-home-data.js` — מדריך מימון בית אבות 2026
 - `BTL/senior_rights/data/data_202601.html` — טבלאות נתונים HTML ינואר 2026
 - `BTL/senior_rights/questionnaires/income-supplement-eligibility.json` — שאלון השלמת הכנסה 2026
@@ -32,7 +32,7 @@
 | ערך (2022) | 1,596 |
 | סוג | מטבע (₪) |
 | תיאור | קצבת זקנה בסיסית ליחיד/ה מגיל פרישה עד גיל 80 |
-| מופיע בקבצים | `senior-citizens-rights-2026-data.js`, `benefits-index.json` |
+| מופיע בקבצים | `senior-citizens-rights-data.js`, `benefits-index.json` |
 | תאריך עדכון | ינואר 2026 |
 
 ---
@@ -143,8 +143,8 @@
 | ערך (2025) | 902 |
 | סוג | מטבע (₪) |
 | תיאור | תוספת חודשית לבן/בת זוג שאינו מקבל קצבה עצמאית |
-| הערה | בקובץ נתונים ישן (SPOUSE_SUPPLEMENT) הערך הוא 862 (ילד שאיר), בעוד ב-`senior-citizens-rights-2026-data.js` מוזכר 924. ייתכן שמדובר בשני נתונים שונים — ראו גם שורה 9 ב-CSV שמציגה SPOUSE_SUPPLEMENT = 924 לשנת 2026 |
-| מופיע בקבצים | `senior-citizens-rights-2026-data.js` |
+| הערה | בקובץ נתונים ישן (SPOUSE_SUPPLEMENT) הערך הוא 862 (ילד שאיר), בעוד ב-`senior-citizens-rights-data.js` מוזכר 924. ייתכן שמדובר בשני נתונים שונים — ראו גם שורה 9 ב-CSV שמציגה SPOUSE_SUPPLEMENT = 924 לשנת 2026 |
+| מופיע בקבצים | `senior-citizens-rights-data.js` |
 | מזהה | NII-008 | `pension_spouse_supplement` |
 | תאריך עדכון | ינואר 2026 |
 
@@ -196,7 +196,7 @@
 | ערך | 2 |
 | סוג | אחוז |
 | תיאור | תוספת ותק: 2% לכל שנת ביטוח מלאה (12 חודשים), החל מהשנה הראשונה |
-| מופיע בקבצים | `benefits-index.json`, `senior-citizens-rights-2026-data.js` |
+| מופיע בקבצים | `benefits-index.json`, `senior-citizens-rights-data.js` |
 | תאריך עדכון | קבוע |
 
 ---
@@ -208,7 +208,7 @@
 | ערך | 50 |
 | סוג | אחוז |
 | תיאור | תוספת ותק מקסימלית — עבור 25 שנות ביטוח ומעלה |
-| מופיע בקבצים | `benefits-index.json`, `senior-citizens-rights-2026-data.js` |
+| מופיע בקבצים | `benefits-index.json`, `senior-citizens-rights-data.js` |
 | תאריך עדכון | קבוע |
 
 ---
@@ -220,7 +220,7 @@
 | ערך | 5 |
 | סוג | אחוז |
 | תיאור | תוספת בגין דחיית קצבה (עקב הכנסה מעבודה): 5% לכל שנת דחייה |
-| מופיע בקבצים | `senior-citizens-rights-2026-data.js` |
+| מופיע בקבצים | `senior-citizens-rights-data.js` |
 | תאריך עדכון | קבוע |
 
 ---
@@ -232,7 +232,7 @@
 | ערך | 15 |
 | סוג | אחוז |
 | תיאור | תוספת דחייה מקסימלית לגבר (3 שנות דחייה, מגיל 67 עד 70) |
-| מופיע בקבצים | `senior-citizens-rights-2026-data.js` |
+| מופיע בקבצים | `senior-citizens-rights-data.js` |
 | תאריך עדכון | קבוע |
 
 ---
@@ -244,7 +244,7 @@
 | ערך | 40 |
 | סוג | אחוז |
 | תיאור | תוספת דחייה מקסימלית לאישה (עד 8 שנות דחייה, תלוי בגיל פרישה) |
-| מופיע בקבצים | `senior-citizens-rights-2026-data.js` |
+| מופיע בקבצים | `senior-citizens-rights-data.js` |
 | תאריך עדכון | קבוע |
 
 ---
@@ -262,7 +262,7 @@
 | ערך (2022) | 1,596 |
 | סוג | מטבע (₪) |
 | תיאור | קצבת שאירים בסיסית לאלמן/ה מגיל 50 ומעלה ללא ילדים |
-| מופיע בקבצים | `benefits-index.json`, `senior-citizens-rights-2026-data.js` |
+| מופיע בקבצים | `benefits-index.json`, `senior-citizens-rights-data.js` |
 | תאריך עדכון | ינואר 2026 |
 
 ---
@@ -294,7 +294,7 @@
 | ערך (2022) | 748 |
 | סוג | מטבע (₪) |
 | תיאור | קצבת שאירים לילד שאיר (לא יתום מב' הוריו) |
-| מופיע בקבצים | `benefits-index.json`, `senior-citizens-rights-2026-data.js` |
+| מופיע בקבצים | `benefits-index.json`, `senior-citizens-rights-data.js` |
 | תאריך עדכון | ינואר 2026 |
 
 ---
@@ -344,7 +344,7 @@
 | ערך (2022) | 2,109 |
 | סוג | מטבע (₪) |
 | תיאור | קצבת שאירים לילד יתום משני הוריו — ילד ראשון |
-| מופיע בקבצים | `senior-citizens-rights-2026-data.js`, `survivors_benefits_guide_2026.html` |
+| מופיע בקבצים | `senior-citizens-rights-data.js`, `survivors_benefits_guide.html` |
 | תאריך עדכון | ינואר 2026 |
 
 ---
@@ -462,7 +462,7 @@
 | ערך (2022) | 3,799 |
 | סוג | מטבע (₪) |
 | תיאור | תקרת השלמת הכנסה — יחיד עד גיל 70 |
-| מופיע בקבצים | `income-supplement-eligibility.json` (single_under70, ceiling: 4375), `senior-citizens-rights-2026-data.js` |
+| מופיע בקבצים | `income-supplement-eligibility.json` (single_under70, ceiling: 4375), `senior-citizens-rights-data.js` |
 | תאריך עדכון | ינואר 2026 |
 
 ---
@@ -667,7 +667,7 @@
 | ערך (2022) | 6,749 |
 | סוג | מטבע (₪) |
 | תיאור | הכנסה חודשית מרבית לזכאות מלאה לקצבת זקנה — יחיד (לוח ט'1) |
-| מופיע בקבצים | `benefits-index.json` (10,113), `senior-citizens-rights-2026-data.js` (10,113) |
+| מופיע בקבצים | `benefits-index.json` (10,113), `senior-citizens-rights-data.js` (10,113) |
 | תאריך עדכון | ינואר 2026 |
 
 ---
@@ -681,8 +681,8 @@
 | ערך (2024) | 13,812 |
 | סוג | מטבע (₪) |
 | תיאור | הכנסה חודשית מרבית לזכאות חלקית ליחיד; מעליה — אין זכאות |
-| הערה | קיים אי-עקביות בין הקבצים: dynamic-values.json מציין 13,812 (2025), senior-citizens-rights-2026-data.js מציין 14,402 (2026), וקובץ נתונים ישן מציין 13,484 כתקרה לנשוי בגיל פרישה |
-| מופיע בקבצים | `senior-citizens-rights-2026-data.js` (14,402) |
+| הערה | קיים אי-עקביות בין הקבצים: dynamic-values.json מציין 13,812 (2025), senior-citizens-rights-data.js מציין 14,402 (2026), וקובץ נתונים ישן מציין 13,484 כתקרה לנשוי בגיל פרישה |
+| מופיע בקבצים | `senior-citizens-rights-data.js` (14,402) |
 | תאריך עדכון | ינואר 2026 |
 
 ---
@@ -698,7 +698,7 @@
 | ערך (2022) | 9,000 |
 | סוג | מטבע (₪) |
 | תיאור | הכנסה חודשית מרבית לזכאות מלאה לקצבת זקנה — נשוי (לוח ט'1) |
-| מופיע בקבצים | `senior-citizens-rights-2026-data.js` (13,484) |
+| מופיע בקבצים | `senior-citizens-rights-data.js` (13,484) |
 | תאריך עדכון | ינואר 2026 |
 
 ---
@@ -711,7 +711,7 @@
 | ערך (2026) | 20,082 (ב-JS) |
 | סוג | מטבע (₪) |
 | תיאור | הכנסה חודשית מרבית לזכאות חלקית — נשוי; מעליה אין זכאות |
-| מופיע בקבצים | `senior-citizens-rights-2026-data.js` (20,082) |
+| מופיע בקבצים | `senior-citizens-rights-data.js` (20,082) |
 | תאריך עדכון | ינואר 2026 |
 
 ---
@@ -723,7 +723,7 @@
 | ערך | 60 |
 | סוג | אחוז |
 | תיאור | 60% מההכנסה העודפת מעל התקרה מופחתת מסכום הקצבה |
-| מופיע בקבצים | `income-supplement-eligibility.json` (deductionRate: 0.60), `senior-citizens-rights-2026-data.js` |
+| מופיע בקבצים | `income-supplement-eligibility.json` (deductionRate: 0.60), `senior-citizens-rights-data.js` |
 | תאריך עדכון | קבוע |
 
 ---
@@ -937,7 +937,7 @@
 | סוג | מטבע (₪) |
 | תיאור | סכום חסכונות/נכסים פיננסיים הפטורים מחישוב הכנסה רעיונית — יחיד (4 × הסכום הבסיסי) |
 | הערה | ב-`imputed-income-calculator.json` מוזכר 41,528 ₪ פטור ליחיד. |
-| מופיע בקבצים | `income-supplement-eligibility.json`, `imputed-income-calculator.json`, `senior-citizens-rights-2026-data.js` (41,528 ₪) |
+| מופיע בקבצים | `income-supplement-eligibility.json`, `imputed-income-calculator.json`, `senior-citizens-rights-data.js` (41,528 ₪) |
 | תאריך עדכון | ינואר 2026 |
 
 ---
@@ -950,7 +950,7 @@
 | ערך (2025) | 60,834 |
 | סוג | מטבע (₪) |
 | תיאור | סכום חסכונות/נכסים פיננסיים הפטורים מחישוב הכנסה רעיונית — זוג (6 × הסכום הבסיסי) |
-| מופיע בקבצים | `imputed-income-calculator.json`, `senior-citizens-rights-2026-data.js` (62,292 ₪) |
+| מופיע בקבצים | `imputed-income-calculator.json`, `senior-citizens-rights-data.js` (62,292 ₪) |
 | תאריך עדכון | ינואר 2026 |
 
 ---
@@ -1393,7 +1393,7 @@
 | סוג | מטבע (₪) |
 |-----|----------|
 | מקור | https://www.btl.gov.il/benefits/Long_Term_Care/Pages/zakaut.aspx |
-| מופיע בקבצים | `senior-citizens-rights-2026-data.js` |
+| מופיע בקבצים | `senior-citizens-rights-data.js` |
 | תאריך עדכון | פברואר 2026 |
 
 ---
@@ -1565,7 +1565,7 @@
 | ערך | 67 |
 | סוג | גיל (שנים) |
 | תיאור | גיל פרישה לגברים בישראל |
-| מופיע בקבצים | `senior-citizens-rights-2026-data.js`, `benefits-index.json`, `nursing-home-data.js` |
+| מופיע בקבצים | `senior-citizens-rights-data.js`, `benefits-index.json`, `nursing-home-data.js` |
 | תאריך עדכון | קבוע |
 
 ---
@@ -1577,7 +1577,7 @@
 | ערך | 70 |
 | סוג | גיל (שנים) |
 | תיאור | מגיל 70 — קצבה מלאה ללא מבחן הכנסות (גברים ונשים) |
-| מופיע בקבצים | `senior-citizens-rights-2026-data.js`, `benefits-index.json` |
+| מופיע בקבצים | `senior-citizens-rights-data.js`, `benefits-index.json` |
 | תאריך עדכון | קבוע |
 
 ---
@@ -1596,7 +1596,7 @@
 | 1.1.1966–31.12.1966 | 64 ו-4 חודשים |
 | 1.1.1967 ואילך | 65 |
 
-**מופיע ב:** `senior-citizens-rights-2026-data.js`, `benefits-index.json`
+**מופיע ב:** `senior-citizens-rights-data.js`, `benefits-index.json`
 
 ---
 
@@ -1740,9 +1740,9 @@
 
 להלן אי-עקביות שנמצאו ומצריכות בדיקה:
 
-1. **SPOUSE_SUPPLEMENT (תוספת בן/בת זוג):** קובץ נתונים ישן מציין 862 ₪ (ילד שאיר), בעוד `senior-citizens-rights-2026-data.js` מציין 924 ₪ (תוספת בן/בת זוג לזקנה). שני הערכים קיימים — מדובר בשני דברים שונים שנקראו באותו שם.
+1. **SPOUSE_SUPPLEMENT (תוספת בן/בת זוג):** קובץ נתונים ישן מציין 862 ₪ (ילד שאיר), בעוד `senior-citizens-rights-data.js` מציין 924 ₪ (תוספת בן/בת זוג לזקנה). שני הערכים קיימים — מדובר בשני דברים שונים שנקראו באותו שם.
 
-2. **תקרת מבחן הכנסות ליחיד לזכאות חלקית:** `dynamic-values.json` מציין 13,812 ₪ (2025); `senior-citizens-rights-2026-data.js` מציין 14,402 ₪ (2026). ייתכן שדרוש עדכון ב-dynamic-values.json.
+2. **תקרת מבחן הכנסות ליחיד לזכאות חלקית:** `dynamic-values.json` מציין 13,812 ₪ (2025); `senior-citizens-rights-data.js` מציין 14,402 ₪ (2026). ייתכן שדרוש עדכון ב-dynamic-values.json.
 
 3. **שווי רכב לשלילת זכאות (בסיסי):** `income-supplement-eligibility.json` — 46,138 ₪; `Income_Supplement_Guide_and_Eligibility_2026.md` — 46,317 ₪. הפרש קטן, מצריך אימות.
 
@@ -1752,7 +1752,7 @@
 
 ## תיקונים שבוצעו — 2026-03-13
 
-### תיקוני ערכים ב-`senior-citizens-rights-2026-data.js`
+### תיקוני ערכים ב-`senior-citizens-rights-data.js`
 
 **קצבות שאירים (היו שגויים לחלוטין):**
 

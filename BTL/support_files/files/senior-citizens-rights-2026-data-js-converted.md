@@ -1,6 +1,6 @@
-# המרת קובץ senior-citizens-rights-2026-data.js
+# המרת קובץ senior-citizens-rights-data.js
 
-**תיאור:** קובץ זה הוא תוצר המרה של הקובץ `BTL/senior_rights/data/senior-citizens-rights-2026-data.js`.
+**תיאור:** קובץ זה הוא תוצר המרה של הקובץ `BTL/senior_rights/data/senior-citizens-rights-data.js`.
 הוא מכיל את כל המידע על זכויות אזרחים ותיקים בפורמט Markdown, תוך שמירה על מבנה ה-HTML המקורי לצורך תצוגה.
 **תאריך יצירה:** 2024-07-25
 
