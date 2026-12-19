@@ -1782,7 +1782,7 @@ const PAGE_DATA = {
           <li><strong>מענק שנתי:</strong> ₪${NII.holocaust_annual_grant.value.toLocaleString('he-IL')} (למי שלא מקבלים רנטה חודשית).</li>
           <li><strong>רנטה גרמנית (BEG):</strong> תשלום חודשי משתנה + תוספת 100–400 יורו.</li>
           <li><strong>קרן סעיף 2:</strong> כ-€2,000 לרבעון.</li>
-          <li><strong>תשלום שנתי ועידת התביעות 2026:</strong> ₪${NII.holocaust_claims_conference_monthly.value.toLocaleString('he-IL')} (€${NII.holocaust_claims_conference_euro.value.toLocaleString('he-IL')}) — לזכאי קרן הסיוע.</li>
+          <li><strong>תשלום שנתי ועידת התביעות 2026:</strong> €${NII.holocaust_claims_conference_euro.value.toLocaleString('he-IL')} לשנה — לזכאי קרן הסיוע.</li>
           <li><strong>יוצאי רומניה/בולגריה:</strong> זכאים לקצבה מיוחדת — לבירור פנה לרשות לזכויות ניצולי השואה: *5105.</li>
 
         </ul>
