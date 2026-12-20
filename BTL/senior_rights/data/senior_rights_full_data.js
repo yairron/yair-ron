@@ -1133,7 +1133,7 @@ const PAGE_DATA = {
             <tr><td style="padding:9px;border:1px solid #ddd;">188%</td><td style="padding:9px;border:1px solid #ddd;">₪${NII.special_services_188.value.toLocaleString('he-IL')}</td></tr>
             <tr><td style="padding:9px;border:1px solid #ddd;">235%</td><td style="padding:9px;border:1px solid #ddd;">₪${NII.special_services_235.value.toLocaleString('he-IL')}</td></tr>
             <tr><td style="padding:9px;border:1px solid #ddd;">תוספת מונשם</td><td style="padding:9px;border:1px solid #ddd;font-weight:bold;">₪${NII.special_services_ventilated.value.toLocaleString('he-IL')}</td></tr>
-            <tr><td style="padding:9px;border:1px solid #ddd;">188% + תוספת 2 מטפלים</td><td style="padding:9px;border:1px solid #ddd;">₪${NII.special_services_188_2caregivers.value.toLocaleString('he-IL')}</td></tr>
+            <tr><td style="padding:9px;border:1px solid #ddd;">תוספת 2 מטפלים (נוספת לקצבה בשיעור 188%)</td><td style="padding:9px;border:1px solid #ddd;">₪${NII.special_services_188_2caregivers.value.toLocaleString('he-IL')}</td></tr>
           </tbody>
         </table>
 
