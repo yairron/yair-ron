@@ -255,6 +255,9 @@ def check_history(base, circ, shift, rep, use_corr):
                     rep.warn(f"[{t['code']}#{ri + 1}] {r['label']} — עמודת '{col}': בחוזר החדש {fmt(nv)}, בחוזר הקודם {fmt(bv)}")
 
 
+CPI_KEY = "cpi_rate_2026"
+
+
 def build_updates(mapping, circ, vals, nii, rep, prev_col_check=True):
     """רשימת עדכונים: (key, new_value, updated, source_ref, row_info)."""
     updates = []
@@ -309,6 +312,17 @@ def build_updates(mapping, circ, vals, nii, rep, prev_col_check=True):
             rep.err(f"ערך נגזר {d['key']}: הפניה לשורה שלא קיימת {e}")
             continue
         updates.append((d["key"], v, eff, f"נגזר: {d['expr']}", f"{clabel}, נגזר מהטבלאות: {d['expr']}"))
+    # cpi_rate_2026 — שיעור ההצמדה למדד שמוצג באתר ("קצבאות אזרח ותיק עלו ב-X% ב..."). נוסף 20.12.2026.
+    # נגזר מקצבת היחיד הבסיסית: העמודה הקודמת בחוזר → העמודה החדשה (2026: 1,795 → 1,838 = 2.4%).
+    # שם המפתח נשאר cpi_rate_2026 (שם פנימי, לא שונה כדי לא לשבור הפניות).
+    psb = next((r for r in rows_out if r[2] == "pension_single_basic"), None)
+    if CPI_KEY in nii and psb and is_num(psb[4]) and psb[4]:
+        rate = round((psb[5] / psb[4] - 1) * 100, 1)
+        updates.append((CPI_KEY, rate, eff, f"נגזר: {psb[0]}",
+                        f"{clabel}, נגזר מטבלה {psb[0].split('#')[0]} — קצבת יחיד בסיסית {fmt(psb[4])} → {fmt(psb[5])} (= {rate}%)"))
+        rep.info(f"{CPI_KEY}: שיעור ההצמדה למדד נגזר מקצבת היחיד — {fmt(psb[4])} → {fmt(psb[5])} = {rate}%")
+    elif CPI_KEY in nii:
+        rep.warn(f"{CPI_KEY}: לא ניתן לגזור את שיעור ההצמדה (אין עמודה קודמת לקצבת היחיד) — לעדכן ידנית")
     return updates, rows_out
 
 
@@ -322,6 +336,7 @@ def uncovered_keys(mapping, nii, base_eff):
     if mapping.get("average_wage"):
         covered.add(mapping["average_wage"]["key"])
     covered.add("data_as_of")  # מתעדכן אוטומטית ב-write_nii
+    covered.add(CPI_KEY)  # נגזר אוטומטית ב-build_updates
     return [(k, v) for k, v in nii.items()
             if isinstance(v, dict) and v.get("updated") == base_eff and k not in covered]
 
