@@ -346,7 +346,7 @@ const SENIOR_RIGHTS_2026_DATA = {
             icon: "👣",
             id: "nvs-steps",
             title: "צעדים מעשיים",
-            contentFn: function() {
+            contentFn: function(nii) {
                 return `
                 <ul>
                     <li>פנה ל-<span dir="ltr">*9696</span> – שירות הייעוץ לאזרח הוותיק מטעם הביטוח הלאומי (חינם).</li>
@@ -358,7 +358,7 @@ const SENIOR_RIGHTS_2026_DATA = {
 
                 <div style="background:#FAFAFA;border:1px solid #E0E0E0;border-radius:12px;padding:14px 16px;margin:14px 0 0 0;">
                     <p style="margin:0 0 6px 0;"><strong>הבהרה משפטית</strong></p>
-                    <p style="margin:0;">מסמך זה מיועד לצרכי ייעוץ ומידע בלבד ואינו מהווה ייעוץ משפטי מחייב. המידע מבוסס על אתר btl.gov.il ו-kolzchut.org.il, נכון לינואר 2026. לבדיקה אישית ומחייבת יש לפנות לביטוח הלאומי ישירות.</p>
+                    <p style="margin:0;">מסמך זה מיועד לצרכי ייעוץ ומידע בלבד ואינו מהווה ייעוץ משפטי מחייב. המידע מבוסס על אתר btl.gov.il ו-kolzchut.org.il, נכון ל${nii.data_as_of.value}. לבדיקה אישית ומחייבת יש לפנות לביטוח הלאומי ישירות.</p>
                 </div>
                 `;
             }

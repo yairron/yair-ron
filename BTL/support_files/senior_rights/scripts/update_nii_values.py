@@ -25,7 +25,8 @@ sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8", errors="repla
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent.parent
 JSON_PATH = REPO_ROOT / "BTL" / "senior_rights" / "data" / "nii-constants.json"
-HTML_DIRS = [REPO_ROOT / "BTL" / "senior_rights"]
+# new_immigrants ו-additional_guides נוספו 19.12.2026 — בשביל <span data-nii="data_as_of"> (שורת "הנתונים מעודכנים ל...")
+HTML_DIRS = [REPO_ROOT / "BTL" / "senior_rights", REPO_ROOT / "BTL" / "new_immigrants", REPO_ROOT / "BTL" / "additional_guides" / "html"]
 
 DRY_RUN = "--dry-run" in sys.argv
 

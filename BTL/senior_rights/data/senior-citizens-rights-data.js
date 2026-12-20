@@ -136,7 +136,7 @@ const SENIOR_RIGHTS_2026_DATA = {
                 <h2 id="sc-p-income-test">מבחן הכנסות</h2>
                 <p>בין גיל הפרישה לגיל ${age('retirement_age_unconditional')}: קיים מבחן הכנסות מעבודה</p>
 
-                <h3 id="sc-p-it-limits">תקרות הכנסה לשנת 2026</h3>
+                <h3 id="sc-p-it-limits">תקרות הכנסה</h3>
                 <p><strong>יחיד:</strong> זכאות מלאה עד ${c('income_test_single_full')}, זכאות חלקית עד ${c('income_test_single_partial')}, אין זכאות מעל ${c('income_test_single_partial')}</p>
                 <p><strong>נשוי:</strong> זכאות מלאה עד ${c('income_test_married_full')}, זכאות חלקית עד ${c('income_test_married_partial')}, אין זכאות מעל ${c('income_test_married_partial')}</p>
                 <p><strong>הפחתה:</strong> ${p('income_test_deduction_rate')} מההכנסה העודפת מעל התקרה מופחתת מסכום הקצבה</p>
@@ -144,8 +144,8 @@ const SENIOR_RIGHTS_2026_DATA = {
                 <p><strong>** חשוב מאוד:</strong> הכנסה מפנסיה (קרן פנסיה, ביטוח מנהלים) אינה נכללת במבחן ההכנסות!</p>
                 <p>רק הכנסות מעבודה (שכיר או עצמאי) והכנסות מנכסים (השכרה, ריבית) נחשבות.</p>
 
-                <h2 id="sc-p-amounts">סכומי הקצבה הבסיסית לשנת 2026</h2>
-                <p><strong>עדכון:</strong> קצבאות אזרח ותיק עלו ב-2.4% בינואר 2026 (הצמדה למדד המחירים)</p>
+                <h2 id="sc-p-amounts">סכומי הקצבה הבסיסית</h2>
+                <p><strong>עדכון:</strong> קצבאות אזרח ותיק עלו ב-${nii.cpi_rate_2026.value}% ב${nii.data_as_of.value} (הצמדה למדד המחירים)</p>
 
                 <ul>
                     <li><strong>יחיד/ה:</strong> ${c('pension_single_basic')} לחודש (עליה של 43 ₪ לעומת 2025)</li>
@@ -289,7 +289,7 @@ const SENIOR_RIGHTS_2026_DATA = {
                 const v = key => nii[key] ? nii[key].value : 0;
                 const p = key => nii[key] ? nii[key].value + '%' : '—';
                 return `
-                <p>חוברת זו מרכזת את המידע העדכני ביותר (נכון לשנת 2026) בנושא תוספת השלמת הכנסה לקצבת אזרח ותיק. התוספת נועדה להבטיח הכנסה מינימלית לקיום בכבוד עבור מי שקצבת הזקנה שלו והכנסותיו האחרות אינן מספיקות.</p>
+                <p>חוברת זו מרכזת את המידע העדכני ביותר (נכון ל${nii.data_as_of.value}) בנושא תוספת השלמת הכנסה לקצבת אזרח ותיק. התוספת נועדה להבטיח הכנסה מינימלית לקיום בכבוד עבור מי שקצבת הזקנה שלו והכנסותיו האחרות אינן מספיקות.</p>
 
                 <hr style="border: 0; border-top: 1px solid #eee; margin: 20px 0;">
 
@@ -439,8 +439,8 @@ const SENIOR_RIGHTS_2026_DATA = {
                     <li>עמידה במבחן הכנסות (עבור חצי גמלה)</li>
                 </ul>
 
-                <h3 id="sc-nu-amounts">סכומי גמלת סיעוד 2026</h3>
-                <p><strong>עדכון:</strong> גמלאות סיעוד עלו ב-2.4% בינואר 2026</p>
+                <h3 id="sc-nu-amounts">סכומי גמלת סיעוד</h3>
+                <p><strong>עדכון:</strong> סכומי גמלת הסיעוד מעודכנים ל${nii.nursing_data_as_of.value}. הם צמודים לשכר המינימום ומתעדכנים בכל פעם ששכר המינימום מתעדכן — לעיתים יותר מפעם בשנה, ולא בינואר עם המדד.</p>
 
                 <h4 id="sc-nu-full">גמלה מלאה — שווי כספי</h4>
                 <ul>
@@ -542,8 +542,8 @@ const SENIOR_RIGHTS_2026_DATA = {
                     <li>הורים תלויים (במקרים מסוימים)</li>
                 </ul>
 
-                <h3 id="sc-su-amounts">סכומי קצבת שארים 2026</h3>
-                <p><strong>עדכון:</strong> קצבת שארים עלתה ב-2.4% בינואר 2026</p>
+                <h3 id="sc-su-amounts">סכומי קצבת שארים</h3>
+                <p><strong>עדכון:</strong> קצבת שארים עלתה ב-${nii.cpi_rate_2026.value}% ב${nii.data_as_of.value}</p>
 
                 <h4 id="sc-su-widow">אלמן/אלמנה</h4>
                 <ul>
@@ -623,7 +623,7 @@ const SENIOR_RIGHTS_2026_DATA = {
             id: "sc-contact",
             icon: "📞",
             title: "כתובות ומידע ליצירת קשר",
-            content: `
+            contentFn: function(nii) { return `
                 <h2 id="sc-co-btl">המוסד לביטוח לאומי</h2>
                 <ul>
                     <li><strong>אתר אינטרנט:</strong> www.btl.gov.il</li>
@@ -670,7 +670,7 @@ const SENIOR_RIGHTS_2026_DATA = {
 
                 <h2 id="sc-co-summary">סיכום והערות חשובות</h2>
                 <ul>
-                    <li>1. כל הסכומים במסמך זה מעודכנים לינואר 2026 ועשויים להשתנות במהלך השנה</li>
+                    <li>1. כל הסכומים במסמך זה מעודכנים ל${nii.data_as_of.value} ועשויים להשתנות במהלך השנה</li>
                     <li>2. מומלץ לבדוק את הזכאות האישית במחשבונים באתר הביטוח הלאומי</li>
                     <li>3. יש להגיש תביעות לקצבאות בזמן - חלק מהקצבאות אינן משולמות בדיעבד</li>
                     <li>4. שירותים רבים ניתנים באמצעות האתר, ללא צורך בהגעה פיזית לסניף</li>
@@ -682,8 +682,8 @@ const SENIOR_RIGHTS_2026_DATA = {
                 <p><strong>מסמך זה הוכן כמדריך כללי ואינו מהווה ייעוץ משפטי או פיננסי.</strong></p>
                 <p><strong>לשאלות ספציפיות יש לפנות למוסד לביטוח לאומי או לגורם מקצועי מתאים.</strong></p>
 
-                <p style="text-align: center; margin-top: 30px;"><strong>עודכן לאחרונה: ינואר 2026</strong></p>
-            `
+                <p style="text-align: center; margin-top: 30px;"><strong>הנתונים מעודכנים ל${nii.data_as_of.value}</strong></p>
+            `; }
         }
     ]
 };

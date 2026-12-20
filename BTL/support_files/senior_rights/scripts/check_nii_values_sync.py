@@ -206,6 +206,8 @@ def js_round(x):
 
 
 def format_currency(value) -> str:
+    if isinstance(value, str):  # ערך טקסט (למשל data_as_of = "ינואר 2026") - מוצג כמו שהוא
+        return value
     if isinstance(value, float) and value != int(value):
         return f"{value:,.2f}".rstrip("0").rstrip(".")
     return f"{int(value):,}"

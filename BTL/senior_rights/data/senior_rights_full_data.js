@@ -131,7 +131,7 @@ const PAGE_DATA = {
           <p>📌 <strong>שיעור הפחתה:</strong> ${NII.income_test_deduction_rate.value}% מכל שקל שמעל תקרת הקצבה המלאה</p>
           <p>📌 קצבה חלקית מתחת ₪${Math.round(NII.pension_single_basic.value * 0.1).toLocaleString('he-IL')} (10% מהקצבה הבסיסית) שוללת זכאות לקצבת זיקנה</p>
           <p>📌 <strong>פנסיה פרטית</strong> (קרן פנסיה, ביטוח מנהלים, קרן השתלמות) — <strong>אינה נכללת</strong> במבחן</p>
-          <p>📌 <strong>שכר ממוצע במשק (2026):</strong> ₪${NII.average_wage.value.toLocaleString('he-IL')}</p>
+          <p>📌 <strong>שכר ממוצע במשק:</strong> ₪${NII.average_wage.value.toLocaleString('he-IL')}</p>
         </div>
 
         <h4>א. הכנסה רק מעבודה</h4>
@@ -325,8 +325,8 @@ const PAGE_DATA = {
           <li>הכנסת בן/ת הזוג מ<strong>כל המקורות</strong> (כולל פנסיה) אינה עולה על ₪${NII.income_test_spouse_ceiling.value.toLocaleString('he-IL')}/חודש</li>
         </ul>
 
-        <h3 id="op-14">1.4 סכומי הקצבה הבסיסית לשנת 2026</h3>
-        <div class="conditions-box"><p>⬆️ קצבאות אזרח ותיק עלו ב-${NII.cpi_rate_2026.value}% בינואר 2026 (הצמדה למדד המחירים)</p></div>
+        <h3 id="op-14">1.4 סכומי הקצבה הבסיסית</h3>
+        <div class="conditions-box"><p>⬆️ קצבאות אזרח ותיק עלו ב-${NII.cpi_rate_2026.value}% ב${NII.data_as_of.value} (הצמדה למדד המחירים)</p></div>
         <table style="width:100%;border-collapse:collapse;margin:15px 0;">
           <thead><tr style="background:linear-gradient(135deg,#667eea,#764ba2);color:white;">
             <th style="padding:10px;border:1px solid #ddd;">מצב</th>
@@ -500,7 +500,7 @@ const PAGE_DATA = {
                 </div>
 
 
-        <h3 id="is-max-oldage">סכומים מירביים קצבת זיקנה + השלמת הכנסה 2026</h3>
+        <h3 id="is-max-oldage">סכומים מירביים קצבת זיקנה + השלמת הכנסה</h3>
                 <p>הסכומים להלן הם התקרות לקצבת זיקנה + השלמת ההכנסה (הקצבה הבסיסית + תוספת מקסימלית):</p>
 
                 <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
@@ -552,7 +552,7 @@ const PAGE_DATA = {
                   </tbody>
                 </table>
 
-        <h3 id="is-max-survivors">סכומים מירביים גמלת שאירים + השלמת הכנסה 2026</h3>
+        <h3 id="is-max-survivors">סכומים מירביים גמלת שאירים + השלמת הכנסה</h3>
         <p>לגמלת שאירים אין קטגוריית "זוג" — התקרה נקבעת לפי מצב יחיד/ה ומספר ילדים בלבד:</p>
         <table style="width: 100%; border-collapse: collapse; margin: 20px 0;">
           <thead>
@@ -994,8 +994,8 @@ const PAGE_DATA = {
           <li>עמידה במבחן הכנסות (עבור גמלה מלאה לעומת חצי גמלה).</li>
         </ul>
 
-        <h3 id="nu-32">3.2 רמות גמלת הסיעוד 2026</h3>
-        <div class="conditions-box"><p>⬆️ מעודכן ל  01.04.2026</p></div>
+        <h3 id="nu-32">3.2 רמות גמלת הסיעוד</h3>
+        <div class="conditions-box"><p>⬆️ סכומי גמלת הסיעוד מעודכנים ל${NII.nursing_data_as_of.value}. הם צמודים לשכר המינימום ומתעדכנים בכל פעם ששכר המינימום מתעדכן — לעיתים יותר מפעם בשנה, ולא בינואר עם המדד.</p></div>
         <table style="width:100%;border-collapse:collapse;margin:15px 0;">
           <thead><tr style="background:linear-gradient(135deg,#667eea,#764ba2);color:white;">
             <th style="padding:10px;border:1px solid #ddd;">רמה</th>
@@ -1141,7 +1141,7 @@ const PAGE_DATA = {
         <table style="width:100%;border-collapse:collapse;margin:15px 0;">
           <thead><tr style="background:linear-gradient(135deg,#667eea,#764ba2);color:white;">
             <th style="padding:10px;border:1px solid #ddd;">סוג הגמלה</th>
-            <th style="padding:10px;border:1px solid #ddd;">סכום חודשי 2026</th>
+            <th style="padding:10px;border:1px solid #ddd;">סכום חודשי</th>
           </tr></thead>
           <tbody>
             <tr><td style="padding:9px;border:1px solid #ddd;">ילד עם נכות 100%</td><td style="padding:9px;border:1px solid #ddd;font-weight:bold;">₪${NII.disabled_child_100.value.toLocaleString('he-IL')}</td></tr>
@@ -1162,9 +1162,9 @@ const PAGE_DATA = {
         </ul>
 
         <h3 id="di-46">4.6 תקרות הכנסה לבעלי 100% נכות</h3>
-        <p><strong>כדי להתחיל ולקבל קצבת נכות הכנסתך כשכיר או כעצמאי צריכה להיות נמוכה מ-${NII.disability_work_start_ceiling.value.toLocaleString('he-IL')} ש"ח (החל ב- 01.01.2026) במשך 90 ימים רצופים במהלך 15 חודשים שקדמו למועד הגשת התביעה.</strong></p>
-        <h4 id="di-46-amount">סכום הקצבה בחישוב סופי (2026)</h4>
-        <p>הטבלה מציגה את סכום הקצבה בחישוב סופי לפי הכנסה מעבודה למקבלי קצבה בשיעור 100% או 75%, החל מ-01.01.2026.</p>
+        <p><strong>כדי להתחיל ולקבל קצבת נכות הכנסתך כשכיר או כעצמאי צריכה להיות נמוכה מ-${NII.disability_work_start_ceiling.value.toLocaleString('he-IL')} ש"ח במשך 90 ימים רצופים במהלך 15 חודשים שקדמו למועד הגשת התביעה.</strong></p>
+        <h4 id="di-46-amount">סכום הקצבה בחישוב סופי</h4>
+        <p>הטבלה מציגה את סכום הקצבה בחישוב סופי לפי הכנסה מעבודה למקבלי קצבה בשיעור 100% או 75%.</p>
         <table style="width:100%;border-collapse:collapse;margin:15px 0;font-size:0.95em;">
           <thead><tr style="background:linear-gradient(135deg,#667eea,#764ba2);color:white;">
             <th style="padding:10px;border:1px solid #ddd;">סכום הכנסה מעבודה בש"ח</th>
@@ -1193,7 +1193,7 @@ const PAGE_DATA = {
     survivors: {
       contentFn: (NII) => `
         <p>קצבת שאירים היא קצבה חודשית המשולמת לשאירי תושב ישראל שנפטר — להבטחת אמצעי קיום מינימליים לאלמן/ה ויתומים.</p>
-        <p><em>מעודכן לינואר 2026 | מבוסס על אתר ביטוח לאומי (btl.gov.il)</em></p>
+        <p><em>מעודכן ל${NII.data_as_of.value} | מבוסס על אתר ביטוח לאומי (btl.gov.il)</em></p>
 
         <h3>פרק א׳ — תנאי הזכאות המלאים</h3>
         <p>הקצבה מגיעה למי שעונה על כל חמשת התנאים הבאים במצטבר:</p>
@@ -1302,7 +1302,7 @@ const PAGE_DATA = {
         <h4 id="su-a5">א.5 — מיהו אלמן זכאי? — תנאי הכנסה</h4>
         <ul>
           <li>היה נשוי לנפטרת, או ידוע בציבור שלה (שנה לפחות, או חצי שנה אם היה בן 55+)</li>
-          <li>הכנסותיו אינן עולות על <strong>₪${NII.survivors_income_test_no_dependents.value.toLocaleString('he-IL')} לחודש</strong> (מ-01.01.2026)</li>
+          <li>הכנסותיו אינן עולות על <strong>₪${NII.survivors_income_test_no_dependents.value.toLocaleString('he-IL')} לחודש</strong></li>
         </ul>
         <div style="background:#fff8e1;border-right:4px solid #f9a825;padding:12px 16px;border-radius:8px;margin:12px 0;">
           <strong>⚠ הערה:</strong> אם לאלמן יש ילד העונה על הגדרת יתום — לא תיערך בדיקת הכנסות כלל.
@@ -1354,7 +1354,7 @@ const PAGE_DATA = {
           <strong>⚠ הערה:</strong> נכד שרק הנפטר פרנסו — נחשב כילד לצורך הקצבה (לא נישא). הרחבה חשובה לדור השלישי.
         </div>
 
-        <h3>פרק ב׳ — סכומי הקצבה (החל מ-01.01.2026)</h3>
+        <h3>פרק ב׳ — סכומי הקצבה</h3>
 
         <h4 id="su-b1">ב.1 — קצבה לאלמן/ה</h4>
         <table style="width:100%;border-collapse:collapse;margin:15px 0;">
@@ -1554,13 +1554,13 @@ const PAGE_DATA = {
 
         <h4>2. סכום המענק</h4>
         <h5 id="su-i2a">מענק רגיל</h5>
-        <p><strong>₪${NII.death_grant.value.toLocaleString('he-IL')}</strong> (החל מ-01.01.2026)</p>
+        <p><strong>₪${NII.death_grant.value.toLocaleString('he-IL')}</strong></p>
         <h5 id="su-i2b">מענק מוגדל – נפגעי עבודה</h5>
         <p>במקרה שהנפטר היה מקבל קצבת נכות מעבודה ומתקיימים תנאים מסוימים, ישולם מענק מוגדל:</p>
         <ul>
           <li>סכום המענק המוגדל = <strong>60% מקצבת נכות מעבודה × 36</strong></li>
           <li>תנאי זכאות: הנפטר הגיע לגיל פרישה, <strong>או</strong> שדרגת נכותו הייתה 50% ומעלה</li>
-          <li>תנאי נוסף: הכנסת בן/בת הזוג הממוצעת בשנה שלפני הפטירה אינה עולה על <strong>₪${(NII.average_wage.value * 2).toLocaleString('he-IL')}</strong> (שכר ממוצע × 2, נכון ל-2026)</li>
+          <li>תנאי נוסף: הכנסת בן/בת הזוג הממוצעת בשנה שלפני הפטירה אינה עולה על <strong>₪${(NII.average_wage.value * 2).toLocaleString('he-IL')}</strong> (שכר ממוצע × 2)</li>
           <li>המוגדל משולם בשני מועדים: מחצית עם פקיעת הזכאות לקצבה, מחצית בתום שנה מהפטירה</li>
         </ul>
         <div style="background:#fff3e0;border-right:4px solid #ff9800;padding:12px 16px;border-radius:8px;margin:10px 0;">⚠️ המענק המוגדל בא <strong>במקום</strong> המענק הרגיל, לא בנוסף אליו.</div>
@@ -1726,7 +1726,7 @@ const PAGE_DATA = {
         <h3 id="tg-62">6.2 תנאי זכאות למענק</h3>
         <ul>
           <li>אין לך הכנסות מעבודה (כשכירה או כעצמאית) מגיל ${NII.women_retirement_age_r7.value} ועד גיל ${NII.women_retirement_age_r8.value}.</li>
-          <li>הכנסתך מפנסיה, מתגמולים או מקצבאות אינה עולה על <strong>₪${NII.transition_grant_income_allowed.value.toLocaleString('he-IL')} (החל ב-01.01.2026) לחודש</strong>.</li>
+          <li>הכנסתך מפנסיה, מתגמולים או מקצבאות אינה עולה על <strong>₪${NII.transition_grant_income_allowed.value.toLocaleString('he-IL')} לחודש</strong>.</li>
           <li>הכנסתך השנתית שלא מעבודה (כגון משכירות, ריבית על השקעות, מענקי פרישה וכדו') אינה עולה על <strong>₪${NII.transition_grant_annual_income_limit.value.toLocaleString('he-IL')}</strong> בשנת המס שבה מלאו לך 61 שנים.</li>
           <li>צברת תקופת ביטוח כנדרש לקבלת קצבת אזרח ותיק (60 חודשים מגיל 52 או 144 חודשים מגיל 18) או שאת פטורה מצבירת תקופת ביטוח.</li>
         </ul>
@@ -1785,7 +1785,7 @@ const PAGE_DATA = {
           <li><strong>מענק שנתי:</strong> ₪${NII.holocaust_annual_grant.value.toLocaleString('he-IL')} (למי שלא מקבלים רנטה חודשית).</li>
           <li><strong>רנטה גרמנית (BEG):</strong> תשלום חודשי משתנה + תוספת 100–400 יורו.</li>
           <li><strong>קרן סעיף 2:</strong> כ-€2,000 לרבעון.</li>
-          <li><strong>תשלום שנתי ועידת התביעות 2026:</strong> €${NII.holocaust_claims_conference_euro.value.toLocaleString('he-IL')} לשנה — לזכאי קרן הסיוע.</li>
+          <li><strong>תשלום שנתי ועידת התביעות:</strong> €${NII.holocaust_claims_conference_euro.value.toLocaleString('he-IL')} לשנה — לזכאי קרן הסיוע.</li>
           <li><strong>יוצאי רומניה/בולגריה:</strong> זכאים לקצבה מיוחדת — לבירור פנה לרשות לזכויות ניצולי השואה: *5105.</li>
 
         </ul>
@@ -1933,7 +1933,7 @@ const PAGE_DATA = {
         <table style="width:100%;border-collapse:collapse;margin:15px 0;font-size:0.95em;">
           <thead><tr style="background:linear-gradient(135deg,#667eea,#764ba2);color:white;">
             <th style="padding:10px;border:1px solid #ddd;">סוג הטבה</th>
-            <th style="padding:10px;border:1px solid #ddd;">סכומים 2026</th>
+            <th style="padding:10px;border:1px solid #ddd;">סכומים</th>
             <th style="padding:10px;border:1px solid #ddd;">נספר כהכנסה?</th>
             <th style="padding:10px;border:1px solid #ddd;">השפעה עיקרית</th>
           </tr></thead>
@@ -1964,7 +1964,7 @@ const PAGE_DATA = {
     // 10. כתובות ויצירת קשר
     // ─────────────────────────────────────────────────────────────────────
     contact: {
-      content: `
+      contentFn: (NII) => `
         <h3>10.1 המוסד לביטוח לאומי</h3>
         <ul>
           <li><strong>אתר אינטרנט:</strong> <a href="https://www.btl.gov.il" target="_blank" rel="noopener" style="color:#2E5B8A;">www.btl.gov.il</a></li>
@@ -1994,7 +1994,7 @@ const PAGE_DATA = {
 
         <h3 id="co-103">10.3 הערות חשובות</h3>
         <ul>
-          <li>כל הסכומים מעודכנים לינואר 2026 ועשויים להשתנות במהלך השנה.</li>
+          <li>כל הסכומים מעודכנים ל${NII.data_as_of.value} ועשויים להשתנות במהלך השנה.</li>
           <li>מומלץ לבדוק את הזכאות האישית במחשבונים באתר הביטוח הלאומי.</li>
           <li>יש להגיש תביעות לקצבאות בזמן — חלק מהקצבאות אינן משולמות בדיעבד.</li>
           <li>שירותים רבים ניתנים באמצעות האתר, ללא צורך בהגעה פיזית לסניף.</li>

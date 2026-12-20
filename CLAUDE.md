@@ -36,6 +36,23 @@ python BTL/support_files/senior_rights/scripts/run_nii_pipeline.py
 
 עמודים ומסמכים ציבוריים **לא** מקבלים שנה בשם הקובץ (השם נשאר קבוע משנה לשנה; השנה שאליה המידע מעודכן נכתבת בתוכן). ב-19.12.2026 שונו: `senior_citizens_rights_2026.html` → `senior_citizens_rights.html`, `survivors_benefits_guide_2026.html` → `survivors_benefits_guide.html`, `data/senior-citizens-rights-2026-data.js` → `data/senior-citizens-rights-data.js`, ושני קובצי PDF ב-`additional_guides/data/` (`נכות מול שאירים.pdf`, `זכויות_אזרחים_ותיקים_לאחר אשפוז.pdf`). הכתובות הישנות מופנות ב-301 ב-`_redirects`. **חריגים במכוון:** `data/data_YYYYMM.html` (העתק של חוזר מסוים — לכל שנה עמוד חדש), קובצי החוזרים תחת `circulars/`, ותיקיית הארכיון `support_files/files/`. מפתח `cpi_rate_2026` ושם הקבוע `SENIOR_RIGHTS_2026_DATA` לא שונו (שמות פנימיים, לא כתובות).
 
+### השנה בתוכן — `data_as_of`, נוסף 19.12.2026
+
+**אין לכתוב שנה קבועה (2026 וכו') בתוויות, כותרות, `<title>`, תפריט או פוטר.** במקום זה, בכל עמוד שמציג נתונים מ-`nii-constants.json` יש שורה אחת "הנתונים מעודכנים ל..." שנקראת מהמפתח המרכזי `data_as_of` (NII-351, ערך **טקסט**, למשל `"ינואר 2026"`):
+- בעמוד סטטי / מעטפת של עמוד מוטמע: `<span data-nii="data_as_of">ינואר 2026</span>` — `update_nii_values.py` מעדכן את הטקסט בקובץ (הוא סורק כעת גם את `new_immigrants` ו-`additional_guides/html`).
+- בתבנית JS (`contentFn`): `${nii.data_as_of.value}` / `${NII.data_as_of.value}` / `${g('data_as_of')}` לפי העמוד.
+- `circular_update.py apply` כותב את `data_as_of` לבד לפי תחולת החוזר (למשל "ינואר 2027") — אין צורך לעדכן ידנית.
+- תאריכי תחולה ליד סכום (`(החל מ-01.01.2026)`, `(2026)`, `ב-2026`) הוסרו — השורה המרכזית מחליפה אותם.
+- **נשארו במכוון כטקסט קבוע:** תאריכים היסטוריים (מדרגת גיל פרישה 01/05/2026, עדכון סיעוד 01.04.2026, "חדש 2026", שאגת הארי), משפטים עם מספר קשיח ליד תאריך (למשל "השכר הממוצע עלה 3.4% בינואר 2026"), תאריך עריכה של עמוד שאין בו נתוני ביטוח לאומי (`chanaya`, `chovaat`, `hospital_supervision`, `sampels`), שמות מסמכי מקור ב-`Information_Sources.html`, הערות קוד ו-`lastUpdate`, וה-FAQ (לא מעדכנים אותו).
+
+### גמלת סיעוד — `nursing_data_as_of`, נוסף 19.12.2026
+
+**גמלת הסיעוד צמודה לשכר המינימום** (לא למדד) ומתעדכנת **בכל פעם ששכר המינימום מתעדכן** — לעיתים יותר מפעם בשנה, ולא בחוזר ינואר (אושר ע"י יאיר). ב-2026: שכר המינימום עלה ב-01.04.2026 (6,443.85), וסכומי הסיעוד בביטוח לאומי עודכנו מ-01.08.2026 (+3.0%). לכן:
+- לסכומי הסיעוד תאריך משלהם — `nursing_data_as_of` (NII-352, טקסט, "אוגוסט 2026"), **לא** `data_as_of`. מוצג בכותרת `nursing_care_benefit_guide.html`, בסעיפי הסיעוד ב-`senior-citizens-rights-data.js`/`senior_rights_full_data.js`, מעל טבלת הסיעוד ב-`financial-tables-and-definitions.html` וב-`zchuyot_achrei_ishpuz.html`.
+- **אסור לכתוב "גמלאות הסיעוד עלו ב-X% (מדד) בינואר".**
+- `circular_update.py` **לא** נוגע בסכומי הסיעוד ולא ב-`nursing_data_as_of` — מעדכנים ידנית: סכומי הסיעוד (NII-117–127, 134, 178, 320–323) + `nursing_data_as_of` (value + updated), `updated` תמיד בפורמט `YYYY-MM`, ואז `run_nii_pipeline.py`.
+- `run_nii_pipeline.py` (סעיף 4ב) מזהיר אם `minimum_wage_monthly` עודכן אחרי סכומי הסיעוד (כנראה צריך לעדכן אותם — יכול להיות פער של כמה חודשים כמו ב-2026), או אם `nursing_data_as_of` ישן מהסכומים. מבחן ההכנסות לסיעוד (NII-128/129/169/170) מתעדכן במועד נפרד (01.04.2026) ואינו חלק מהבדיקה.
+
 ### עדכון שנתי מחוזר שיעורי התשלום (ינואר) — נוסף 12.12.2026
 
 עד לתאריך זה לא היה תהליך מתועד לעדכון מהחוזר — הערכים הוקלדו ידנית ל-`nii-constants.json` (כך נכנסה טעות ההקלדה של החוזר עצמו, 2,874 במקום 3,000 ליחיד + 2 ילדים, NII-005). התהליך החדש, עם הוראות מלאות ב-`BTL/support_files/senior_rights/circulars/README.md`:

@@ -93,13 +93,13 @@ const PATH_DESCRIPTIONS = {
   'senior_rights/old_pension_income_test_full_guide.html':
     'מדריך מלא לחישוב זכאות וסכום קצבת זקנה חלקית לפי מבחן הכנסות (עבודה ונכסים), כולל דוגמאות חישוב ותקרות הכנסה מדויקות.',
   'senior_rights/senior_citizens_rights.html':
-    'מדריך מקיף לזכויות אזרחים ותיקים בישראל לשנת 2026: קצבת זקנה, השלמת הכנסה, סיעוד, נכות, מענקים וקישורים למקורות רשמיים.',
+    'מדריך מקיף לזכויות אזרחים ותיקים בישראל: קצבת זקנה, השלמת הכנסה, סיעוד, נכות, מענקים וקישורים למקורות רשמיים.',
   'senior_rights/senior_rights_full.html':
     'מדריך מקיף לכל זכויות האזרח הוותיק בביטוח הלאומי: קצבת זקנה, השלמת הכנסה, שאירים, נכות, סיעוד וניצולי שואה במקום אחד.',
   'senior_rights/sherutim_meiuchadim.html':
     'מדריך מקצועי מקיף לקצבת שירותים מיוחדים (שר"מ): תנאי הזכאות, רמות הקצבה והסכומים, האינטראקציה עם קצבת נכות כללית והבטחת הכנסה, תהליך התביעה והערעור, ומה קורה בהגיע גיל הפרישה.',
   'senior_rights/survivors_benefits_guide.html':
-    'מדריך מקיף לקצבת שאירים בביטוח הלאומי לשנת 2026: תנאי זכאות, סכומים, מבחן הכנסות ושאלות נפוצות.',
+    'מדריך מקיף לקצבת שאירים בביטוח הלאומי: תנאי זכאות, סכומים, מבחן הכנסות ושאלות נפוצות.',
   'senior_rights/women_transition_benefit_guide.html':
     'מדריך למענק מעבר לנשים בגיל 62 שאינן זכאיות עדיין לקצבת זקנה: תנאי זכאות וסכום המענק.',
 };
@@ -136,10 +136,10 @@ const PATH_TITLES = {
   'senior_rights/hospital_supervision_guide.html': '🛏️ מדריך מפורט להשגחה אישית למאושפז בבית החולים',
   'senior_rights/nursing_home_guide.html': '🏥 מדריך מפורט בנושא מוסד אישפוז',
   'senior_rights/old_pension_income_test_full_guide.html': '📊 מדריך לחישוב זכאות וסכום קצבת זיקנה חלקית',
-  'senior_rights/senior_citizens_rights.html': '📘 זכויות אזרחים ותיקים 2026 - מדריך מקיף',
+  'senior_rights/senior_citizens_rights.html': '📘 זכויות אזרחים ותיקים - מדריך מקיף',
   'senior_rights/senior_rights_full.html': '🌟 זכויות אזרחים ותיקים',
   'senior_rights/sherutim_meiuchadim.html': '🧾 קצבת שירותים מיוחדים - שר"מ',
-  'senior_rights/survivors_benefits_guide.html': '👨‍👩‍👧 מדריך מקיף לקצבת שאירים 2026',
+  'senior_rights/survivors_benefits_guide.html': '👨‍👩‍👧 מדריך מקיף לקצבת שאירים',
   'senior_rights/women_transition_benefit_guide.html': '👩 מדריך מפורט למענק מעבר לנשים',
 };
 

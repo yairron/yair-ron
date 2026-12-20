@@ -6,7 +6,7 @@
     <meta name="description" content="טבלאות מרוכזות של סכומים, תקרות הכנסה והגדרות מרכזיות בביטוח הלאומי לאזרחים ותיקים, מסודרות לפי נושא.">
   <link rel="canonical" href="https://yairron.com/btl/senior_rights/financial-tables-and-definitions">
 <link rel="alternate" type="text/html" href="https://yairron.com/btl/ai-content/btl-income-test.html">
-<title>טבלאות סכומים כספיים והגדרות 2026</title>
+<title>טבלאות סכומים כספיים והגדרות</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Assistant:wght@300;400;600;700;800&family=Varela+Round&display=swap" rel="stylesheet">
@@ -270,7 +270,7 @@
         <h1>📊 טבלאות סכומים כספיים והגדרות</h1>
         <p class="support-info">ביטוח לאומי — נתונים כספיים עדכניים</p>
         <p class="subtitle">סכומים, תקרות והגדרות מסודרות לפי נושא</p>
-        <div class="update-badge">מעודכן לינואר 2026</div>
+        <div class="update-badge">הנתונים מעודכנים ל<span data-nii="data_as_of">ינואר 2026</span></div>
     </header>
 
     <div id="content"><div class="accordions-container">
@@ -500,7 +500,7 @@
 
 
 
-<div class="sub-accordion" data-level="2"><div class="sub-accordion-header"><div class="sub-accordion-title">רמות טיפול וסכומים</div></div><div class="sub-accordion-content"><div class="sub-accordion-body"><table class="data-table">
+<div class="sub-accordion" data-level="2"><div class="sub-accordion-header"><div class="sub-accordion-title">רמות טיפול וסכומים</div></div><div class="sub-accordion-content"><div class="sub-accordion-body"><p class="note">סכומי גמלת הסיעוד מעודכנים לאוגוסט 2026. הם צמודים לשכר המינימום ומתעדכנים בכל פעם ששכר המינימום מתעדכן — לעיתים יותר מפעם בשנה, ולא בינואר עם המדד.</p><table class="data-table">
   <thead><tr><th>רמת גמלה</th><th>שווי כספי מלא (₪)</th><th>המרה כספית מרבית (₪)</th></tr></thead>
   <tbody>
     <tr><td>רמה 1</td><td class="amount">1,708</td><td>—</td></tr>
@@ -511,6 +511,7 @@
     <tr><td>רמה 6</td><td class="amount">7,452</td><td class="amount">994</td></tr>
   </tbody>
 </table><p class="note">המרה כספית מרבית — הסכום שניתן לקבל במזומן במקום שירות (חל מרמה 2 ומעלה).</p><p class="note">שווי שעת טיפול — רמה 1: <strong>₪311</strong></p><p class="note">שווי שעת טיפול — רמות 2–6: <strong>₪248</strong></p></div></div></div>
+
 
 
 
@@ -853,7 +854,7 @@
             <span class="info-box-icon">ℹ️</span>
             <h3>שימו לב</h3>
         </div>
-        <p>הנתונים מתייחסים לינואר 2026 ומבוססים על חוזר תשלומים 33 של המוסד לביטוח לאומי. המידע מוצג לצורך עיון בלבד ואינו מהווה ייעוץ משפטי או אחר.</p>
+        <p>הנתונים מתייחסים ל<span data-nii="data_as_of">ינואר 2026</span> ומבוססים על חוזר התשלומים השנתי של המוסד לביטוח לאומי. המידע מוצג לצורך עיון בלבד ואינו מהווה ייעוץ משפטי או אחר.</p>
     </div>
 
     <footer>
@@ -907,7 +908,7 @@ function contentOldAge() {
 
 <h2>סכומי קצבה בסיסית</h2>
 <div class="def-box" style="background:#E8F5E9;border-right-color:var(--success);margin-bottom:10px;">
-  <p>⬆️ קצבאות אזרח ותיק עלו ב-${g('cpi_rate_2026')}% בינואר 2026 (הצמדה למדד המחירים)</p>
+  <p>⬆️ קצבאות אזרח ותיק עלו ב-${g('cpi_rate_2026')}% ב${g('data_as_of')} (הצמדה למדד המחירים)</p>
 </div>
 <table class="data-table">
   <thead><tr><th>מצב</th><th>סכום חודשי (₪)</th></tr></thead>
@@ -1093,6 +1094,7 @@ function contentNursing() {
 </div>
 
 <h2>רמות טיפול וסכומים</h2>
+<p class="note">סכומי גמלת הסיעוד מעודכנים ל${g('nursing_data_as_of')}. הם צמודים לשכר המינימום ומתעדכנים בכל פעם ששכר המינימום מתעדכן — לעיתים יותר מפעם בשנה, ולא בינואר עם המדד.</p>
 <table class="data-table">
   <thead><tr><th>רמת גמלה</th><th>שווי כספי מלא (₪)</th><th>המרה כספית מרבית (₪)</th></tr></thead>
   <tbody>

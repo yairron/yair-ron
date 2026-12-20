@@ -321,6 +321,7 @@ def uncovered_keys(mapping, nii, base_eff):
     covered.update(d["key"] for d in mapping.get("derived", []))
     if mapping.get("average_wage"):
         covered.add(mapping["average_wage"]["key"])
+    covered.add("data_as_of")  # מתעדכן אוטומטית ב-write_nii
     return [(k, v) for k, v in nii.items()
             if isinstance(v, dict) and v.get("updated") == base_eff and k not in covered]
 
@@ -368,6 +369,14 @@ def write_nii(updates, circ_meta, values=True):
         month_name = {v: k for k, v in MONTHS.items()}[mo]
         text = re.sub(r'(\n    "source":\s*)"[^"]*"', lambda m: f'{m.group(1)}"חוזר תשלומים {circ_meta.get("number")}, {month_name} {y}"', text, count=1)
         text = re.sub(r'(\n    "last_updated":\s*)"[^"]*"', lambda m: f'{m.group(1)}"{date.today():%d.%m.%Y}"', text, count=1)
+        # data_as_of — המועד שמוצג באתר בשורת "הנתונים מעודכנים ל..." (ערך טקסט, לא מספר)
+        s, e = locate_block(text, "data_as_of")
+        if s is not None:
+            b = text[s:e]
+            b = re.sub(r'("value":\s*)"[^"]*"', lambda mm: f'{mm.group(1)}"{month_name} {y}"', b, count=1)
+            b = re.sub(r'("updated":\s*)"[^"]*"', lambda mm: f'{mm.group(1)}"{circ_meta["effective"]}"', b, count=1)
+            b = re.sub(r'("source":\s*)"[^"]*"', lambda mm: f'{mm.group(1)}"{circ_label(circ_meta)} — תחולת החוזר"', b, count=1)
+            text = text[:s] + b + text[e:]
     for key, value, upd, source in updates:
         start, end = locate_block(text, key)
         if start is None:

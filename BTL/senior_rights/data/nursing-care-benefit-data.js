@@ -19,7 +19,7 @@ const NURSING_CARE_DATA = {
               </ul>`
             },
             {
-              "title": "מבחן הכנסות (מעודכן ל-2026)",
+              "title": "מבחן הכנסות",
               contentFn: (nii) => {
                 const v = key => nii[key] ? nii[key].value : 0;
                 const fmt = n => Math.round(n).toLocaleString('he-IL');

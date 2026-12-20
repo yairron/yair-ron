@@ -51,7 +51,7 @@
                         { text: 'ה. תוספת דחייה',                                 href: bp + 'senior_rights/senior_rights_full.html#op-13e' },
                         { text: 'ו. הגדרת בן/ת זוג לצורך התוספת',                href: bp + 'senior_rights/senior_rights_full.html#op-13f' },
                     ]},
-                    { text: '1.4 סכומי הקצבה הבסיסית 2026',                       href: bp + 'senior_rights/senior_rights_full.html#op-14' },
+                    { text: '1.4 סכומי הקצבה הבסיסית',                       href: bp + 'senior_rights/senior_rights_full.html#op-14' },
                     { text: '1.5 תוספת ותק',                                      href: bp + 'senior_rights/senior_rights_full.html#op-15' },
                     { text: '1.6 תוספת דחיית קצבה',                               href: bp + 'senior_rights/senior_rights_full.html#op-16' },
                     { text: '1.7 תשלום רטרואקטיבי',                               href: bp + 'senior_rights/senior_rights_full.html#op-17' },
@@ -106,7 +106,7 @@
                 ]},
                 { text: '❤️ גמלת סיעוד', children: [
                     { text: '3.1 תנאי זכאות',                                     href: bp + 'senior_rights/senior_rights_full.html#nu-31' },
-                    { text: '3.2 רמות גמלת הסיעוד 2026',                          href: bp + 'senior_rights/senior_rights_full.html#nu-32' },
+                    { text: '3.2 רמות גמלת הסיעוד',                          href: bp + 'senior_rights/senior_rights_full.html#nu-32' },
                     { text: '3.3 מבחן הכנסות לגמלת סיעוד',                        href: bp + 'senior_rights/senior_rights_full.html#nu-33' },
                     { text: '3.4 אפשרויות מימוש הגמלה',                           href: bp + 'senior_rights/senior_rights_full.html#nu-34' },
                 ]},
@@ -264,12 +264,12 @@
         ]},
         {
             icon: '📖', text: 'מדריכים מפורטים', children: [
-                { icon: '📘', text: 'זכויות אזרחים ותיקים 2026', children: [
+                { icon: '📘', text: 'זכויות אזרחים ותיקים', children: [
                     { text: 'קצבת אזרח ותיק', children: [
                         { text: 'גילאי פרישה וזכאות',                  href: bp + 'senior_rights/senior_citizens_rights.html#sc-p-ages' },
                         { text: 'תקופת אכשרה',                         href: bp + 'senior_rights/senior_citizens_rights.html#sc-p-achshara' },
                         { text: 'מבחן הכנסות',                         href: bp + 'senior_rights/senior_citizens_rights.html#sc-p-income-test' },
-                        { text: 'סכומי הקצבה הבסיסית 2026',            href: bp + 'senior_rights/senior_citizens_rights.html#sc-p-amounts' },
+                        { text: 'סכומי הקצבה הבסיסית',            href: bp + 'senior_rights/senior_citizens_rights.html#sc-p-amounts' },
                         { text: 'תוספת ותק',                           href: bp + 'senior_rights/senior_citizens_rights.html#sc-p-seniority' },
                         { text: 'תוספת דחיית קצבה',                    href: bp + 'senior_rights/senior_citizens_rights.html#sc-p-deferral' },
                         { text: 'תשלום רטרואקטיבי',                    href: bp + 'senior_rights/senior_citizens_rights.html#sc-p-retro' },
@@ -290,7 +290,7 @@
                     ]},
                     { text: 'גמלת סיעוד', children: [
                         { text: 'תנאי זכאות',                          href: bp + 'senior_rights/senior_citizens_rights.html#sc-nu-conditions' },
-                        { text: 'סכומי גמלת סיעוד 2026', children: [
+                        { text: 'סכומי גמלת סיעוד', children: [
                             { text: 'גמלה מלאה — שווי כספי',           href: bp + 'senior_rights/senior_citizens_rights.html#sc-nu-full' },
                             { text: 'חצי גמלה',                        href: bp + 'senior_rights/senior_citizens_rights.html#sc-nu-half' },
                         ]},
@@ -307,7 +307,7 @@
                     ]},
                     { text: 'קצבת שארים', children: [
                         { text: 'זכאים לקצבה',                        href: bp + 'senior_rights/senior_citizens_rights.html#sc-su-eligible' },
-                        { text: 'סכומי קצבת שארים 2026', children: [
+                        { text: 'סכומי קצבת שארים', children: [
                             { text: 'אלמן/אלמנה',                      href: bp + 'senior_rights/senior_citizens_rights.html#sc-su-widow' },
                             { text: 'יתום',                            href: bp + 'senior_rights/senior_citizens_rights.html#sc-su-orphan' },
                             { text: 'תוספת למשפחה',                    href: bp + 'senior_rights/senior_citizens_rights.html#sc-su-family' },
@@ -330,7 +330,7 @@
                         { text: 'סיכום והערות חשובות',                href: bp + 'senior_rights/senior_citizens_rights.html#sc-co-summary' },
                     ]},
                 ]},
-                { icon: '⚖️', text: 'נכות כללית מול שאירים 2026', children: [
+                { icon: '⚖️', text: 'נכות כללית מול שאירים', children: [
                     { text: 'חובה לבחור בין הקצבאות',            href: bp + 'senior_rights/nechut_vs_shairim.html#nvs-choose' },
                     { text: 'השוואת סכומים ותקרות',               href: bp + 'senior_rights/nechut_vs_shairim.html#nvs-amounts' },
                     { text: 'השוואת יתרונות',                     href: bp + 'senior_rights/nechut_vs_shairim.html#nvs-advantages' },
@@ -364,11 +364,11 @@
                     { text: 'הבהרות מעשיות',                             href: bp + 'senior_rights/old_pension_income_test_full_guide.html#op-clarifications' },
                     { text: 'דוגמאות',                                   href: bp + 'senior_rights/old_pension_income_test_full_guide.html#op-examples' },
                 ]},
-                { icon: '👨‍👩‍👧', text: 'מדריך קצבת שאירים 2026', children: [
+                { icon: '👨‍👩‍👧', text: 'מדריך קצבת שאירים', children: [
                     { text: 'מהי קצבת שאירים',                         href: bp + 'senior_rights/survivors_benefits_guide.html#sv-what' },
                     { text: 'מי הם שאירים',                            href: bp + 'senior_rights/survivors_benefits_guide.html#sv-who' },
                     { text: 'תנאי הזכאות',                             href: bp + 'senior_rights/survivors_benefits_guide.html#sv-conditions' },
-                    { text: 'סכומי הקצבה 2026',                        href: bp + 'senior_rights/survivors_benefits_guide.html#sv-amounts' },
+                    { text: 'סכומי הקצבה',                        href: bp + 'senior_rights/survivors_benefits_guide.html#sv-amounts' },
                     { text: 'תוספת דמי מחיה ליתומים',                  href: bp + 'senior_rights/survivors_benefits_guide.html#sv-livelihood' },
                     { text: 'מבחן הכנסות לאלמן',                       href: bp + 'senior_rights/survivors_benefits_guide.html#sv-income-test' },
                     { text: 'תקופות ביטוח לאישה נשואה',                href: bp + 'senior_rights/survivors_benefits_guide.html#sv-special-periods' },
@@ -502,7 +502,7 @@
             ]
         },
         {
-            icon: '📊', text: 'עדכוני ביטוח לאומי 2026', children: [
+            icon: '📊', text: 'עדכוני ביטוח לאומי', children: [
                 { icon: '✅', text: 'עדכון 01.2026 קצבאות זקנה ושאירים', children: [
                     { text: 'א. קצבת אזרח ותיק בסיסית',               href: bp + 'senior_rights/data/data_202601.html#data-alef' },
                     { text: 'ב. קצבת שאירים בסיסית',                   href: bp + 'senior_rights/data/data_202601.html#data-bet' },

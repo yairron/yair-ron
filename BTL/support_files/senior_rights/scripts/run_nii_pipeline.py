@@ -179,6 +179,48 @@ def scan(values):
     return hits
 
 
+# גמלת סיעוד — צמודה לשכר המינימום ומתעדכנת בכל פעם שהוא מתעדכן (לא בחוזר ינואר). נוסף 19.12.2026
+NURSING_AMOUNT_KEYS = (
+    [f"nursing_level_{i}_cash" for i in range(1, 7)]
+    + [f"nursing_level_{i}_cash_foreign_worker" for i in range(3, 7)]
+    + [f"nursing_level_{i}_conversion" for i in range(2, 7)]
+    + ["nursing_level_1_hour_value", "nursing_levels_2_6_hour_value"]
+)
+
+
+def ym(s):
+    """'2026-08' / '01.08.2026' / '08.2026' → '2026-08' (או None)."""
+    s = str(s or "")
+    m = re.fullmatch(r"(\d{4})-(\d{2})", s)
+    if m:
+        return s
+    m = re.fullmatch(r"(?:\d{2}\.)?(\d{2})\.(\d{4})", s)
+    return f"{m.group(2)}-{m.group(1)}" if m else None
+
+
+def nursing_check():
+    """אזהרות בלבד: שכר המינימום עודכן אחרי סכומי הסיעוד, או שתאריך הסיעוד באתר לא תואם לסכומים."""
+    nii = json.loads(NII_PATH.read_text(encoding="utf-8"))
+    warns = []
+    mw = ym(nii.get("minimum_wage_monthly", {}).get("updated"))
+    asof = ym(nii.get("nursing_data_as_of", {}).get("updated"))
+    amounts = {k: ym(nii[k].get("updated")) for k in NURSING_AMOUNT_KEYS if k in nii}
+    bad = [k for k, v in amounts.items() if v is None]
+    if bad:
+        warns.append("תאריך updated לא בפורמט YYYY-MM: " + ", ".join(bad))
+    dates = [v for v in amounts.values() if v]
+    if mw and dates and mw > min(dates):
+        old = [k for k, v in amounts.items() if v and v < mw]
+        warns.append(f"שכר המינימום עודכן ב-{mw}, אחרי סכומי סיעוד אלה — כנראה צריך לעדכן אותם: " + ", ".join(old))
+    if asof and dates and max(dates) > asof:
+        warns.append(f"nursing_data_as_of ({asof}) ישן מסכומי הסיעוד ({max(dates)}) — לעדכן את התאריך המוצג באתר")
+    for w in warns:
+        print("  ⚠️  " + w)
+    if not warns:
+        print(f"  ✅ סכומי הסיעוד ({max(dates) if dates else '?'}) תואמים לשכר המינימום ({mw}) ולתאריך המוצג ({asof})")
+    return len(warns)
+
+
 def main(args):
     check_only = "--check-only" in args
     results = []
@@ -203,6 +245,9 @@ def main(args):
                            capture_output=True)
             print("\n  (דוחות parity הוחזרו לגרסה שב-git)")
 
+    print("\n4ב. גמלת סיעוד מול שכר המינימום")
+    nursing_warns = nursing_check()
+
     print("\n5. סריקת סכומים ישנים באתר")
     vals = old_values(args)
     hits = 0
@@ -220,6 +265,8 @@ def main(args):
         print(f"❌ {len(failed)} שלבים נכשלו: " + ", ".join(failed))
     elif results:
         print(f"✅ כל {len(results)} השלבים עברו.")
+    if nursing_warns:
+        print(f"⚠️  {nursing_warns} אזהרות בגמלת סיעוד (סעיף 4ב).")
     if hits:
         print(f"⚠️  {hits} מופעים חשודים של סכומים ישנים — לבדוק אחד-אחד (לא כל מופע הוא שגיאה).")
     return 1 if failed else 0
