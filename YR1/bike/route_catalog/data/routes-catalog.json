@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-18T18:15:29",
-  "route_count": 581,
+  "generated_at": "2026-12-20T05:49:43",
+  "route_count": 582,
   "routes": [
     {
       "id": 698,
@@ -15043,6 +15043,36 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2026-12-07 סובב דרום רמה.jpg"
+    },
+    {
+      "id": 806,
+      "file_name": "2026-12-19_כברי אדמית זרעית -שתולה-שטח.gpx",
+      "gpx_path": "GPX_files/2026-12-19_כברי אדמית זרעית -שתולה-שטח.gpx",
+      "date": "2026-12-19",
+      "date_source": "שם קובץ",
+      "activity": "רכיבת אופניים",
+      "source": "הקלטה",
+      "distance_km": 53.59,
+      "elevation_gain_m": 893,
+      "elevation_loss_m": 899,
+      "point_count": 15229,
+      "start_lat": 33.01795,
+      "start_lon": 35.14374,
+      "end_lat": 33.01793,
+      "end_lon": 35.14375,
+      "regions": [
+        "צפון"
+      ],
+      "settlements": [
+        "כפר רוזנואלד (זרעית)",
+        "כברי",
+        "אדמית"
+      ],
+      "settlements_found": true,
+      "invalid": false,
+      "removed_points": 0,
+      "driving": [],
+      "thumbnail": "thumbnails/2026-12-19_כברי אדמית זרעית -שתולה-שטח.jpg"
     },
     {
       "id": 728,
