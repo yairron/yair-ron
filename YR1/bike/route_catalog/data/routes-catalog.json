@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-20T05:49:43",
-  "route_count": 582,
+  "generated_at": "2026-12-25T20:53:35",
+  "route_count": 585,
   "routes": [
     {
       "id": 698,
@@ -5907,6 +5907,36 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/2017-06-20_תל אביב-יפו_בני ברק.jpg"
+    },
+    {
+      "id": 807,
+      "file_name": "2018-02-15 סינגל מצובה סינגל חניתה יציאה ממצובה.gpx",
+      "gpx_path": "GPX_files/2018-02-15 סינגל מצובה סינגל חניתה יציאה ממצובה.gpx",
+      "date": "2018-02-15",
+      "date_source": "שם קובץ",
+      "activity": "רכיבת אופניים",
+      "source": "הקלטה",
+      "distance_km": 30.09,
+      "elevation_gain_m": 580,
+      "elevation_loss_m": 576,
+      "point_count": 2557,
+      "start_lat": 33.06378,
+      "start_lon": 35.15766,
+      "end_lat": 33.06375,
+      "end_lon": 35.15773,
+      "regions": [
+        "צפון"
+      ],
+      "settlements": [
+        "מצובה",
+        "חניתה",
+        "שלומי"
+      ],
+      "settlements_found": true,
+      "invalid": false,
+      "removed_points": 0,
+      "driving": [],
+      "thumbnail": "thumbnails/2018-02-15 סינגל מצובה סינגל חניתה יציאה ממצובה.jpg"
     },
     {
       "id": 84,
@@ -15075,6 +15105,36 @@
       "thumbnail": "thumbnails/2026-12-19_כברי אדמית זרעית -שתולה-שטח.jpg"
     },
     {
+      "id": 808,
+      "file_name": "2026-12-24 סינגל מצובה לפארק גורן וחזרה למצובה על דרך עפר.gpx",
+      "gpx_path": "GPX_files/2026-12-24 סינגל מצובה לפארק גורן וחזרה למצובה על דרך עפר.gpx",
+      "date": "2026-12-24",
+      "date_source": "שם קובץ",
+      "activity": "רכיבת אופניים",
+      "source": "הקלטה",
+      "distance_km": 16.92,
+      "elevation_gain_m": 282,
+      "elevation_loss_m": 288,
+      "point_count": 7786,
+      "start_lat": 33.06515,
+      "start_lon": 35.16073,
+      "end_lat": 33.06519,
+      "end_lon": 35.16076,
+      "regions": [
+        "צפון"
+      ],
+      "settlements": [
+        "מצובה",
+        "יערה",
+        "עבדון"
+      ],
+      "settlements_found": true,
+      "invalid": false,
+      "removed_points": 0,
+      "driving": [],
+      "thumbnail": "thumbnails/2026-12-24 סינגל מצובה לפארק גורן וחזרה למצובה על דרך עפר.jpg"
+    },
+    {
       "id": 728,
       "file_name": "ibt10_smadar shaharut_2022.gpx",
       "gpx_path": "GPX_files/ibt10_smadar shaharut_2022.gpx",
@@ -15967,6 +16027,36 @@
       "removed_points": 0,
       "driving": [],
       "thumbnail": "thumbnails/חנניה חזון תיכנון.jpg"
+    },
+    {
+      "id": 809,
+      "file_name": "יחיעם כליל ינוח כפר ורדים סינגל יחיעם תכנון.gpx",
+      "gpx_path": "GPX_files/יחיעם כליל ינוח כפר ורדים סינגל יחיעם תכנון.gpx",
+      "date": "2026-12-25",
+      "date_source": "תאריך שינוי הקובץ (גיבוי)",
+      "activity": "רכיבת אופניים (לפי מרחק)",
+      "source": "תכנון מסלול",
+      "distance_km": 23.74,
+      "elevation_gain_m": 670,
+      "elevation_loss_m": 691,
+      "point_count": 896,
+      "start_lat": 32.99763,
+      "start_lon": 35.21638,
+      "end_lat": 33.00715,
+      "end_lon": 35.20938,
+      "regions": [
+        "צפון"
+      ],
+      "settlements": [
+        "יחיעם",
+        "יאנוח-ג'ת",
+        "עין יעקב"
+      ],
+      "settlements_found": true,
+      "invalid": false,
+      "removed_points": 0,
+      "driving": [],
+      "thumbnail": "thumbnails/יחיעם כליל ינוח כפר ורדים סינגל יחיעם תכנון.jpg"
     },
     {
       "id": 722,

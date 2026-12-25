@@ -8,12 +8,15 @@
 ואם אין - wpt, בדיוק לפי הסדר של build_routes_catalog.extract_track_points),
 או מחליף <ele> קיים כשכל ערכי הגובה בקובץ הם 0 (ייצוא gpx.studio בלי בקשת גובה).
 קואורדינטות, סדר נקודות, זמנים ושם הקובץ לא משתנים. קובץ שיש בו כבר גובה אמיתי
-(לפחות ערך אחד שונה מ-0) - מדולג.
+(לפחות ערך אחד שונה מ-0) - מדולג, אלא אם ניתן --force (נוסף 25.12.2026): אז כל
+ערכי הגובה בקובץ מוחלפים בערכי SRTM ונקודות חסרות גובה מקבלות גובה - לקובץ שהגובה
+בו חלקי או לא אמין (למשל ייצוא מעורך המסלולים שבו חלק מהקטעים בלי <ele>).
 
 שימוש:
   python add_elevation.py                 # כל הקבצים בתיקייה שצריכים גובה
   python add_elevation.py "file1.gpx" ... # רק קבצים מסוימים
   python add_elevation.py --dry-run       # רק מדווח מה יקרה, בלי לכתוב
+  python add_elevation.py --force "x.gpx" # החלפת כל הגבהים בקובץ + השלמת החסרים
 
 אחרי ההרצה - commit רגיל: ה-pre-commit hook בונה מחדש את הקטלוג ומחשב טיפוס/ירידה.
 הגבלה ידועה: בקובץ דליל (נקודה כל כמה מאות מטרים) הטיפוס המחושב יהיה נמוך מהאמיתי,
@@ -130,7 +133,11 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="*")
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--force", action="store_true",
+                    help="להחליף את כל ערכי הגובה הקיימים (רק עם שמות קבצים מפורשים)")
     args = ap.parse_args()
+    if args.force and not args.files:
+        ap.error("--force דורש שמות קבצים מפורשים")
     gpx_dir = builder.get_gpx_dir()
     paths = [gpx_dir / f for f in args.files] if args.files else sorted(
         p for p in gpx_dir.iterdir() if p.suffix.lower() == ".gpx")
@@ -143,7 +150,7 @@ def main():
         if not tag:
             continue
         points = scan(text, tag)
-        if not points or not needs_elevation(points):
+        if not points or not (args.force or needs_elevation(points)):
             if args.files:
                 print(f"  [דילוג - כבר יש גובה] {p.name}")
             continue
