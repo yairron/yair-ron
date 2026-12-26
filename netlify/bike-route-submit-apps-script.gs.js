@@ -18,12 +18,19 @@
 // במייל נקרא בשם המסלול - אותו מפתח שנכתב לגיליון. כך שמירת הקובץ כמו שהוא ב-GPX_files
 // מספיקה כדי ש-sync_route_notes.py יתאים את ההערות למסלול (ההתאמה לפי שם קובץ מדויק).
 // ההערות מופיעות באתר רק אחרי שהקובץ נוסף לקטלוג - עד אז השורה רק יושבת בגיליון.
+//
+// קטעים קשים ומכשולים (נוסף 27.12.2026): סימונים מהטופס (body.markings, נבדקו כבר ב-Netlify)
+// נכתבים כשורות בלשונית MARK_SUGGESTIONS_TAB באותו גיליון - נוצרת לבד בפעם הראשונה. חמש
+// העמודות הראשונות זהות ללשונית "סימוני שבילים" (תאריך | סוג | הערה | נ.צ | אורך), כך שאישור =
+// העתקת עמודות A-E לשם והרצת sync_trail_markings.py. הסימונים גם מפורטים במייל.
 
 const MAX_GPX_BYTES = 5 * 1024 * 1024;   // אותו מקסימום כמו בטופס (5MB)
 const MAX_PER_IP_PER_HOUR = 5;          // הגנה מספאם - מאותה כתובת IP
 const MAX_PER_DAY = 40;                 // תקרה כוללת, הרבה מתחת למכסת Gmail (100 מיילים ביום)
 const ROUTE_NOTES_SHEET_ID = '15Qwh3dBu-TIcuiyIzyUREnpfVEUcB2d4o9liY3gmBgg';
 const ROUTE_NOTES_TAB = 'Form Responses 1';   // אם שמה ישתנה - נופלים ללשונית הראשונה
+const MARK_SUGGESTIONS_TAB = 'הצעות סימון';
+const MARK_HEADERS = ['תאריך', 'סוג', 'הערה', 'נ.צ', "אורך (מ')", 'מסלול', 'התקבל'];
 
 function doPost(e) {
   try {
@@ -59,6 +66,8 @@ function doPost(e) {
     gpxBlob.setContentType('application/gpx+xml');
 
     const notesStatus = appendRouteNotes(routeKey, clean(body.notes, 3000), clean(body.places, 500));
+    const markings = Array.isArray(body.markings) ? body.markings.slice(0, 20) : [];
+    const marksStatus = appendMarkSuggestions(routeKey, markings);
 
     const senderEmail = clean(body.senderEmail, 200);
     const validSender = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(senderEmail);
@@ -66,8 +75,8 @@ function doPost(e) {
 
     const mail = {
       to: owner,
-      subject: '🚵 מסלול חדש לקטלוג: ' + routeName,
-      htmlBody: buildHtml(body, routeName, fileName, routeKey, notesStatus),
+      subject: '🚵 מסלול חדש לקטלוג: ' + routeName + (markings.length ? ' (+' + markings.length + ' סימוני קושי)' : ''),
+      htmlBody: buildHtml(body, routeName, fileName, routeKey, notesStatus, markings, marksStatus),
       attachments: [gpxBlob],
       name: 'קטלוג מסלולים - טופס הוספה',
     };
@@ -120,13 +129,61 @@ function appendRouteNotes(routeKey, notes, places) {
   }
 }
 
+// שורה לכל סימון בלשונית "הצעות סימון" (נוצרת עם כותרות אם לא קיימת). התאים בפורמט טקסט:
+// אחרת "33.055040,35.199981" או תאריך היו מומרים למספר/תאריך של הגיליון. כישלון לא מפיל
+// את ההגשה - הסימונים עדיין מפורטים במייל.
+function appendMarkSuggestions(routeKey, markings) {
+  if (!markings.length) return '';
+  try {
+    const ss = SpreadsheetApp.openById(ROUTE_NOTES_SHEET_ID);
+    let sheet = ss.getSheetByName(MARK_SUGGESTIONS_TAB);
+    if (!sheet) {
+      sheet = ss.insertSheet(MARK_SUGGESTIONS_TAB);
+      sheet.getRange(1, 1, 1, MARK_HEADERS.length).setValues([MARK_HEADERS]).setFontWeight('bold');
+      sheet.setFrozenRows(1);
+    }
+    const received = Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'yyyy-MM-dd HH:mm');
+    const rows = markings.map(function (m) { return markRow(m).concat([asText(routeKey), received]); });
+    const range = sheet.getRange(sheet.getLastRow() + 1, 1, rows.length, MARK_HEADERS.length);
+    range.setNumberFormat('@').setValues(rows);
+    return markings.length + ' סימונים נוספו ללשונית "' + MARK_SUGGESTIONS_TAB + '". לאישור: להעתיק את עמודות A-E ' +
+      'ללשונית "סימוני שבילים" (אחרי שהמסלול נוסף לקטלוג) ולהריץ sync_trail_markings.py.';
+  } catch (err) {
+    return 'שגיאה בהוספה ללשונית "' + MARK_SUGGESTIONS_TAB + '" (' + String(err && err.message || err) +
+      ') - הסימונים מפורטים למעלה.';
+  }
+}
+
+// [תאריך, סוג, הערה, נ.צ, אורך] - בדיוק הפורמט של "סימוני שבילים" (ראו sync_trail_markings.py)
+function markRow(m) {
+  const coords = (m.coords || []).map(function (c) { return Number(c[0]).toFixed(6) + ',' + Number(c[1]).toFixed(6); });
+  return [clean(m.date, 10), m.type === 'section' ? 'קטע' : 'מכשול', asText(clean(m.note, 300)),
+    coords.join(' ; '), m.type === 'section' ? String(m.length_m) : ''];
+}
+
+function marksHtml(markings) {
+  if (!markings.length) return '';
+  const tr = markings.map(function (m, i) {
+    const c = m.coords || [];
+    const where = m.type === 'section'
+      ? 'התחלה ' + startLink(c[0][0], c[0][1]) + ' · סוף ' + startLink(c[2][0], c[2][1])
+      : startLink(c[0][0], c[0][1]);
+    return '<tr><td style="padding:6px 10px">' + (i + 1) + '</td><td style="padding:6px 10px;white-space:nowrap">' +
+      (m.type === 'section' ? '⚫ קטע קשה, ' + esc(String(m.length_m)) + ' מ\'' : '⚠️ מכשול') + '</td><td style="padding:6px 10px">' +
+      esc(clean(m.note, 300)) + '</td><td style="padding:6px 10px;white-space:nowrap">' + esc(clean(m.date, 10)) +
+      '</td><td style="padding:6px 10px">' + where + '</td></tr>';
+  }).join('');
+  return '<h3 style="color:#1F6B4C">קטעים קשים ומכשולים שסומנו (' + markings.length + ')</h3>' +
+    '<table style="border-collapse:collapse;border:1px solid #CFE0D3">' + tr + '</table>';
+}
+
 // טקסט שמתחיל ב-= + - @ היה מתפרש בגיליון כנוסחה. גרש בהתחלה שומר אותו כטקסט רגיל
 // (הגרש לא מוצג בגיליון ולא נכלל בייצוא ה-CSV ש-sync_route_notes.py קורא).
 function asText(s) {
   return /^[=+\-@]/.test(s) ? "'" + s : s;
 }
 
-function buildHtml(body, routeName, fileName, routeKey, notesStatus) {
+function buildHtml(body, routeName, fileName, routeKey, notesStatus, markings, marksStatus) {
   const rows = [
     ['שם המסלול', esc(routeName)],
     ['קובץ מצורף', esc(routeKey + '.gpx')],
@@ -151,6 +208,8 @@ function buildHtml(body, routeName, fileName, routeKey, notesStatus) {
     '<h2 style="color:#1F6B4C">מסלול חדש הוגש בטופס "הוספת מסלול"</h2>' +
     '<table style="border-collapse:collapse;border:1px solid #CFE0D3">' + tr + '</table>' +
     '<p style="color:#5C7A6B">' + esc(notesStatus) + '</p>' +
+    marksHtml(markings || []) +
+    (marksStatus ? '<p style="color:#5C7A6B">' + esc(marksStatus) + '</p>' : '') +
     '<p style="color:#5C7A6B">להוספה לקטלוג: לשמור את קובץ ה-GPX המצורף בתיקיית GPX_files ' +
     '<strong>בלי לשנות את שמו</strong> - השם זהה לשורה בגיליון, וכך ההערות מתחברות למסלול.</p></div>';
 }

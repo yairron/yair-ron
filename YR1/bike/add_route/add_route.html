@@ -9,6 +9,8 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="../route_catalog/data/route_arrows.js"></script>
 <script src="../route_catalog/data/base_maps.js"></script>
+<script src="../route_catalog/data/route_editor.js"></script>
+<script src="../route_catalog/data/trail_markings.js"></script>
 <style>
 :root{--primary:#1F6B4C;--secondary:#4E9B6B;--accent:#E0923F;--light:#F2F8F3;--dark:#123A29;--text:#243A2E}
 *{margin:0;padding:0;box-sizing:border-box}
@@ -47,6 +49,26 @@ input:focus,textarea:focus{outline:2px solid var(--secondary)}
 #submitBtn{font:inherit;font-size:1.1rem;font-weight:800;color:white;background:var(--accent);border:none;border-radius:14px;padding:13px 34px;cursor:pointer;box-shadow:0 4px 12px rgba(0,0,0,.15)}
 #submitBtn:hover{background:#c97a2c}
 #submitBtn:disabled{background:#B9B9B9;cursor:default}
+/* קטעים קשים ומכשולים (נוסף 27.12.2026) - חלק רשות מתחת למפה */
+#marksBox{display:none;margin-top:14px;border:1px solid #CFE0D3;border-radius:14px;background:var(--light)}
+#marksToggle{font:inherit;font-size:1rem;font-weight:700;color:var(--dark);background:none;border:none;width:100%;text-align:right;padding:12px 14px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px}
+#marksToggle .arr{transition:transform .2s}
+#marksBox.open #marksToggle .arr{transform:rotate(180deg)}
+#marksBody{display:none;padding:0 14px 14px}
+#marksBox.open #marksBody{display:block}
+#marksBody .hint{font-size:.88rem;color:#5C7A6B;margin-bottom:10px}
+.mark-tools{display:flex;gap:10px;flex-wrap:wrap}
+.mark-tools button{font:inherit;font-weight:700;font-size:.95rem;color:var(--dark);background:white;border:2px solid #CFE0D3;border-radius:12px;padding:8px 16px;cursor:pointer}
+.mark-tools button.active{border-color:var(--accent);background:#FBEFE6}
+#markStatus{font-size:.9rem;font-weight:600;color:var(--primary);margin-top:8px;min-height:1.4em}
+#marksList{list-style:none;margin-top:6px}
+#marksList li{background:white;border:1px solid #CFE0D3;border-radius:12px;padding:10px 12px;margin-top:8px}
+#marksList .mk-head{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:700;color:var(--dark)}
+#marksList .mk-del{font:inherit;background:none;border:none;font-size:1.1rem;cursor:pointer;padding:2px 6px}
+#marksList .mk-fields{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+#marksList .mk-fields input[type=text]{flex:1;min-width:200px}
+#marksList input[type=date]{font:inherit;padding:8px 10px;border:1px solid #CFE0D3;border-radius:10px;background:var(--light);color:var(--text)}
+#map.marking{cursor:crosshair}
 footer{text-align:center;color:rgba(255,255,255,.85);font-size:.9rem;padding:10px}
 footer a{color:white}
 @media(max-width:600px){h1{font-size:1.8rem}.card{padding:18px 16px}}
@@ -79,6 +101,19 @@ footer a{color:white}
         <div class="stats" id="stats"></div>
       </div>
       <div class="msg warn" id="drivingMsg"></div>
+      <!-- קטעים קשים ומכשולים - רשות. מופיע רק אחרי בחירת קובץ, הלחיצות הן על המפה שלמעלה -->
+      <div id="marksBox">
+        <button type="button" id="marksToggle" aria-expanded="false"><span id="marksToggleText">⚫ יש בדרך קטע קשה או מכשול? (רשות)</span><span class="arr">▼</span></button>
+        <div id="marksBody">
+          <p class="hint">⚫ <b>קטע קשה מאוד</b>: קטע שחלק גדול מהרוכבים לא יוכלו לרכוב בו. ⚠️ <b>מכשול</b>: מקום אחד, למשל מדרגת סלע, מים עמוקים או שער סגור. בוחרים כפתור ולוחצים על קו המסלול במפה. אפשר להתקרב במפה כדי ללחוץ במדויק.</p>
+          <div class="mark-tools">
+            <button type="button" data-mode="markSection">⚫ קטע קשה מאוד</button>
+            <button type="button" data-mode="markPoint">⚠️ מכשול</button>
+          </div>
+          <div id="markStatus"></div>
+          <ol id="marksList"></ol>
+        </div>
+      </div>
     </div>
 
     <div class="card">
@@ -124,6 +159,11 @@ var MAX_UNCOMPRESSED_BYTES = 4 * 1024 * 1024;
 var gpxFile = null;
 var gpxInfo = null;
 var map = null, mapLayer = null;
+var MAX_MARKS = 20;           // אותו מקסימום כמו ב-netlify/functions/bike-route-submit.js
+var markPool = null;          // נקודות הקובץ (RouteEditor.buildPool, מקטע = קו) - ללחיצות הסימון
+var markMode = null;          // 'markSection' | 'markPoint' | null
+var marks = [];               // [{type, points, length_m, layers, li}] - ההערה והתאריך נקראים מהרשימה
+var markTool = null;
 
 function haversineM(a, b) {
   var R = 6371000, toRad = function (d) { return d * Math.PI / 180; };
@@ -223,6 +263,12 @@ function resetFile(message) {
   document.getElementById('fileName').textContent = 'לא נבחר קובץ';
   document.getElementById('preview').style.display = 'none';
   showMsg('drivingMsg', '', '');
+  clearMarks();
+  var box = document.getElementById('marksBox');
+  box.style.display = 'none';
+  box.classList.remove('open');
+  document.getElementById('marksToggle').setAttribute('aria-expanded', 'false');
+  document.getElementById('map').style.height = '';
   if (message) showMsg('resultMsg', 'error', message);
 }
 
@@ -273,12 +319,128 @@ function drawPreview(segments) {
   if (!map) {
     map = L.map('map');
     BikeBaseMaps.addTo(map); // מפת רקע + כפתור בחירה - ../route_catalog/data/base_maps.js
+    map.on('click', function (e) { if (markMode) markTool.click(markMode, e.containerPoint, e.latlng); });
   }
   if (mapLayer) map.removeLayer(mapLayer);
+  clearMarks();
+  markPool = RouteEditor.buildPool(segments);
+  document.getElementById('marksBox').style.display = 'block';
   mapLayer = L.polyline(segments.map(function (s) { return s.map(function (p) { return [p.lat, p.lon]; }); }),
     { color: '#E91E8C', weight: 4 }).addTo(map);
   setTimeout(function () { map.invalidateSize(); map.fitBounds(mapLayer.getBounds(), { padding: [20, 20] }); }, 50);
 }
+
+// --- קטעים קשים ומכשולים (נוסף 27.12.2026) ---
+// הכלי המשותף (TrailMarkings.createMarkingTool, ../route_catalog/data/trail_markings.js) מחשב
+// את הנקודות על קו המסלול ומצייר; כאן במקום להעתיק שורה הסימון נכנס לרשימה, עם הערה ותאריך.
+// בשליחה הוא נשלח יחד עם המסלול, ונכתב בלשונית "הצעות סימון" בגיליון (ראו
+// netlify/bike-route-submit-apps-script.gs.js). באתר הוא מופיע רק אחרי אישור ידני.
+function setMarkStatus(text) { document.getElementById('markStatus').textContent = text || ''; }
+
+function todayIso() {
+  var d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+}
+
+function setMarkMode(mode) {
+  if (markTool) markTool.cancelStart();
+  markMode = mode;
+  document.querySelectorAll('.mark-tools button').forEach(function (b) {
+    b.classList.toggle('active', b.getAttribute('data-mode') === mode);
+  });
+  document.getElementById('map').classList.toggle('marking', !!mode);
+  setMarkStatus(mode ? (mode === 'markSection' ? 'לחצו על קו המסלול בתחילת הקטע הקשה' : 'לחצו על מקום המכשול על קו המסלול') : '');
+}
+
+function updateMarksToggle() {
+  document.getElementById('marksToggleText').textContent = '⚫ יש בדרך קטע קשה או מכשול? (רשות)' +
+    (marks.length ? ' - ' + marks.length + (marks.length === 1 ? ' סימון' : ' סימונים') : '');
+}
+
+function setMapTall(tall) {
+  if (!map) return;
+  var center = map.getCenter();
+  document.getElementById('map').style.height = tall ? '500px' : '';
+  setTimeout(function () { map.invalidateSize(); map.panTo(center, { animate: false }); }, 50);
+}
+
+function removeMark(mark) {
+  mark.layers.forEach(function (l) { if (l && map) map.removeLayer(l); });
+  if (mark.li) mark.li.remove();
+  marks = marks.filter(function (m) { return m !== mark; });
+  updateMarksToggle();
+}
+
+function clearMarks() {
+  setMarkMode(null);
+  marks.slice().forEach(removeMark);
+  setMarkStatus('');
+}
+
+function addMark(m) {
+  setMarkMode(null);
+  if (marks.length >= MAX_MARKS) {
+    m.layers.forEach(function (l) { if (l) map.removeLayer(l); });
+    setMarkStatus('⚠ אפשר לשלוח עד ' + MAX_MARKS + ' סימונים עם מסלול אחד');
+    return;
+  }
+  var mark = { type: m.type, points: m.points, length_m: m.length_m, layers: m.layers };
+  var li = document.createElement('li');
+  var title = m.type === 'section' ? '⚫ קטע קשה מאוד, ' + m.length_m + ' מ\'' : '⚠️ מכשול';
+  li.innerHTML = '<div class="mk-head"><span></span><button type="button" class="mk-del" title="מחיקת הסימון">🗑️</button></div>' +
+    '<div class="mk-fields"><input type="text" class="mk-note" maxlength="300"><input type="date" class="mk-date"></div>';
+  li.querySelector('.mk-head span').textContent = title;
+  var note = li.querySelector('.mk-note');
+  note.placeholder = m.type === 'section' ? 'מה קשה כאן? למשל: ירידה סלעית תלולה' : 'מה המכשול? למשל: שער סגור';
+  li.querySelector('.mk-date').value = (gpxInfo && gpxInfo.recordedDate) || todayIso();
+  li.querySelector('.mk-date').max = todayIso();
+  li.querySelector('.mk-del').addEventListener('click', function () { removeMark(mark); setMarkStatus(''); });
+  mark.li = li;
+  marks.push(mark);
+  document.getElementById('marksList').appendChild(li);
+  updateMarksToggle();
+  setMarkStatus(m.type === 'point' && m.what && m.what.indexOf('חופשית') !== -1
+    ? '⚠ המכשול לא על קו המסלול. אם הוא בשביל של המסלול, כדאי למחוק ולסמן שוב קרוב יותר לקו'
+    : '✓ הסימון נוסף. כתבו מה יש שם');
+  note.focus({ preventScroll: true }); // בלי גלילה - שהמפה תישאר מול העיניים לסימון הבא
+}
+
+// הסימונים כמו שהם נשלחים: אותו מבנה כמו בלשונית "סימוני שבילים" (קטע: התחלה, אמצע, סוף + אורך)
+function marksPayload() {
+  var coord = function (p) { return [Math.round(p.lat * 1e6) / 1e6, Math.round(p.lon * 1e6) / 1e6]; };
+  return marks.map(function (m) {
+    var note = m.li.querySelector('.mk-note').value.trim();
+    var date = m.li.querySelector('.mk-date').value;
+    if (m.type === 'section') {
+      var d = TrailMarkings.describeSection(m.points);
+      return { type: 'section', note: note, date: date, coords: [d.start, d.mid, d.end].map(coord), length_m: d.length_m };
+    }
+    return { type: 'point', note: note, date: date, coords: [coord(m.points[0])], length_m: null };
+  });
+}
+
+markTool = TrailMarkings.createMarkingTool({
+  getMap: function () { return map; },
+  getPool: function () { return markPool; },
+  setStatus: setMarkStatus,
+  onMarking: addMark
+});
+
+document.getElementById('marksToggle').addEventListener('click', function () {
+  var box = document.getElementById('marksBox');
+  var open = !box.classList.contains('open');
+  box.classList.toggle('open', open);
+  this.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (!open) setMarkMode(null);
+  setMapTall(open);
+});
+
+document.querySelectorAll('.mark-tools button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var mode = b.getAttribute('data-mode');
+    setMarkMode(markMode === mode ? null : mode);
+  });
+});
 
 function bytesToBase64(bytes) {
   var s = '';
@@ -306,6 +468,17 @@ document.getElementById('routeForm').addEventListener('submit', function (e) {
   if (!gpxFile) { showMsg('resultMsg', 'error', 'יש לבחור קובץ GPX.'); return; }
   if (!routeName) { showMsg('resultMsg', 'error', 'יש למלא שם מסלול.'); return; }
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { showMsg('resultMsg', 'error', 'כתובת המייל לא תקינה.'); return; }
+  var markings = marksPayload();
+  var missingNote = markings.findIndex(function (m) { return !m.note; });
+  if (missingNote !== -1) {
+    showMsg('resultMsg', 'error', 'יש לכתוב הערה לכל קטע קשה ומכשול (סימון ' + (missingNote + 1) + ' ברשימה), או למחוק אותו.');
+    marks[missingNote].li.querySelector('.mk-note').focus();
+    return;
+  }
+  if (markings.some(function (m) { return !/^\d{4}-\d{2}-\d{2}$/.test(m.date); })) {
+    showMsg('resultMsg', 'error', 'יש לבחור תאריך לכל קטע קשה ומכשול.');
+    return;
+  }
 
   var btn = document.getElementById('submitBtn');
   btn.disabled = true;
@@ -321,7 +494,8 @@ document.getElementById('routeForm').addEventListener('submit', function (e) {
       senderEmail: email,
       website: document.getElementById('website').value,
       gpxBase64: packed.base64,
-      gzip: packed.gzip
+      gzip: packed.gzip,
+      markings: markings
     }, gpxInfo);
     return fetch('/api/bike-route-submit', {
       method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body)
@@ -331,9 +505,11 @@ document.getElementById('routeForm').addEventListener('submit', function (e) {
       });
     });
   }).then(function () {
+    var sentMarks = markings.length;
     document.getElementById('routeForm').reset();
     resetFile();
-    showMsg('resultMsg', 'ok', '✅ המסלול נשלח, תודה! הוא ייבדק ויתווסף לקטלוג.');
+    showMsg('resultMsg', 'ok', '✅ המסלול נשלח, תודה! הוא ייבדק ויתווסף לקטלוג.' +
+      (sentMarks ? ' גם ' + (sentMarks === 1 ? 'הסימון' : sentMarks + ' הסימונים') + ' של קטעים קשים ומכשולים ייבדקו.' : ''));
   }).catch(function (err) {
     showMsg('resultMsg', 'error', err.message || 'השליחה נכשלה. אפשר לנסות שוב מאוחר יותר.');
   }).then(function () {

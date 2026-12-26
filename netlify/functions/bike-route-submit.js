@@ -18,6 +18,38 @@ const MAX_BASE64_CHARS = 5.5 * 1024 * 1024;
 const TEXT_LIMITS = { routeName: 120, fileName: 150, notes: 3000, places: 500, senderName: 100,
   senderEmail: 200, recordedDate: 20, drivingNote: 300 };
 const NUMBER_FIELDS = ['distanceKm', 'climbM', 'descentM', 'startLat', 'startLon'];
+// קטעים קשים ומכשולים שסומנו בטופס (נוסף 27.12.2026) - רשות. נכתבים בלשונית "הצעות סימון"
+// בגיליון route-notes, ומגיעים לאתר רק אחרי שמעבירים אותם ידנית ל"סימוני שבילים".
+const MAX_MARKINGS = 20;
+const MARK_NOTE_MAX = 300;
+
+// מחזיר מערך סימונים תקין, או null אם משהו לא תקין (הדף עצמו כבר בודק - כישלון כאן הוא לא טעות משתמש)
+function cleanMarkings(raw) {
+  if (raw === undefined || raw === null) return [];
+  if (!Array.isArray(raw) || raw.length > MAX_MARKINGS) return null;
+  const out = [];
+  for (const m of raw) {
+    if (!m || (m.type !== 'section' && m.type !== 'point')) return null;
+    const note = String(m.note ?? '').replace(/[\t\r\n]+/g, ' ').trim().slice(0, MARK_NOTE_MAX);
+    const date = String(m.date ?? '');
+    if (!note || !/^\d{4}-\d{2}-\d{2}$/.test(date)) return null;
+    const want = m.type === 'section' ? 3 : 1;
+    if (!Array.isArray(m.coords) || m.coords.length !== want) return null;
+    const coords = [];
+    for (const c of m.coords) {
+      const lat = Number(Array.isArray(c) ? c[0] : NaN), lon = Number(Array.isArray(c) ? c[1] : NaN);
+      if (!Number.isFinite(lat) || !Number.isFinite(lon) || Math.abs(lat) > 90 || Math.abs(lon) > 180) return null;
+      coords.push([Math.round(lat * 1e6) / 1e6, Math.round(lon * 1e6) / 1e6]);
+    }
+    let length = null;
+    if (m.type === 'section') {
+      length = Math.round(Number(m.length_m));
+      if (!Number.isFinite(length) || length < 10 || length > 5000) return null;
+    }
+    out.push({ type: m.type, note, date, coords, length_m: length });
+  }
+  return out;
+}
 
 function isAllowedOrigin(req) {
   const origin = req.headers.get('origin') || req.headers.get('referer') || '';
@@ -66,6 +98,9 @@ export default async (req) => {
     payload[key] = body[key] === null || body[key] === undefined || !Number.isFinite(n) ? null : n;
   }
   if (!payload.routeName) return json(400, { error: 'חסר שם מסלול' });
+  const markings = cleanMarkings(body.markings);
+  if (!markings) return json(400, { error: 'הסימונים של קטעים קשים ומכשולים לא תקינים. אפשר למחוק אותם ולסמן שוב.' });
+  payload.markings = markings;
 
   try {
     // text/plain ולא application/json - Apps Script משבש עברית בגוף JSON (תקלה מתועדת,

@@ -333,9 +333,15 @@
   // למסלולים נעשה ב-sync_trail_markings.py. הדף מספק את הבריכה (RouteEditor.buildPool
   // של הקווים שעל המפה) ואת פס הסטטוס, ומעביר לכאן את הלחיצות במצבי הסימון:
   //   mode = 'markSection' (שתי לחיצות על אותו קו: התחלה וסוף) | 'markPoint' (לחיצה אחת)
-  // opts: { getMap(), getPool(), setStatus(msg), setStats(points|null), onRowReady(bool) }
+  // opts: { getMap(), getPool(), setStatus(msg), setStats(points|null), onRowReady(bool),
+  //         onMarking(mark) }
+  // onMarking (נוסף 27.12.2026, טופס "הוספת מסלול"): אם הוגדר, הכלי לא שואל הערה ותאריך
+  // ולא מעתיק שורה - הוא מעביר לדף { type:'section'|'point', points, length_m, layers }
+  // והדף אחראי על הסימון מכאן (רשימה, הערה, מחיקת השכבות מהמפה). setStats/onRowReady - רשות.
   function createMarkingTool(opts) {
     var start = null, startMarker = null, layers = [], lastRow = '';
+    opts.setStats = opts.setStats || function () {};
+    opts.onRowReady = opts.onRowReady || function () {};
 
     function map() { return opts.getMap(); }
     function screenPoints() {
@@ -385,6 +391,11 @@
     }
     // שואל הערה ותאריך, ומעתיק את השורה. ביטול באחת השאלות - הסימון נמחק מהמפה.
     function finish(type, points, newLayers, what) {
+      if (opts.onMarking) {
+        opts.onMarking({ type: type, points: points, layers: newLayers, what: what,
+          length_m: type === 'section' ? describeSection(points).length_m : null });
+        return;
+      }
       var note = prompt((type === 'section' ? 'קטע קשה מאוד' : 'מכשול') + ' - הערה (למשל: ' +
         (type === 'section' ? 'ירידה סלעית' : 'מדרגת סלע / מים עמוקים / שער סגור') + '):', '');
       var date = note === null ? null : prompt('תאריך הסימון (YYYY-MM-DD):', todayIso());
