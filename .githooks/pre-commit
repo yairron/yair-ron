@@ -43,6 +43,12 @@ fi
 PYTHONIOENCODING=utf-8 "$PYTHON_BIN" "$REPO_ROOT/$GPX_DIR/scripts/sync_route_notes.py" \
   || echo "pre-commit: אזהרה - סנכרון ההערות מהגיליון נכשל, ההערות לא עודכנו ב-commit הזה."
 
+# סימוני שבילים (נוסף 26.12.2026) - קטעים קשים מאוד ומכשולים מהלשונית "סימוני שבילים",
+# משויכים לכל המסלולים שעוברים בהם (כולל מסלול חדש מה-commit הזה). כישלון לא מבטל
+# את ה-commit - trail-markings.json נשאר כמו שהוא.
+PYTHONIOENCODING=utf-8 "$PYTHON_BIN" "$REPO_ROOT/$GPX_DIR/scripts/sync_trail_markings.py" \
+  || echo "pre-commit: אזהרה - סנכרון סימוני השבילים נכשל, הסימונים לא עודכנו ב-commit הזה."
+
 git add "$REPO_ROOT/YR1/bike/route_catalog/data"
 git add "$REPO_ROOT/$GPX_DIR"
 # קישורים קצרים לשיתוף מסלול (/r/<id>.gpx) - בלוק שהסקריפט כותב בתוך _redirects

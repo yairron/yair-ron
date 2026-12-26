@@ -40,6 +40,11 @@ git config core.hooksPath .githooks
   `_redirects` שבשורש הריפו (ראו `route_catalog/GPX_files/scripts/README.md`), וה-hook מוסיף
   גם אותו ל-commit.
 
+- **סימוני שבילים (נוסף 26.12.2026):** אחרי סנכרון ההערות ה-hook מריץ גם את
+  `sync_trail_markings.py` (קטעים קשים מאוד ומכשולים מהלשונית "סימוני שבילים", משויכים לכל
+  המסלולים שעוברים בהם - גם למסלול החדש שב-commit). כישלון לא מבטל את ה-commit. ראו
+  `route_catalog/GPX_files/scripts/README.md`.
+
 - **סנכרון הערות המסלולים (נוסף 03.10.2026):** מיד אחרי הבנייה (ורק כשיש
   שינוי GPX, כמו הבנייה עצמה) ה-hook מריץ גם את `sync_route_notes.py`, שבונה
   מחדש את `route_catalog/data/route-notes.json` מגיליון Google של ההערות (ראו

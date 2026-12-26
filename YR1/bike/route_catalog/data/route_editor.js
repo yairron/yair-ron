@@ -163,11 +163,46 @@ var RouteEditor = (function () {
   // הקרוב ביותר ב**מיקום וירטואלי** ל-lastAnchor (לא הקרוב פיקסלית ביותר!).
   // null אם אין אף מועמד בטווח. lastAnchor=null עבור נקודת ההתחלה עצמה (אין
   // "קודם" להשוות אליו) - אז בוחרים את הקרוב פיקסלית ביותר מבין המועמדים.
-  function resolveClick(pool, poolScreenPoints, clickX, clickY, lastAnchor, thresholdPx) {
+  //
+  // opts.forward (נוסף 26.12.2026, חיתוך לפי כיוון הרכיבה): פונקציה routeIdx -> true
+  // לקווים שיש להם כיוון רכיבה אמיתי (מסלול שנטען - לא רשת מסלולים ולא נתיב OSM).
+  // כשהלחיצה על אותו קו כמו lastAnchor - נבחר המעבר **הראשון קדימה** בכיוון הקו
+  // (לא הקרוב ביותר בכל כיוון). אם אין מעבר קדימה: בקו מעגלי (התחלה וסוף קרובים)
+  // ממשיכים דרך הסוף להתחלה - העוגן מסומן wrap:true; אחרת מוחזר {behind:true}.
+  function resolveClick(pool, poolScreenPoints, clickX, clickY, lastAnchor, thresholdPx, opts) {
     thresholdPx = thresholdPx || SNAP_THRESHOLD_PX;
     var lastVirtualPos = lastAnchor ? lastAnchor.virtualPos : null;
+    var lastRouteIdx = lastAnchor ? lastAnchor.point.routeIdx : null;
+    var forward = !!(lastAnchor && opts && opts.forward && opts.forward(lastRouteIdx));
+
+    var chooseForward = function (candidates) {
+      var same = candidates.filter(function (c) { return c.point.routeIdx === lastRouteIdx; });
+      if (!same.length) return null; // מעבר לקו אחר - הבחירה הרגילה
+      same.sort(function (a, b) { return a.virtualPos - b.virtualPos; });
+      var ahead = same.filter(function (c) { return c.virtualPos > lastVirtualPos + 1e-6; });
+      var wrap = false;
+      if (!ahead.length) {
+        var range = routeRange(pool, lastRouteIdx);
+        if (haversineKm(pool[range.s].lat, pool[range.s].lon, pool[range.e].lat, pool[range.e].lon) * 1000 > LOOP_MAX_GAP_M) {
+          return { behind: true };
+        }
+        ahead = same;
+        wrap = true;
+      }
+      // המעבר הראשון = רצף מועמדים צמודים; בתוכו - הקרוב ביותר ללחיצה
+      var pass = [ahead[0]];
+      for (var i = 1; i < ahead.length && ahead[i].virtualPos - ahead[i - 1].virtualPos <= PASS_GAP_IDX; i++) pass.push(ahead[i]);
+      var best = pass[0];
+      pass.forEach(function (c) { if (c.dist < best.dist) best = c; });
+      if (wrap) best.wrap = true;
+      return best;
+    };
 
     var chooseBy = function (candidates) {
+      if (forward) {
+        var f = chooseForward(candidates);
+        if (f) return f;
+      }
       if (lastVirtualPos === null) {
         var best = candidates[0];
         candidates.forEach(function (c) { if (c.dist < best.dist) best = c; });
@@ -206,6 +241,20 @@ var RouteEditor = (function () {
     if (segCandidates.length) return chooseBy(segCandidates);
 
     return null;
+  }
+
+  var LOOP_MAX_GAP_M = 50; // קו "מעגלי" לחיתוך לפי כיוון: התחלה וסוף עד המרחק הזה
+  var PASS_GAP_IDX = 3;    // מועמדים שהאינדקסים שלהם צמודים עד כאן = אותו מעבר בקו
+
+  // טווח האינדקסים של קו אחד בבריכה (buildPool מכניס כל קו ברצף)
+  function routeRange(pool, routeIdx) {
+    var s = -1, e = -1;
+    for (var i = 0; i < pool.length; i++) {
+      if (pool[i].routeIdx !== routeIdx) continue;
+      if (s < 0) s = i;
+      e = i;
+    }
+    return { s: s, e: e };
   }
 
   // בדיקה קלה בלבד (יש/אין, בלי לבחור מועמד סופי) - האם יש נקודה **או קטע
@@ -545,17 +594,30 @@ var RouteEditor = (function () {
     // graph (אופציונלי, buildPoolGraph על אותה בריכה): כשהלחיצה על מסלול אחר
     // מהקודמת - הולכים בדרך הקצרה ברשת במקום קפיצה לנקודת הכניסה הקרובה; אם
     // אין חיבור ברשת - קו ישר, ומוחזר warning. בלי graph - ההתנהגות הקודמת.
-    function addFromPool(clickX, clickY, poolScreenPoints, pool, thresholdPx, graph) {
+    // opts.forward - ראו resolveClick: בקו עם כיוון רכיבה, הקטע שנוסף הוא תמיד מהלחיצה
+    // הקודמת קדימה עד הלחיצה הנוכחית (חיתוך לפי כיוון הרכיבה, 26.12.2026).
+    function addFromPool(clickX, clickY, poolScreenPoints, pool, thresholdPx, graph, opts) {
       var warning = null;
       var sameSourceAsLast = lastPool === pool;
-      var anchor = resolveClick(pool, poolScreenPoints, clickX, clickY, sameSourceAsLast ? lastAnchor : null, thresholdPx);
+      var anchor = resolveClick(pool, poolScreenPoints, clickX, clickY, sameSourceAsLast ? lastAnchor : null, thresholdPx, opts);
       if (anchor === null) {
         return { ok: false, error: 'הנקודה רחוקה מדי מהמסלול/נתיב' };
+      }
+      if (anchor.behind) {
+        return { ok: false, error: 'הנקודה נמצאת לפני הנקודה הקודמת בכיוון הרכיבה. לחץ על נקודה קדימה במסלול' };
       }
       history.push({ pointsLen: newPoints.length, lastAnchor: lastAnchor, lastPool: lastPool });
 
       if (!newPoints.length) {
         newPoints = [anchor.point];
+      } else if (anchor.wrap) {
+        // קו מעגלי: קדימה עד סוף הקו, ומתחילתו (אותו מקום בערך) עד הלחיצה
+        var range = routeRange(pool, routeIdxOf(pool, lastAnchor));
+        var endAnchor = { real: true, index: range.e, point: pool[range.e], virtualPos: range.e };
+        var startAnchor = { real: true, index: range.s, point: pool[range.s], virtualPos: range.s };
+        newPoints = newPoints.concat(lastAnchor.virtualPos < range.e ? pointsBetweenAnchors(pool, lastAnchor, endAnchor) : [])
+          .concat([pool[range.s]])
+          .concat(anchor.virtualPos > range.s ? pointsBetweenAnchors(pool, startAnchor, anchor) : []);
       } else if (sameSourceAsLast && routeIdxOf(pool, anchor) === routeIdxOf(pool, lastAnchor)) {
         newPoints = newPoints.concat(pointsBetweenAnchors(pool, lastAnchor, anchor));
       } else if (sameSourceAsLast && graph) {
@@ -680,6 +742,7 @@ var RouteEditor = (function () {
     buildPoolGraph: buildPoolGraph,
     fetchOsmPathsPool: fetchOsmPathsPool,
     resolveClick: resolveClick,
+    pointsBetweenAnchors: pointsBetweenAnchors,
     isNearPool: isNearPool,
     createRouteBuilder: createRouteBuilder,
     computeStats: computeStats,

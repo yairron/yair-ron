@@ -9,6 +9,7 @@
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="data/route_arrows.js"></script>
 <script src="data/route_km_markers.js"></script>
+<script src="data/trail_markings.js"></script>
 <script src="data/route_editor.js"></script>
 <script src="data/base_maps.js"></script>
 <style>
@@ -60,6 +61,12 @@ h1{font-family:'Varela Round',sans-serif;font-size:2.6rem;font-weight:800;color:
 .badge-planning{background:var(--accent)}
 .badge-invalid{background:#B03A2E}
 .badge-driving{background:#8E3B1F}
+.badge-trail-mark{background:#111;color:#fff}
+.trail-marks{background:#F4F4F4;border-right:4px solid #111;border-radius:8px;padding:8px 14px;margin:8px 0;font-size:.92rem}
+.trail-marks ul{margin:4px 18px 0 0}
+.trail-marks .tm-date{color:#5C7A6B;font-size:.85em}
+.edit-mode-curtain button.local-only{display:none}
+body.is-local-edit .edit-mode-curtain button.local-only{display:flex}
 .accordion-invalid{opacity:.72}
 .accordion-invalid .accordion-header{background:linear-gradient(135deg,#5a5a5a,#7a7a7a)}
 .accordion-invalid .accordion-header:hover{background:linear-gradient(135deg,#7a7a7a,#5a5a5a)}
@@ -375,6 +382,8 @@ footer a{color:white;text-decoration:underline;font-weight:600}
         <button onclick="selectEditMode('cut')">✂️ חיתוך מקטע (מתוך מסלול טעון)<span class="mode-check" id="checkCut">✓</span></button>
         <button onclick="selectEditMode('osm')">📍 הוספת נקודות עם הצמדה לנתיב מפה<span class="mode-check" id="checkOsm">✓</span></button>
         <button onclick="selectEditMode('freehand')">✏️ הוספת נקודות חופשי (בלי הצמדה)<span class="mode-check" id="checkFreehand">✓</span></button>
+        <button class="local-only" onclick="selectEditMode('markSection')">⚫ סימון קטע קשה מאוד (מקומי)<span class="mode-check" id="checkMarkSection">✓</span></button>
+        <button class="local-only" onclick="selectEditMode('markPoint')">⚠️ סימון מכשול נקודתי (מקומי)<span class="mode-check" id="checkMarkPoint">✓</span></button>
         <button class="finish-option" onclick="stopEditMode()">⏹️ סיום עריכה</button>
         <button class="external-option" onclick="openInGpxStudio()">🌐 פתיחה ב-gpx.studio (עורך מתקדם)</button>
       </div>
@@ -386,6 +395,7 @@ footer a{color:white;text-decoration:underline;font-weight:600}
   <div class="map-cutter-toolbar" id="mapCutterToolbar">
     <button onclick="cutterUndo()">↩ UNDO</button>
     <span id="cutterStatus"></span>
+    <button id="markCopyAgainBtn" style="display:none" onclick="copyMarkRowAgain()">📋 העתקה שוב</button>
     <div class="cutter-stats">
       <span>📏 <b id="cutterDist">0.0</b> ק"מ</span>
       <span>↗ <b id="cutterClimb">0</b> מ'</span>
@@ -413,10 +423,12 @@ var notesPromise = fetch('data/route-notes.json', { cache: 'no-store' })
   .then(function (r) { return r.ok ? r.json() : {}; })
   .then(function (data) { ROUTE_NOTES = (data && typeof data === 'object') ? data : {}; })
   .catch(function () { ROUTE_NOTES = {}; });
+// סימוני שבילים (נוסף 26.12.2026) - data/trail_markings.js. קובץ חסר לא מפיל את הקטלוג.
+var trailMarkingsPromise = TrailMarkings.load('data/trail-markings.json');
 
 fetch('data/routes-catalog.json')
   .then(function (r) { return r.json(); })
-  .then(function (data) { return notesPromise.then(function () { return data; }); })
+  .then(function (data) { return Promise.all([notesPromise, trailMarkingsPromise]).then(function () { return data; }); })
   .then(function (data) {
     ALL_ROUTES = data.routes;
     document.getElementById('subtitleLine').textContent = data.route_count + ' מסלולים | עודכן: ' + formatGeneratedAt(data.generated_at);
@@ -550,7 +562,8 @@ function buildRouteCard(r, idx) {
   var settlementsText = r.settlements_found ? r.settlements.join(', ') : '📍 מיקום לא זוהה';
   var sourceBadge = r.source === 'תכנון מסלול' ? '<span class="badge badge-planning">🗺️ תכנון</span>' : '<span class="badge">📹 הקלטה</span>';
   var invalidBadge = (r.invalid ? ' <span class="badge badge-invalid">⚠️ מסלול לא תקין</span>' : '') +
-    (hasDriving(r) ? ' <span class="badge badge-driving">🚗 כולל נסיעה ברכב</span>' : '');
+    (hasDriving(r) ? ' <span class="badge badge-driving">🚗 כולל נסיעה ברכב</span>' : '') +
+    (isNetworkRoute(r) ? '' : TrailMarkings.badgeHtml(r.id));
   var thumbSrc = r.thumbnail ? ('data/' + r.thumbnail) : '';
   var checked = selectedFiles.has(r.file_name) ? 'checked' : '';
   var coordDistanceBadge = '';
@@ -581,6 +594,7 @@ function buildRouteCard(r, idx) {
         '<p><strong>אזור גיאוגרפי:</strong> ' + escapeHtml(r.regions.length ? r.regions.join(', ') : 'לא זוהה') + '</p>' +
         '<p><strong>ישובים סמוכים:</strong> ' + escapeHtml(settlementsText) + '</p>' +
         '<p><strong>מספר נקודות במסלול:</strong> ' + r.point_count + '</p>' +
+        (isNetworkRoute(r) ? '' : TrailMarkings.listHtml(r.id)) +
         '<div class="gpx-info" id="gpxinfo-' + r.id + '">' + (GPX_INFO_CACHE[r.id] || '') + '</div>' +
       '</div>' +
       '<div class="route-actions">' +
@@ -604,6 +618,7 @@ function buildRouteCard(r, idx) {
 
 // קישור העריכה מוצג רק בהרצה מקומית (Live Server) - לא באתר החי.
 var IS_LOCAL_EDIT = ['127.0.0.1', 'localhost'].indexOf(window.location.hostname) !== -1;
+if (IS_LOCAL_EDIT) document.body.classList.add('is-local-edit');
 // אותו מזהה גם ב-SHEET_ID בתוך sync_route_notes.py - לעדכן בשניהם
 var NOTES_SHEET_URL = 'https://docs.google.com/spreadsheets/d/15Qwh3dBu-TIcuiyIzyUREnpfVEUcB2d4o9liY3gmBgg/edit';
 
@@ -973,6 +988,9 @@ var routeMapLayers = [];
 // --- מיזוג/עריכת מסלול (route_editor.js), נוסף 22.08.2026, עודכן 23.08.2026
 // למצבי-עריכה מתחלפים (חיתוך/הצמדה-לנתיב-מפה/חופשי) ---
 var currentMapRoutesFullPoints = []; // מערך של מערכי נקודות {lat,lon,ele}, אחד לכל מסלול טעון כרגע
+// במקביל ל-currentMapRoutesFullPoints: true = קו עם כיוון רכיבה (מסלול רגיל), false = קובץ רשת
+// מסלולים. חיתוך מקטע הולך בכיוון הרכיבה רק בקווים עם כיוון (RouteEditor.resolveClick, opts.forward).
+var currentMapLinesDirectional = [];
 var editMode = null; // null | 'cut' | 'osm' | 'freehand' - מצב העריכה הפעיל כרגע
 var routeBuilder = null; // RouteEditor.createRouteBuilder() - נוצר עם בחירת מצב ראשון, נשמר לאורך כל ההחלפות
 var cutPool = null; // בריכת GPX (RouteEditor.buildPool) למצב 'cut' - נבנית מחדש בכל בחירה במצב הזה
@@ -1188,7 +1206,8 @@ function showOnMap() {
   if (!routeMapInstance) {
     routeMapInstance = L.map('routeMap');
     // מפת רקע + כפתור בחירה - data/base_maps.js (minNativeZoom של Israel Hiking Map מוגדר שם)
-    BikeBaseMaps.addTo(routeMapInstance);
+    // + שכבת סימוני השבילים (קטעים קשים ומכשולים) גם במקומות שאין בהם מסלול טעון - data/trail_markings.js
+    BikeBaseMaps.addTo(routeMapInstance, TrailMarkings.overlay(routeMapInstance, function () { return !!editMode; }));
 
     // לחיצה על נקודה כלשהי במפה - חלונית עם הקורדינטות של הנקודה הזו + כפתור
     // העתקה (לא לחיצה על מסלול/סמן ספציפי - כל נקודה על המפה). מחובר פעם אחת
@@ -1197,6 +1216,8 @@ function showOnMap() {
       if (editMode === 'cut') { handleModeClick(e.containerPoint, cutPool, cutPoolScreenPoints()); return; }
       if (editMode === 'osm') { handleModeClick(e.containerPoint, osmPool, osmPoolScreenPoints()); return; }
       if (editMode === 'freehand') { handleFreehandClick(e.latlng); return; }
+      if (editMode === 'markSection') { handleMarkSectionClick(e.containerPoint); return; }
+      if (editMode === 'markPoint') { handleMarkPointClick(e.containerPoint, e.latlng); return; }
       showCoordPopup(e.latlng, false);
     });
 
@@ -1214,10 +1235,11 @@ function showOnMap() {
       requestAnimationFrame(function () {
         cursorCheckScheduled = false;
         if (!latestCursorPoint) return;
-        var pool = editMode === 'cut' ? cutPool : osmPool;
-        if (editMode !== 'cut' && editMode !== 'osm') return;
+        var onCutPool = editMode === 'cut' || editMode === 'markSection' || editMode === 'markPoint';
+        var pool = onCutPool ? cutPool : osmPool;
+        if (!onCutPool && editMode !== 'osm') return;
         if (!pool) return;
-        var screenPts = editMode === 'cut' ? cutPoolScreenPoints() : osmPoolScreenPoints();
+        var screenPts = onCutPool ? cutPoolScreenPoints() : osmPoolScreenPoints();
         var near = RouteEditor.isNearPool(pool, screenPts, latestCursorPoint.x, latestCursorPoint.y);
         routeMapInstance.getContainer().style.cursor = near ? 'pointer' : '';
       });
@@ -1246,6 +1268,9 @@ function showOnMap() {
     // כל מקטע הוא מסלול נפרד בבריכה (routeIdx נפרד), כך שהחיתוך לא "הולך" בקו
     // ישר מסוף מקטע אחד לתחילת המקטע הבא
     currentMapRoutesFullPoints = [].concat.apply([], results.map(function (res) { return res.segments; }));
+    currentMapLinesDirectional = [].concat.apply([], results.map(function (res) {
+      return res.segments.map(function () { return !isNetworkRoute(res.route); });
+    }));
     resetCutterUI();
 
     results.forEach(function (res) {
@@ -1302,6 +1327,10 @@ function drawRouteOnMap(res, legend) {
       routeLayers.push(
         L.marker(rStart, { icon: routeStartIcon(res.color, rCoincide ? 'translate(-5px,-5px)' : '') }).addTo(routeMapInstance),
         L.marker(rEnd, { icon: routeEndIcon(res.color, rCoincide ? 'translate(5px,5px)' : '') }).addTo(routeMapInstance));
+    }
+    if (!isNetworkRoute(res.route)) {
+      routeLayers = routeLayers.concat(TrailMarkings.drawForRoute(routeMapInstance, res.route.id, res.segments,
+        function () { return !!editMode; }));
     }
     routeMapLayers = routeMapLayers.concat(routeLayers);
     latlngSegs.forEach(function (seg) { allPts = allPts.concat(seg); });
@@ -1396,6 +1425,7 @@ function addRouteToMap(routeId, btn) {
     .then(function (segments) {
       drawRouteOnMap({ route: r, segments: segments, color: color }, document.getElementById('mapLegend'));
       currentMapRoutesFullPoints = currentMapRoutesFullPoints.concat(segments);
+      currentMapLinesDirectional = currentMapLinesDirectional.concat(segments.map(function () { return !isNetworkRoute(r); }));
       btn.querySelector('.point-route-icon').textContent = segments.length ? '✓' : '⚠';
     });
 }
@@ -1430,6 +1460,8 @@ function updateCurtainChecks() {
   document.getElementById('checkCut').classList.toggle('active', editMode === 'cut');
   document.getElementById('checkOsm').classList.toggle('active', editMode === 'osm');
   document.getElementById('checkFreehand').classList.toggle('active', editMode === 'freehand');
+  document.getElementById('checkMarkSection').classList.toggle('active', editMode === 'markSection');
+  document.getElementById('checkMarkPoint').classList.toggle('active', editMode === 'markPoint');
 }
 
 // סוגר את הוילון בלחיצה מחוץ לו/לכפתור - התנהגות תפריט נגלל רגילה.
@@ -1456,6 +1488,14 @@ function selectEditMode(mode) {
 
   if (mode === 'freehand') {
     activateEditMode('freehand');
+    return;
+  }
+
+  if (mode === 'markSection' || mode === 'markPoint') {
+    if (!IS_LOCAL_EDIT) return;
+    if (!currentMapRoutesFullPoints.length) { alert('אין מסלולים טעונים לסימון'); return; }
+    cutPool = RouteEditor.buildPool(currentMapRoutesFullPoints);
+    activateMarkMode(mode);
     return;
   }
 
@@ -1494,6 +1534,7 @@ function activateEditMode(mode) {
 // ואם המשתמש בוחר שוב מצב מהוילון - להמשיך לבנות את אותו מסלול בדיוק.
 function stopEditMode() {
   closeEditCurtain();
+  clearMarkStart();
   editMode = null;
   updateCurtainChecks();
   if (routeMapInstance) routeMapInstance.getContainer().style.cursor = '';
@@ -1514,6 +1555,8 @@ function downloadNewRoute() {
 // resetCutterUI כשמסלולים נטענים/נסגרים מחדש על המפה (ראו שם) - בניגוד ל-
 // stopEditMode ה"רך" למעלה שנשאר עם כל המידע הקיים.
 function deactivateEditMode() {
+  clearMarkStart();
+  clearMarkLayers();
   editMode = null;
   routeBuilder = null;
   cutPool = null;
@@ -1582,7 +1625,9 @@ function osmPoolScreenPoints() {
 
 function handleModeClick(containerPoint, pool, poolScreenPoints) {
   if (!routeBuilder || !pool) return;
-  var result = routeBuilder.addFromPool(containerPoint.x, containerPoint.y, poolScreenPoints, pool, RouteEditor.SNAP_THRESHOLD_PX);
+  // חיתוך מקטע: מהלחיצה הקודמת קדימה בכיוון הרכיבה (לא בנתיבי OSM ולא בקובצי רשת - אין להם כיוון)
+  var opts = pool === cutPool ? { forward: function (idx) { return !!currentMapLinesDirectional[idx]; } } : null;
+  var result = routeBuilder.addFromPool(containerPoint.x, containerPoint.y, poolScreenPoints, pool, RouteEditor.SNAP_THRESHOLD_PX, null, opts);
   if (!result.ok) {
     setCutterStatus('⚠ ' + result.error);
     return;
@@ -1615,7 +1660,40 @@ function redrawCutterPreview() {
   }).addTo(routeMapInstance);
 }
 
+// --- סימון קטע קשה מאוד / מכשול נקודתי (נוסף 26.12.2026, מצב מקומי בלבד) ---
+// הכלי עצמו משותף עם gps_upload.html: TrailMarkings.createMarkingTool ב-data/trail_markings.js.
+// כאן רק מחברים אותו לבריכה (cutPool), לפס הסטטוס ולמצב העריכה.
+var markTool = TrailMarkings.createMarkingTool({
+  getMap: function () { return routeMapInstance; },
+  getPool: function () { return cutPool; },
+  setStatus: setCutterStatus,
+  setStats: updateMarkStats,
+  onRowReady: function (on) { document.getElementById('markCopyAgainBtn').style.display = on ? '' : 'none'; }
+});
+
+function activateMarkMode(mode) {
+  editMode = mode;
+  updateCurtainChecks();
+  document.getElementById('mapCutterToolbar').style.display = 'flex';
+  markTool.begin(mode);
+}
+
+function updateMarkStats(points) {
+  var stats = points ? RouteEditor.computeStats(points) : { distanceKm: 0, climbM: 0, descentM: 0 };
+  document.getElementById('cutterDist').textContent = stats.distanceKm.toFixed(2);
+  document.getElementById('cutterClimb').textContent = Math.round(stats.climbM);
+  document.getElementById('cutterDescent').textContent = Math.round(stats.descentM);
+}
+
+function clearMarkStart() { markTool.cancelStart(); }
+function clearMarkLayers() { markTool.clear(); }
+function handleMarkSectionClick(containerPoint) { markTool.click('markSection', containerPoint, null); }
+function handleMarkPointClick(containerPoint, latlng) { markTool.click('markPoint', containerPoint, latlng); }
+function markUndo() { markTool.undo(editMode); }
+function copyMarkRowAgain() { markTool.copyAgain(); }
+
 function cutterUndo() {
+  if (editMode === 'markSection' || editMode === 'markPoint') { markUndo(); return; }
   if (!routeBuilder) return;
   routeBuilder.undo();
   var m = cutterMarkers.pop();

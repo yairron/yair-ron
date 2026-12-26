@@ -51,7 +51,9 @@ var BikeBaseMaps = (function () {
   }
 
   // מוסיף למפה את מפת הרקע השמורה ואת כפתור הבחירה. מחזיר את שכבת הרקע הפעילה.
-  function addTo(map) {
+  // overlays (אופציונלי, נוסף 26.12.2026): { שם: שכבה } - שכבות עם תיבת סימון באותו
+  // כפתור, למשל TrailMarkings.overlay(map) (סימוני שבילים, data/trail_markings.js).
+  function addTo(map, overlays) {
     var layers = {}, byName = {}, active = savedId(), activeLayer = null;
     Object.keys(MAPS).forEach(function (id) {
       var layer = L.tileLayer(MAPS[id].url, MAPS[id].options);
@@ -60,7 +62,7 @@ var BikeBaseMaps = (function () {
       if (id === active) activeLayer = layer;
     });
     activeLayer.addTo(map);
-    L.control.layers(layers, null, { position: 'topright' }).addTo(map);
+    L.control.layers(layers, overlays || null, { position: 'topright' }).addTo(map);
     map.on('baselayerchange', function (e) {
       if (byName[e.name]) save(byName[e.name]);
     });
